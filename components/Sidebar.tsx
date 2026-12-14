@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import Mochi from "./Mochi";
+import GoogleIcon from "./GoogleIcon";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -141,8 +142,9 @@ export default function Sidebar() {
           >
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="w-full cursor-pointer rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-[#1c1813] hover:bg-white">
-                  구글 로그인
+                <button className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#1c1813] hover:bg-cream">
+                  <GoogleIcon />
+                  Google로 로그인
                 </button>
               </SignInButton>
             </Show>
@@ -179,8 +181,9 @@ export default function Sidebar() {
           >
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="w-[104px] shrink-0 cursor-pointer rounded-full bg-cream px-3 py-2 text-sm font-bold whitespace-nowrap text-[#1c1813]">
-                구글 로그인
+              <button className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold whitespace-nowrap text-[#1c1813]">
+                <GoogleIcon size={16} />
+                Google 로그인
               </button>
             </SignInButton>
           </Show>
