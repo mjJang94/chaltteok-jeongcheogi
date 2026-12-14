@@ -137,7 +137,15 @@ export default function Home() {
               <p className="min-w-0 flex-1 truncate font-semibold">
                 {q.question}
               </p>
-              <span className="text-sm font-bold text-faint">
+              <span
+                className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                  q.difficulty === "쉬움"
+                    ? "bg-leaf/15 text-leaf"
+                    : q.difficulty === "어려움"
+                      ? "bg-coral/15 text-coral"
+                      : "bg-goldsoft text-gold"
+                }`}
+              >
                 난이도 {q.difficulty}
               </span>
             </Link>
