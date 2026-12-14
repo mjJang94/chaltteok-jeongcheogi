@@ -1,18 +1,58 @@
 import Link from "next/link";
 import Mochi from "@/components/Mochi";
 import Quiz from "@/components/Quiz";
+import DdayCards from "@/components/DdayCards";
 import { QUESTIONS } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
-import DdayCards from "@/components/DdayCards";
+
+const MENU_CARDS = [
+  {
+    href: "/mock",
+    title: "모의고사",
+    desc: "필기 4과목 섞어서 실전처럼",
+    icon: "✎",
+  },
+  {
+    href: "/past",
+    title: "실기 기출",
+    desc: "기출 개념 응용 문제",
+    icon: "▤",
+  },
+  {
+    href: "/theory",
+    title: "실기 이론",
+    desc: "단답형 핵심 이론",
+    icon: "☰",
+  },
+  {
+    href: "/coding",
+    title: "실기 코딩",
+    desc: "C·Java·Python·SQL 실행 검증",
+    icon: "</>",
+  },
+  {
+    href: "/plan",
+    title: "공부 진행 상황",
+    desc: "단원별 칸반 학습 플랜",
+    icon: "▦",
+  },
+  {
+    href: "/my/wrong",
+    title: "오답노트",
+    desc: "틀린 문제만 모아서 다시 풀기",
+    icon: "↺",
+  },
+];
 
 export default function Home() {
+  const latest = [...QUESTIONS].slice(-8).reverse();
 
   return (
     <>
-      <section className="grid items-center gap-9 py-12 md:grid-cols-[1.15fr_.85fr] md:py-16">
+      <section className="grid items-center gap-9 py-10 md:grid-cols-[1.15fr_.85fr] md:py-14">
         <div>
           <span className="mb-5 inline-block rounded-full bg-goldsoft px-3.5 py-1.5 text-[13px] font-bold text-gold">
-            2027년 개편 4과목 기준 · 기출 응용 문제
+            2027년 개편 4과목 기준 · 기출 응용 문제 {QUESTIONS.length}개
           </span>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
             합격에 <em className="not-italic text-gold">찰싹</em> 붙는
@@ -20,27 +60,27 @@ export default function Home() {
             정보처리기사 준비
           </h1>
           <p className="mt-5 max-w-lg text-[17px] text-muted">
-            이론 요약부터 기출 응용 문제, 오답노트, 모의고사까지. 필기부터
-            실기까지 한곳에서 준비해요.
+            모의고사부터 실기 기출, 이론, 코딩까지. 필기부터 실기까지
+            한곳에서 준비해요.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/quiz"
               className="rounded-2xl bg-gold px-6 py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
             >
-              무료로 문제 풀어보기
+              오늘의 문제 풀기
             </Link>
             <Link
-              href="/study"
+              href="/plan"
               className="rounded-2xl border-[1.5px] border-line px-6 py-3.5 font-extrabold hover:border-gold hover:text-gold"
             >
-              과목별 공부하기
+              내 공부 플랜 보기
             </Link>
           </div>
         </div>
         <div className="rounded-[28px] border border-line bg-gradient-to-br from-card2 to-card p-7 text-center">
           <div className="flex justify-center">
-            <Mochi size={180} />
+            <Mochi size={170} />
           </div>
           <p className="mt-2 text-xl font-extrabold">찹쌀이</p>
           <p className="mt-1 text-sm text-muted">
@@ -50,52 +90,59 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-6">
-        <div className="mb-5 flex flex-wrap items-end gap-3">
+      <section>
+        <h2 className="mb-4 text-2xl font-extrabold tracking-tight">
+          무엇을 공부할까요?
+        </h2>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {MENU_CARDS.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="rounded-3xl border border-line bg-card p-6 transition hover:-translate-y-0.5 hover:border-gold"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-goldsoft text-lg font-extrabold text-gold">
+                {c.icon}
+              </span>
+              <b className="mt-3 block text-lg tracking-tight">{c.title}</b>
+              <span className="mt-1 block text-sm text-muted">{c.desc}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <div className="mb-4 flex flex-wrap items-end gap-3">
           <h2 className="text-2xl font-extrabold tracking-tight">
-            과목별로 공부하기
+            새로 업데이트된 문제
           </h2>
           <p className="text-sm text-muted">
-            2027년부터 필기는 4과목 80문항으로 바뀌어요
+            매일 새 문제가 추가돼요 · 전체 {QUESTIONS.length}개
           </p>
         </div>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {SUBJECTS.filter((s) => s.kind === "written").map((s) => (
+        <div className="grid gap-3">
+          {latest.map((q) => (
             <Link
-              key={s.id}
-              href="/study"
-              className="rounded-3xl border border-line bg-card p-5 transition hover:-translate-y-0.5 hover:border-gold"
+              key={q.id}
+              href="/quiz"
+              className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card px-5 py-4 transition hover:border-gold"
             >
-              <span className="text-xs font-extrabold tracking-wide text-gold">
-                {s.no}
+              <span className="rounded-full bg-coral/15 px-2.5 py-1 text-xs font-extrabold text-coral">
+                NEW
               </span>
-              <b className="mt-1.5 block text-[17px] tracking-tight">{s.name}</b>
-              <span className="mt-1 block min-h-10 text-[13.5px] text-muted">
-                {s.topics}
+              <span className="rounded-full bg-goldsoft px-2.5 py-1 text-xs font-bold text-gold">
+                {q.kind === "written" ? "필기" : "실기"} ·{" "}
+                {SUBJECTS.find((s) => s.id === q.subjectId)?.name} · {q.unit}
+              </span>
+              <p className="min-w-0 flex-1 truncate font-semibold">
+                {q.question}
+              </p>
+              <span className="text-sm font-bold text-faint">
+                난이도 {q.difficulty}
               </span>
             </Link>
           ))}
         </div>
-        <Link
-          href="/study"
-          className="mt-3.5 block rounded-3xl border border-line bg-gradient-to-br from-[#2b2113] to-card p-5 transition hover:border-gold"
-        >
-          <span className="text-xs font-extrabold tracking-wide text-gold">
-            실기
-          </span>
-          <b className="mt-1.5 block text-[17px] tracking-tight">
-            정보처리실무 (필답형)
-          </b>
-          <span className="mt-1 block text-[13.5px] text-muted">
-            코딩 문제 실행 검증 · 단답형 · 회차별 기출 응용
-          </span>
-        </Link>
-        <p className="mt-3.5 rounded-2xl border border-gold/35 bg-goldsoft px-4 py-3.5 text-sm text-[#f3cf96]">
-          2027년 개편 안내: 기존 소프트웨어 설계 과목이 소프트웨어 개발로
-          합쳐지고, 필기가 5과목 100문항에서 4과목 80문항으로 줄어요.
-          찰떡정처기의 모든 문제와 이론은 새 출제기준(2027~2029년)으로
-          만들었어요.
-        </p>
       </section>
 
       <section className="mt-12">
@@ -105,7 +152,7 @@ export default function Home() {
           </h2>
           <p className="text-sm text-muted">매일 새벽 4시에 새 문제가 나와요</p>
         </div>
-        <Quiz questions={QUESTIONS} />
+        <Quiz questions={QUESTIONS.slice(0, 10)} />
       </section>
 
       <section className="mt-12">
