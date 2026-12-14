@@ -52,6 +52,7 @@ const MENU2 = [
   { href: "/curriculum", label: "공부 커리큘럼", icon: ICONS.calendar },
   { href: "/search", label: "문제 검색", icon: ICONS.search },
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
+  { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },

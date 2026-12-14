@@ -42,6 +42,7 @@ const TIERS = [
       "약점 분석과 맞춤 출제",
       "맞춤 공부 일정 자동 생성",
       "점수 예측과 합격 가능성",
+      "망각곡선 자동 복습",
       "오류 신고 우선 처리",
     ],
     highlight: true,
@@ -84,6 +85,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
       ["약점 단원 분석", false, false, true],
       ["약점 맞춤 출제", false, false, true],
       ["점수 예측·합격 가능성", false, false, true],
+      ["망각곡선 자동 복습", false, false, true],
     ],
   },
   {
