@@ -1,0 +1,104 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { Show, SignInButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
+import { eq } from "drizzle-orm";
+import { db } from "@/lib/db";
+import { attempts } from "@/lib/db/schema";
+import Mochi from "@/components/Mochi";
+
+async function Stats() {
+  const { userId } = await auth();
+  if (!userId || !db) {
+    return (
+      <p className="mt-4 text-sm text-muted">
+        {db
+          ? "문제를 풀면 기록이 여기에 쌓여요."
+          : "기록 저장소가 아직 연결되지 않았어요."}
+      </p>
+    );
+  }
+
+  const rows = await db
+    .select()
+    .from(attempts)
+    .where(eq(attempts.userId, userId));
+
+  const total = rows.length;
+  const correct = rows.filter((r) => r.correct).length;
+  const rate = total ? Math.round((correct / total) * 100) : 0;
+
+  // 단원별 정답률로 약점 단원 계산 (3문제 이상 푼 단원만)
+  const byUnit = new Map<string, { total: number; correct: number }>();
+  for (const r of rows) {
+    const cur = byUnit.get(r.unit) ?? { total: 0, correct: 0 };
+    cur.total += 1;
+    if (r.correct) cur.correct += 1;
+    byUnit.set(r.unit, cur);
+  }
+  const weak = [...byUnit.entries()]
+    .filter(([, v]) => v.total >= 3)
+    .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
+
+  const cards: [string, string][] = [
+    ["푼 문제", `${total}개`],
+    ["정답률", total ? `${rate}%` : "아직 없어요"],
+    ["약점 단원", weak ? weak[0] : "분석 중"],
+  ];
+
+  return (
+    <>
+      <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
+        {cards.map(([label, value]) => (
+          <div
+            key={label}
+            className="rounded-3xl border border-line bg-card p-6 text-center"
+          >
+            <b className="block text-lg">{value}</b>
+            <span className="text-[13px] text-muted">{label}</span>
+          </div>
+        ))}
+      </div>
+      <Link
+        href="/my/wrong"
+        className="mt-4 block rounded-3xl border border-line bg-card p-6 transition hover:border-gold"
+      >
+        <b className="text-lg">오답노트</b>
+        <span className="mt-1 block text-sm text-muted">
+          틀린 문제만 모아서 다시 풀어요
+        </span>
+      </Link>
+    </>
+  );
+}
+
+export default function MyPage() {
+  return (
+    <section className="py-10">
+      <h1 className="text-3xl font-extrabold tracking-tight">내 기록</h1>
+      <Suspense fallback={null}>
+        <Show when="signed-out">
+          <div className="mt-6 rounded-3xl border border-line bg-card p-8 text-center">
+            <div className="flex justify-center">
+              <Mochi size={120} />
+            </div>
+            <p className="mt-3 font-bold">로그인하면 내 기록이 쌓여요</p>
+            <p className="mx-auto mt-1 max-w-md text-sm text-muted">
+              푼 문제, 오답노트, 약점 단원 기록을 계정에 저장해요.
+            </p>
+            <SignInButton mode="modal">
+              <button className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]">
+                구글 로그인
+              </button>
+            </SignInButton>
+          </div>
+        </Show>
+      </Suspense>
+      <Suspense fallback={null}>
+        <Show when="signed-in">
+          <Stats />
+        </Show>
+      </Suspense>
+    </section>
+  );
+}

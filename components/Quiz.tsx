@@ -1,0 +1,120 @@
+"use client";
+
+import { useState } from "react";
+import type { Question } from "@/lib/questions";
+import { SUBJECTS } from "@/lib/subjects";
+
+const MARKS = ["①", "②", "③", "④"];
+
+export default function Quiz({ questions }: { questions: Question[] }) {
+  const [cur, setCur] = useState(0);
+  const [picked, setPicked] = useState<number[]>(
+    () => new Array(questions.length).fill(-1)
+  );
+  const item = questions[cur];
+  const subject = SUBJECTS.find((s) => s.id === item.subjectId);
+  const done = picked.filter((p) => p !== -1).length;
+  const right = picked.filter((p, i) => p === questions[i].answer).length;
+
+  function pick(i: number) {
+    if (picked[cur] !== -1) return;
+    const next = [...picked];
+    next[cur] = i;
+    setPicked(next);
+    // 로그인 상태면 서버에 풀이 기록 저장 (오답노트·약점 분석용)
+    fetch("/api/attempts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ questionId: item.id, picked: i }),
+    }).catch(() => {});
+  }
+
+  function move(d: number) {
+    if (d === 1 && cur === questions.length - 1) setCur(0);
+    else setCur(Math.min(questions.length - 1, Math.max(0, cur + d)));
+  }
+
+  return (
+    <div className="rounded-3xl border border-line bg-card p-5 sm:p-7">
+      <div className="mb-4 flex flex-wrap gap-2">
+        <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-bold text-gold">
+          {item.kind === "written" ? "필기" : "실기"} · {subject?.name} · {item.unit}
+        </span>
+        <span className="rounded-full bg-[#2c2619] px-3 py-1 text-xs font-bold text-muted">
+          {item.frequency} · 난이도 {item.difficulty}
+        </span>
+        {item.verified && (
+          <span className="rounded-full bg-leaf/15 px-3 py-1 text-xs font-bold text-leaf">
+            코드 실행 검증 완료
+          </span>
+        )}
+        <span className="rounded-full bg-[#2c2619] px-3 py-1 text-xs font-bold text-muted">
+          {cur + 1} / {questions.length}
+        </span>
+      </div>
+
+      <p className="text-lg font-bold tracking-tight">{item.question}</p>
+      {item.code && (
+        <pre className="mt-4 overflow-x-auto whitespace-pre rounded-2xl border border-line bg-[#0d0b08] p-4 font-mono text-[13.5px] leading-relaxed text-[#e8dfca]">
+          {item.code}
+        </pre>
+      )}
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {item.options.map((opt, i) => {
+          let cls =
+            "rounded-2xl border-[1.5px] border-line bg-bg2 px-4 py-3.5 text-left text-[15.5px] transition hover:border-gold";
+          if (picked[cur] !== -1) {
+            if (i === item.answer)
+              cls += " border-leaf bg-leaf/10 font-bold hover:border-leaf";
+            else if (i === picked[cur])
+              cls += " border-coral bg-coral/10 hover:border-coral";
+          }
+          return (
+            <button
+              key={i}
+              className={cls}
+              disabled={picked[cur] !== -1}
+              onClick={() => pick(i)}
+            >
+              {MARKS[i]} {opt}
+            </button>
+          );
+        })}
+      </div>
+
+      {picked[cur] !== -1 && (
+        <div className="mt-4 rounded-2xl border border-line bg-bg2 p-4 text-[14.5px] text-[#e6dcc6]">
+          <b className="text-gold">
+            {picked[cur] === item.answer
+              ? "정답이에요! 합격에 찰싹 붙었어요."
+              : `아쉬워요. 정답은 ${MARKS[item.answer]}번이에요.`}
+          </b>
+          <br />
+          {item.explanation}
+        </div>
+      )}
+
+      <div className="mt-5 flex gap-3">
+        <button
+          className="flex-1 cursor-pointer rounded-2xl border-[1.5px] border-line py-3.5 font-extrabold hover:border-gold hover:text-gold disabled:opacity-40"
+          onClick={() => move(-1)}
+          disabled={cur === 0}
+        >
+          이전 문제
+        </button>
+        <button
+          className="flex-1 cursor-pointer rounded-2xl bg-gold py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          onClick={() => move(1)}
+        >
+          {cur === questions.length - 1 ? "처음부터 다시" : "다음 문제"}
+        </button>
+      </div>
+      {done > 0 && (
+        <p className="mt-4 text-center text-sm font-semibold text-muted">
+          지금까지 {done}문제 풀어서 {right}문제 맞혔어요
+        </p>
+      )}
+    </div>
+  );
+}

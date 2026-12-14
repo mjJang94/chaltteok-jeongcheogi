@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14110d;
+  --color-bg2: #1c1813;
+  --color-card: #211c16;
+  --color-card2: #282219;
+  --color-ink: #f5efe4;
+  --color-muted: #b8ab94;
+  --color-faint: #8a7d68;
+  --color-line: #37301f;
+  --color-cream: #fff6e9;
+  --color-gold: #e8a33d;
+  --color-goldsoft: rgba(232, 163, 61, 0.14);
+  --color-leaf: #8fce6e;
+  --color-coral: #ff7a6e;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}

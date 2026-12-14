@@ -1,0 +1,190 @@
+export type Question = {
+  id: string;
+  subjectId: string;
+  unit: string;
+  kind: "written" | "practical";
+  difficulty: "쉬움" | "보통" | "어려움";
+  frequency: "자주 나와요" | "가끔 나와요" | "드물게 나와요";
+  verified: boolean; // 코딩 문제는 실행 검증 완료 여부
+  question: string;
+  code?: string;
+  options: string[];
+  answer: number; // 0-based
+  explanation: string;
+};
+
+import { BATCH2 } from "./questions-batch2";
+
+// 시드 문제. 기출 개념을 응용한 자체 제작 문제이며, 코딩 문제는 실행 검증 완료.
+const SEED: Question[] = [
+  {
+    id: "q001",
+    subjectId: "sw-dev",
+    unit: "디자인 패턴",
+    kind: "written",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: false,
+    question:
+      "한 객체의 상태가 바뀌면, 그 객체에 의존하는 다른 객체들에게 자동으로 알림이 가서 갱신되도록 하는 디자인 패턴은?",
+    options: ["싱글톤", "옵저버", "어댑터", "팩토리 메서드"],
+    answer: 1,
+    explanation:
+      "옵저버 패턴입니다. 싱글톤은 인스턴스 하나만 생성, 어댑터는 인터페이스 변환, 팩토리 메서드는 객체 생성 위임입니다.",
+  },
+  {
+    id: "q002",
+    subjectId: "db",
+    unit: "정규화",
+    kind: "written",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: false,
+    question:
+      "제1정규형인 릴레이션을 제2정규형으로 만들기 위해 제거해야 하는 종속은?",
+    options: ["이행 함수 종속", "부분 함수 종속", "다치 종속", "조인 종속"],
+    answer: 1,
+    explanation:
+      "2NF는 부분 함수 종속, 3NF는 이행 함수 종속, 4NF는 다치 종속, 5NF는 조인 종속을 제거합니다.",
+  },
+  {
+    id: "q003",
+    subjectId: "system-mgmt",
+    unit: "네트워크",
+    kind: "written",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: false,
+    question:
+      "네트워크 주소가 192.168.10.0/26일 때, 호스트에 할당할 수 있는 IP 주소의 개수는?",
+    options: ["30개", "62개", "126개", "254개"],
+    answer: 1,
+    explanation:
+      "/26이면 호스트 비트가 6개라 전체 64개, 네트워크 주소와 브로드캐스트 주소를 빼면 62개입니다.",
+  },
+  {
+    id: "q004",
+    subjectId: "sw-dev",
+    unit: "테스트",
+    kind: "written",
+    difficulty: "쉬움",
+    frequency: "자주 나와요",
+    verified: false,
+    question:
+      "입력값의 경계 부근에서 오류가 자주 발생한다는 점에 착안해, 경계값과 그 바로 안팎의 값을 테스트 케이스로 선정하는 기법은?",
+    options: ["동치 분할", "경계값 분석", "원인-결과 그래프", "오류 예측"],
+    answer: 1,
+    explanation:
+      "경계값 분석입니다. 동치 분할은 입력 영역을 나눠 대표값을 고르는 기법입니다.",
+  },
+  {
+    id: "q005",
+    subjectId: "system-mgmt",
+    unit: "보안",
+    kind: "written",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: false,
+    question: "비대칭키 암호화 방식에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "암호화 키와 복호화 키가 서로 다르다",
+      "대표 알고리즘으로 RSA가 있다",
+      "대칭키 방식보다 암호화 속도가 빠르다",
+      "키 분배가 대칭키 방식보다 용이하다",
+    ],
+    answer: 2,
+    explanation:
+      "비대칭키는 대칭키보다 느립니다. 그래서 실제로는 대칭키로 데이터를 암호화하고 그 키만 비대칭키로 감쌉니다.",
+  },
+  {
+    id: "q006",
+    subjectId: "practical",
+    unit: "C언어",
+    kind: "practical",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: true,
+    question: "다음 코드의 출력 결과는?",
+    code: '#include <stdio.h>\nint main() {\n    int a[5] = {10, 20, 30, 40, 50};\n    int *p = a;\n    printf("%d %d %d", *(p + 2), *p + 2, *(a + 4) - *a);\n    return 0;\n}',
+    options: ["30 12 40", "20 12 40", "30 30 40", "20 30 50"],
+    answer: 0,
+    explanation:
+      "*(p+2)는 a[2]=30, *p+2는 10+2=12, *(a+4)-*a는 50-10=40입니다.",
+  },
+  {
+    id: "q007",
+    subjectId: "practical",
+    unit: "Java",
+    kind: "practical",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: false,
+    question: "다음 코드의 출력 결과는?",
+    code: 'class A { void show() { System.out.println("A"); } }\nclass B extends A { void show() { System.out.println("B"); } }\npublic class Main {\n    public static void main(String[] args) {\n        A obj = new B();\n        obj.show();\n    }\n}',
+    options: ["A", "B", "컴파일 오류", "아무것도 출력되지 않음"],
+    answer: 1,
+    explanation:
+      "변수 타입은 A지만 실제 객체가 B라 오버라이딩된 B의 메서드가 실행됩니다(동적 바인딩).",
+  },
+  {
+    id: "q008",
+    subjectId: "practical",
+    unit: "Python",
+    kind: "practical",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: true,
+    question: "다음 코드의 출력 결과는?",
+    code: "data = [3, 1, 4, 1, 5, 9, 2, 6]\nresult = [x * 2 for x in data if x % 2 == 1]\nprint(result)\nprint(sum(result))",
+    options: [
+      "[6, 2, 2, 10, 18] / 38",
+      "[6, 2, 8, 2, 10, 18, 4, 12] / 62",
+      "[3, 1, 1, 5, 9] / 19",
+      "[6, 2, 2, 10] / 20",
+    ],
+    answer: 0,
+    explanation: "홀수만 골라 2배로 만든 리스트가 [6, 2, 2, 10, 18], 합은 38입니다.",
+  },
+  {
+    id: "q009",
+    subjectId: "practical",
+    unit: "SQL",
+    kind: "practical",
+    difficulty: "보통",
+    frequency: "자주 나와요",
+    verified: true,
+    question:
+      "emp 테이블에 (개발,300), (개발,400), (영업,250), (영업,350), (인사,200)이 있을 때 다음 쿼리의 결과는?",
+    code: "SELECT dept, AVG(salary) FROM emp\nGROUP BY dept\nHAVING AVG(salary) >= 300\nORDER BY dept;",
+    options: [
+      "개발 350, 영업 300",
+      "개발 350, 영업 300, 인사 200",
+      "개발 700, 영업 600",
+      "영업 300만",
+    ],
+    answer: 0,
+    explanation:
+      "인사(평균 200)는 HAVING 조건에서 탈락합니다. 개발 평균 350, 영업 평균 300이 남습니다.",
+  },
+  {
+    id: "q010",
+    subjectId: "practical",
+    unit: "단답형",
+    kind: "practical",
+    difficulty: "쉬움",
+    frequency: "자주 나와요",
+    verified: false,
+    question:
+      '객체지향 설계 원칙 중 "하나의 클래스는 하나의 책임만 가져야 하며, 클래스를 변경해야 하는 이유는 오직 하나여야 한다"는 원칙은?',
+    options: [
+      "개방-폐쇄 원칙",
+      "단일 책임 원칙",
+      "리스코프 치환 원칙",
+      "의존성 역전 원칙",
+    ],
+    answer: 1,
+    explanation: "단일 책임 원칙(SRP)입니다. SOLID 원칙 중 S에 해당합니다.",
+  },
+];
+
+export const QUESTIONS: Question[] = [...SEED, ...BATCH2];
