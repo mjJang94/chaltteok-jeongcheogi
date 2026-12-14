@@ -7,6 +7,7 @@ import { attempts } from "@/lib/db/schema";
 import { QUESTIONS, type Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import Quiz from "@/components/Quiz";
+import MochiLoading from "@/components/MochiLoading";
 
 function kstDate(d: Date): string {
   return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -183,7 +184,7 @@ export default function WrongPage({
   return (
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">오답노트</h1>
-      <Suspense fallback={<p className="mt-6 text-muted">불러오는 중…</p>}>
+      <Suspense fallback={<MochiLoading label="오답노트를 불러오고 있어요" />}>
         <WrongContent searchParams={searchParams} />
       </Suspense>
       <p className="mt-6 text-sm">

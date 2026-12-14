@@ -4,6 +4,7 @@ import { eq, sql, count } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Kanban, { type UnitStat } from "@/components/Kanban";
+import MochiLoading from "@/components/MochiLoading";
 
 // 체험기간: 전원 공개. 요금제 활성화 시 Starter 이상 전용으로 잠글 것.
 async function Board() {
@@ -36,7 +37,7 @@ export default function PlanPage() {
         시험일까지 세부 단원별로 어디까지 공부했는지 관리해요. 로그인하면
         단원별 정답률이 카드에 표시돼요.
       </p>
-      <Suspense fallback={<p className="text-muted">불러오는 중…</p>}>
+      <Suspense fallback={<MochiLoading label="공부 진행 상황을 불러오고 있어요" />}>
         <Board />
       </Suspense>
     </section>
