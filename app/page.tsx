@@ -1,8 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
+import MochiLoading from "@/components/MochiLoading";
 import Mochi from "@/components/Mochi";
 import Quiz from "@/components/Quiz";
 import DdayCards from "@/components/DdayCards";
 import { QUESTIONS } from "@/lib/questions";
+import { dailyQuestions } from "@/lib/daily";
 import { SUBJECTS } from "@/lib/subjects";
 
 const MENU_CARDS = [
@@ -164,9 +168,11 @@ export default function Home() {
           <h2 className="text-2xl font-extrabold tracking-tight">
             오늘의 찰떡 문제
           </h2>
-          <p className="text-sm text-muted">매일 새벽 4시에 새 문제가 나와요</p>
+          <p className="text-sm text-muted">매일 자정에 새 세트로 바뀌어요</p>
         </div>
-        <Quiz questions={QUESTIONS.slice(0, 10)} />
+        <Suspense fallback={<MochiLoading label="오늘의 문제를 준비하고 있어요" />}>
+          <DailyQuiz />
+        </Suspense>
       </section>
 
       <section className="mt-12">
@@ -181,7 +187,7 @@ export default function Home() {
             ],
             [
               "기출 개념 기반 응용",
-              "공단 공개 기출의 개념을 뽑아 숫자·조건·상황을 바꾼 자체 제작 문제예요. 해설도 직접 써요.",
+              "기출 출제 경향을 분석해 숫자·조건·상황을 바꾼 자체 제작 문제예요. 해설도 직접 써요.",
             ],
             [
               "오류 신고와 즉시 수정",
@@ -200,4 +206,10 @@ export default function Home() {
       </section>
     </>
   );
+}
+
+// 오늘의 문제는 날짜마다 바뀌므로 요청 시점에 뽑는다
+async function DailyQuiz() {
+  await connection();
+  return <Quiz questions={dailyQuestions()} />;
 }

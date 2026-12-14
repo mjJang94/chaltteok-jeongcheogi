@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
+import ReportButton from "./ReportButton";
 
 // 시험지 목록형: 전체 문제를 한 화면에 나열하고 실시간 채점
 export default function ExamList({
@@ -190,6 +191,7 @@ export default function ExamList({
                   {my !== undefined && (
                     <div className="mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
                       <b className="text-gold">해설</b> {q.explanation}
+                      <ReportButton questionId={q.id} />
                     </div>
                   )}
                 </article>

@@ -49,11 +49,6 @@ async function Stats() {
     .sort((a, b) => Number(a.correct) / a.total - Number(b.correct) / b.total)
     .map((r) => [r.unit] as const)[0];
 
-  const cards: [string, string][] = [
-    ["푼 문제", `${total}개`],
-    ["정답률", total ? `${rate}%` : "아직 없어요"],
-    ["약점 단원", weak ? weak[0] : "분석 중"],
-  ];
 
   // 첫 기록일부터 오늘까지 일별 집계 (한국 시간 기준)
   // 시작 전 빈 날짜는 보여주지 않고, 쉰 날은 빈칸으로 남긴다
@@ -90,12 +85,31 @@ async function Stats() {
     });
   }
 
+  // 연속 학습일: 오늘(또는 어제)부터 거꾸로 이어진 기록일 수
+  const activeDates = new Set(dayRows.map((r) => r.date));
+  let streak = 0;
+  for (let i = 0; ; i++) {
+    const d = new Date(Date.parse(`${todayKey}T00:00:00Z`) - i * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    if (activeDates.has(d)) streak++;
+    else if (i === 0) continue; // 오늘 아직 안 풀었으면 어제부터 센다
+    else break;
+  }
+
+  const cards: [string, string][] = [
+    ["푼 문제", `${total}개`],
+    ["정답률", total ? `${rate}%` : "아직 없어요"],
+    ["약점 단원", weak ? weak[0] : "분석 중"],
+    ["연속 학습", streak > 0 ? `${streak}일째` : "오늘 시작해요"],
+  ];
+
   return (
     <>
       <div className="mt-6">
         <StatsChart days={days} />
       </div>
-      <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         {cards.map(([label, value]) => (
           <div
             key={label}

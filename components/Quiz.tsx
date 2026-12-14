@@ -1,5 +1,7 @@
 "use client";
 
+import ReportButton from "./ReportButton";
+
 import { useState } from "react";
 import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
@@ -92,6 +94,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
           </b>
           <br />
           {item.explanation}
+          <ReportButton questionId={item.id} />
         </div>
       )}
 
