@@ -123,20 +123,23 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
           </g>
         ))}
 
-        {days.map((d, i) =>
-          i % 2 === 0 ? (
+        {days.map((d, i) => {
+          const isToday = i === days.length - 1;
+          if (i % 2 !== 0 && !isToday) return null;
+          return (
             <text
               key={d.date}
               x={x(i)}
               y={H - 8}
               textAnchor="middle"
               fontSize="12"
-              fill="#a89c88"
+              fontWeight={isToday ? "800" : "400"}
+              fill={isToday ? "#e8a33d" : "#a89c88"}
             >
-              {d.date.slice(5).replace("-", "/")}
+              {isToday ? "오늘" : d.date.slice(5).replace("-", "/")}
             </text>
-          ) : null
-        )}
+          );
+        })}
       </svg>
       {points.length === 0 && (
         <p className="mt-2 text-sm text-muted">
