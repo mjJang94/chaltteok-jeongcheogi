@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { CONCEPTS } from "@/lib/concepts";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 
@@ -64,6 +66,32 @@ export default function TheoryPage() {
         })}
       </div>
 
+      <h2 className="mb-1 text-2xl font-extrabold tracking-tight">
+        핵심 개념 정리
+      </h2>
+      <p className="mb-5 text-sm text-muted">
+        주제별 핵심만 정리했어요. 읽고 바로 연결 문제를 풀어보세요. 개념
+        페이지는 매일 추가돼요.
+      </p>
+      <div className="mb-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {CONCEPTS.map((c) => (
+          <Link
+            key={c.slug}
+            href={`/theory/concept/${c.slug}`}
+            className="rounded-3xl border border-line bg-card p-5 transition hover:-translate-y-0.5 hover:border-gold"
+          >
+            <span className="rounded-full bg-goldsoft px-2.5 py-1 text-xs font-extrabold text-gold">
+              {c.category}
+            </span>
+            <b className="mt-2.5 block text-lg tracking-tight">{c.title}</b>
+            <p className="mt-1.5 text-sm text-muted">{c.summary}</p>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="mb-5 text-2xl font-extrabold tracking-tight">
+        이론 문제 풀기
+      </h2>
       {theory.length > 0 ? (
         <ExamList key={cat} questions={theory} allowWriteMode />
       ) : (
