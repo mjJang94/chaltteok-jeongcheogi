@@ -1,0 +1,33 @@
+import { QUESTIONS, type Question } from "./questions";
+
+// 배치별 업데이트 날짜. 새 배치 추가 시 여기에 날짜를 등록한다.
+export const BATCH_DATES: { date: string; fromIndex: number }[] = [
+  { date: "2026-12-14", fromIndex: 0 },
+];
+
+export function questionDate(index: number): string {
+  let date = BATCH_DATES[0].date;
+  for (const b of BATCH_DATES) {
+    if (index >= b.fromIndex) date = b.date;
+  }
+  return date;
+}
+
+export type UpdateGroup = { date: string; questions: Question[] };
+
+export function updateGroups(): UpdateGroup[] {
+  const map = new Map<string, Question[]>();
+  QUESTIONS.forEach((q, i) => {
+    const d = questionDate(i);
+    if (!map.has(d)) map.set(d, []);
+    map.get(d)!.push(q);
+  });
+  return [...map.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([date, questions]) => ({ date, questions: [...questions].reverse() }));
+}
+
+export function koreanDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}년 ${m}월 ${d}일`;
+}

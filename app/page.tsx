@@ -119,6 +119,12 @@ export default function Home() {
           <p className="text-sm text-muted">
             매일 새 문제가 추가돼요 · 전체 {QUESTIONS.length}개
           </p>
+          <Link
+            href="/updates"
+            className="ml-auto rounded-full bg-card px-4 py-2 text-sm font-bold text-muted transition hover:bg-goldsoft hover:text-gold"
+          >
+            더보기
+          </Link>
         </div>
         <div className="grid gap-3">
           {latest.map((q) => (
