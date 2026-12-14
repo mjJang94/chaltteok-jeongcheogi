@@ -105,8 +105,8 @@ export default function PricingPage() {
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">요금제</h1>
       <p className="mt-2 text-muted">
-        필기와 실기를 각각 구매해요. 패스는 해당 회차 시험일까지 사용할 수
-        있어요.
+        필기와 실기를 각각 구매해요. 어느 패스든 해당 회차 실기 시험일
+        밤 11시 59분 59초까지 사용할 수 있어요.
       </p>
       <div className="mt-8 grid gap-3.5 md:grid-cols-3">
         {TIERS.map((t) => (
