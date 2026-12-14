@@ -124,7 +124,7 @@ export default function ExamList({
                     <span className="rounded-full bg-bg2 px-2.5 py-1 text-xs font-bold text-muted">
                       난이도 {q.difficulty}
                     </span>
-                    {q.frequency === "high" && (
+                    {q.frequency === "자주 나와요" && (
                       <span className="rounded-full bg-coral/15 px-2.5 py-1 text-xs font-extrabold text-coral">
                         자주 출제
                       </span>
