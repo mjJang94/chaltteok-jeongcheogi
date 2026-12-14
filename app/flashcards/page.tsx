@@ -28,15 +28,13 @@ function buildCards(): Card[] {
     back: q.options[q.answer],
     detail: q.explanation,
   }));
-  const fromConcepts: Card[] = CONCEPTS.flatMap((c) =>
-    c.keyPoints.map((k, i) => ({
-      id: `c-${c.slug}-${i}`,
-      category: c.category,
-      front: `${c.title} 핵심 체크`,
-      back: k,
-      detail: c.summary,
-    }))
-  );
+  const fromConcepts: Card[] = CONCEPTS.map((c) => ({
+    id: `c-${c.slug}`,
+    category: c.category,
+    front: `${c.title}에서 시험 직전 꼭 확인할 핵심은?`,
+    back: c.keyPoints.join(" · "),
+    detail: c.summary,
+  }));
   return [...fromQuestions, ...fromConcepts];
 }
 
@@ -81,6 +79,11 @@ export default function FlashcardsPage() {
       } catch {}
     } else {
       setUnknown((prev) => [...prev, card.id]);
+      const next = known.filter((id) => id !== card.id);
+      setKnown(next);
+      try {
+        localStorage.setItem("flash-known", JSON.stringify(next));
+      } catch {}
     }
     if (idx + 1 >= deck.length) setFinished(true);
     else {

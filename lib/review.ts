@@ -44,16 +44,26 @@ export function reviewSchedule(
     // 한 번도 틀린 적 없으면 복습 대상 아님
     if (!sorted.some((a) => !a.correct)) continue;
 
-    // 마지막 오답 이후 연속 정답 수 = 단계
+    // 단계 상승은 복습 예정일이 지난 뒤 맞힌 경우에만, 하루에 한 단계씩
     let stage = 0;
-    for (let i = sorted.length - 1; i >= 0; i--) {
-      if (sorted[i].correct) stage++;
-      else break;
+    let stageStart: string | null = null; // 현재 단계가 시작된 날짜(KST)
+    for (const a of sorted) {
+      const day = kstDate(a.createdAt);
+      if (!a.correct) {
+        stage = 0;
+        stageStart = day;
+      } else if (stageStart !== null) {
+        const due = addDays(stageStart, INTERVALS[stage]);
+        if (day >= due) {
+          stage++;
+          stageStart = day;
+          if (stage > 3) break;
+        }
+      }
     }
-    if (stage > 3) continue; // 14일 간격까지 통과하면 졸업
+    if (stage > 3 || stageStart === null) continue; // 졸업
 
-    const last = sorted[sorted.length - 1];
-    const dueDate = addDays(kstDate(last.createdAt), INTERVALS[stage]);
+    const dueDate = addDays(stageStart, INTERVALS[stage]);
     const overdueDays = Math.round(
       (Date.parse(`${todayKst}T00:00:00Z`) -
         Date.parse(`${dueDate}T00:00:00Z`)) /
