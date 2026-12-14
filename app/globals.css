@@ -7,7 +7,7 @@
   --color-card2: #282219;
   --color-ink: #f5efe4;
   --color-muted: #b8ab94;
-  --color-faint: #8a7d68;
+  --color-faint: #a2937a;
   --color-line: #37301f;
   --color-cream: #fff6e9;
   --color-gold: #e8a33d;
@@ -129,4 +129,11 @@ body {
   .animate-mochi-bar {
     animation: none;
   }
+}
+
+/* 접근성: 키보드 포커스 표시 */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 8px;
 }

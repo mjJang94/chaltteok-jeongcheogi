@@ -164,6 +164,103 @@ export default function ExamList({
     }).catch(() => {});
   }
 
+
+  const [shared, setShared] = useState(false);
+
+  // 결과 공유 카드: 점수 이미지를 만들어 공유하거나 저장한다
+  async function shareResult() {
+    const label = setLabel ?? "찰떡정처기";
+    const text = `${label} ${score}점! ${order.length}문제 중 ${correct}문제 정답. 합격에 찰싹 붙는 정보처리기사 준비, 찰떡정처기`;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1080;
+      const ctx = canvas.getContext("2d")!;
+      ctx.fillStyle = "#14110d";
+      ctx.fillRect(0, 0, 1080, 1080);
+      ctx.fillStyle = "#211c16";
+      ctx.beginPath();
+      ctx.roundRect(90, 180, 900, 720, 60);
+      ctx.fill();
+      ctx.strokeStyle = "#e8a33d";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      // 찹쌀이
+      ctx.fillStyle = "#fff6e9";
+      ctx.beginPath();
+      ctx.ellipse(540, 430, 150, 128, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(540, 332, 98, 55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#2a2118";
+      for (const cx of [496, 584]) {
+        ctx.beginPath();
+        ctx.arc(cx, 430, 15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = "#2a2118";
+      ctx.lineWidth = 12;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(540, 452, 34, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.stroke();
+      ctx.fillStyle = "#f4b8a0";
+      for (const cx of [460, 620]) {
+        ctx.beginPath();
+        ctx.ellipse(cx, 466, 24, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#b8ab94";
+      ctx.font = "bold 44px sans-serif";
+      ctx.fillText(label, 540, 640);
+      ctx.fillStyle = "#f5efe4";
+      ctx.font = "800 150px sans-serif";
+      ctx.fillText(`${score}점`, 540, 790);
+      ctx.fillStyle = "#e8a33d";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText(
+        score >= 60 ? "합격선 통과! 찰싹 붙었어요" : "60점까지 조금만 더!",
+        540,
+        860
+      );
+      ctx.fillStyle = "#b8ab94";
+      ctx.font = "bold 36px sans-serif";
+      ctx.fillText("찰떡정처기 · chaltteok-jeongcheogi.vercel.app", 540, 990);
+
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png")
+      );
+      if (blob) {
+        const file = new File([blob], "chaltteok-result.png", {
+          type: "image/png",
+        });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], text });
+          setShared(true);
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "chaltteok-result.png";
+        a.click();
+        URL.revokeObjectURL(url);
+        setShared(true);
+        return;
+      }
+      throw new Error("no-blob");
+    } catch {
+      try {
+        await navigator.clipboard.writeText(
+          `${text}\nhttps://chaltteok-jeongcheogi.vercel.app`
+        );
+        setShared(true);
+      } catch {}
+    }
+  }
+
   const groups = useMemo(() => {
     if (!groupBySubject) return [{ subject: null, items: order }];
     return SUBJECTS.map((s) => ({
@@ -181,7 +278,14 @@ export default function ExamList({
         <b className="text-[15px]">
           {answered} / {order.length}문제
         </b>
-        <div className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-card">
+        <div
+          className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-card"
+          role="progressbar"
+          aria-label="풀이 진행률"
+          aria-valuenow={answered}
+          aria-valuemin={0}
+          aria-valuemax={order.length}
+        >
           <div
             className="h-full rounded-full bg-gold transition-all"
             style={{
@@ -322,6 +426,7 @@ export default function ExamList({
                     <button
                       onClick={() => toggleBookmark(q.id)}
                       aria-label="북마크"
+                      aria-pressed={bookmarks.includes(q.id)}
                       className={`ml-auto cursor-pointer rounded-full px-2.5 py-1 text-xs font-extrabold ${
                         bookmarks.includes(q.id)
                           ? "bg-gold text-[#241a08]"
@@ -472,12 +577,20 @@ export default function ExamList({
             {order.length}문제 중 {correct}문제 정답
             {score >= 60 ? " · 합격선 통과!" : " · 60점까지 조금만 더!"}
           </p>
-          <button
-            onClick={reset}
-            className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
-          >
-            다시 풀기
-          </button>
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+            <button
+              onClick={shareResult}
+              className="cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+            >
+              {shared ? "공유했어요" : "결과 공유 카드 만들기"}
+            </button>
+            <button
+              onClick={reset}
+              className="cursor-pointer rounded-2xl bg-card px-6 py-3 font-extrabold text-ink hover:bg-card2"
+            >
+              다시 풀기
+            </button>
+          </div>
         </div>
       )}
     </div>

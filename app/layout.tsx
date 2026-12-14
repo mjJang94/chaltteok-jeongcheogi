@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   title: "찰떡정처기 | 합격에 찰싹 붙는 정보처리기사 준비",
   description:
     "2027년 개편 4과목 기준 정보처리기사 필기·실기. 기출 응용 문제, 오답노트, 모의고사로 합격에 찰싹 붙어요.",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#14110d",
+  appleWebApp: {
+    capable: true,
+    title: "찰떡정처기",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/icon-180.png",
+  },
 };
 
 export default function RootLayout({
