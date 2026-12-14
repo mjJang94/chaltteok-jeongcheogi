@@ -33,6 +33,7 @@ const ICONS = {
   plan: "M3 4h18v12H3zM7 8h6M7 12h10M8 20l2-4M16 20l-2-4",
   calendar: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4",
   chart: "M3 3v18h18M8 17V9M13 17V5M18 17v-7",
+  target: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
   tag: "M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4zM7 7h.01",
   info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01",
 };
@@ -48,6 +49,7 @@ const MENU = [
 const MENU2 = [
   { href: "/plan", label: "공부 진행 상황", icon: ICONS.plan },
   { href: "/curriculum", label: "공부 커리큘럼", icon: ICONS.calendar },
+  { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
