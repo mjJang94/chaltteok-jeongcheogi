@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import TierBadge from "@/components/TierBadge";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
@@ -29,6 +30,20 @@ export default function CodingPage() {
         언어별 단원과 세부 주제를 골라 집중해서 풀어요. 필수 배지는 거의
         매회 출제되는 주제예요.
       </p>
+      <Link
+        href="/coding/blank"
+        className="mb-8 flex items-center gap-3 rounded-3xl border border-gold/40 bg-goldsoft p-5 transition hover:-translate-y-0.5"
+      >
+        <span>
+          <b className="block text-lg tracking-tight">코드 빈칸 채우기</b>
+          <span className="text-sm text-muted">
+            실제 실기처럼 빈칸에 들어갈 코드를 직접 입력해요.
+          </span>
+        </span>
+        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#241a08]">
+          풀어보기
+        </span>
+      </Link>
 
       <div className="mb-6 flex flex-wrap gap-2">
         {CURRICULUM.map((l) => {
