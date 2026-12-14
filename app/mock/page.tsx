@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TierBadge from "@/components/TierBadge";
-import { PRE_MOCK, FINAL_MOCK } from "@/lib/mockSets";
+import { PRE_MOCK, FINAL_MOCK, CBT_MOCK } from "@/lib/mockSets";
 
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
 
@@ -12,6 +12,21 @@ export default function MockPage() {
         2027년 개편 4과목 기준으로 엄선한 모의고사 세트예요. 실제 시험은
         80문항 2시간, 과목별 40점 이상·평균 60점 이상 합격이에요.
       </p>
+
+      <Link
+        href="/mock/cbt"
+        className="mb-4 flex items-center gap-3 rounded-3xl border border-gold/40 bg-goldsoft p-5 transition hover:-translate-y-0.5 sm:p-6"
+      >
+        <span>
+          <b className="block text-xl tracking-tight">필기 CBT 실전 모드</b>
+          <span className="text-sm text-muted">
+            4과목 {CBT_MOCK.length}문제, 실전 타이머와 과목별 과락 판정까지.
+          </span>
+        </span>
+        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#241a08]">
+          시작하기
+        </span>
+      </Link>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2">
         <Link

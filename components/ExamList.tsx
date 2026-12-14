@@ -17,12 +17,14 @@ export default function ExamList({
   allowWriteMode = false,
   timeLimitSec,
   setLabel,
+  subjectBreakdown = false,
 }: {
   questions: Question[];
   groupBySubject?: boolean;
   allowWriteMode?: boolean;
   timeLimitSec?: number;
   setLabel?: string;
+  subjectBreakdown?: boolean;
 }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [order, setOrder] = useState<Question[]>(questions);
@@ -581,6 +583,34 @@ export default function ExamList({
             {order.length}문제 중 {correct}문제 정답
             {score >= 60 ? " · 합격선 통과!" : " · 60점까지 조금만 더!"}
           </p>
+          {subjectBreakdown && (
+            <div className="mx-auto mt-5 grid max-w-md gap-2 text-left">
+              {SUBJECTS.filter((sub) => sub.kind === "written").map((sub) => {
+                const items = order.filter((q) => q.subjectId === sub.id);
+                if (items.length === 0) return null;
+                const got = items.filter(
+                  (q) => picked[q.id] === q.answer || written[q.id] === true
+                ).length;
+                const subScore = Math.round((got / items.length) * 100);
+                return (
+                  <div
+                    key={sub.id}
+                    className="flex items-center justify-between rounded-2xl bg-card px-4 py-3"
+                  >
+                    <span className="font-bold">
+                      {sub.no} {sub.name}
+                    </span>
+                    <b className={subScore < 40 ? "text-coral" : "text-leaf"}>
+                      {subScore}점{subScore < 40 ? " 과락" : ""}
+                    </b>
+                  </div>
+                );
+              })}
+              <p className="text-center text-xs text-muted">
+                합격 기준: 과목별 40점 이상, 평균 60점 이상
+              </p>
+            </div>
+          )}
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <button
               onClick={shareResult}

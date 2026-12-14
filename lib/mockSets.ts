@@ -39,3 +39,17 @@ export const FINAL_MOCK = pick(
   ["어려움", "보통", "쉬움"],
   new Set(PRE_MOCK.map((q) => q.id))
 );
+
+// CBT 실전 모드: 과목별 10문항 총 40문항 (실제 80문항의 축소판, 문제은행 성장 시 확장)
+function pickCbt(): Question[] {
+  const result: Question[] = [];
+  for (const subject of SUBJECTS) {
+    const pool = QUESTIONS.filter(
+      (q) => q.kind === "written" && q.subjectId === subject
+    ).sort((a, b) => freqScore(a) - freqScore(b));
+    result.push(...pool.slice(0, 10));
+  }
+  return result;
+}
+
+export const CBT_MOCK = pickCbt();
