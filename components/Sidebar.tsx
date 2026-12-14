@@ -100,7 +100,13 @@ export default function Sidebar() {
         </nav>
         <div className="flex-1" />
         <div className="border-t border-line pt-4">
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="animate-mochi-bounce flex justify-center py-1">
+                <Mochi size={38} />
+              </div>
+            }
+          >
             <Show when="signed-out">
               <SignInButton mode="modal">
                 <button className="w-full cursor-pointer rounded-2xl bg-cream px-4 py-3 text-sm font-bold text-[#1c1813] hover:bg-white">
@@ -109,7 +115,13 @@ export default function Sidebar() {
               </SignInButton>
             </Show>
           </Suspense>
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="animate-mochi-bounce flex justify-center py-1">
+                <Mochi size={30} />
+              </div>
+            }
+          >
             <Show when="signed-in">
               <div className="flex items-center gap-3 px-2">
                 <UserButton />
@@ -126,7 +138,13 @@ export default function Sidebar() {
           찰떡<span className="text-gold">정처기</span>
         </span>
         <div className="flex-1" />
-        <Suspense fallback={null}>
+        <Suspense
+            fallback={
+              <div className="animate-mochi-bounce flex justify-center py-1">
+                <Mochi size={30} />
+              </div>
+            }
+          >
           <Show when="signed-out">
             <SignInButton mode="modal">
               <button className="cursor-pointer rounded-full bg-cream px-4 py-2 text-sm font-bold text-[#1c1813]">
@@ -135,7 +153,13 @@ export default function Sidebar() {
             </SignInButton>
           </Show>
         </Suspense>
-        <Suspense fallback={null}>
+        <Suspense
+            fallback={
+              <div className="animate-mochi-bounce flex justify-center py-1">
+                <Mochi size={30} />
+              </div>
+            }
+          >
           <Show when="signed-in">
             <div className="flex items-center gap-2">
               <UserName />

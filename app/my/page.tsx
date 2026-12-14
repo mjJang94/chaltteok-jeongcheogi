@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Mochi from "@/components/Mochi";
 import StatsChart, { type DayStat } from "@/components/StatsChart";
+import MochiLoading from "@/components/MochiLoading";
 
 async function Stats() {
   const { userId } = await auth();
@@ -140,7 +141,7 @@ export default function MyPage() {
           </div>
         </Show>
       </Suspense>
-      <Suspense fallback={null}>
+      <Suspense fallback={<MochiLoading label="내 기록을 불러오고 있어요" />}>
         <Show when="signed-in">
           <Stats />
         </Show>
