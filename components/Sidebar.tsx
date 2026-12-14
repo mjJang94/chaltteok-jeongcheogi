@@ -58,11 +58,11 @@ const MENU = [...MENU_HOME, ...MENU_WRITTEN, ...MENU_PRACTICAL];
 
 const MENU2 = [
   { href: "/plan", label: "공부 진행 상황", icon: ICONS.plan },
-  { href: "/curriculum", label: "공부 커리큘럼", icon: ICONS.calendar },
+  { href: "/curriculum", label: "실기 공부 커리큘럼", icon: ICONS.calendar },
   { href: "/search", label: "문제 검색", icon: ICONS.search },
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
   { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
-  { href: "/flashcards", label: "플래시카드", icon: ICONS.past },
+  { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.past },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
@@ -125,8 +125,10 @@ export default function Sidebar() {
             <Item key={m.href} {...m} />
           ))}
         </nav>
-        <div className="my-4 border-t border-line" />
-        <nav className="flex flex-col gap-1 pb-2">
+        <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+          공통
+        </p>
+        <nav className="mt-1 flex flex-col gap-1 pb-2">
           {MENU2.map((m) => (
             <Item key={m.href} {...m} />
           ))}

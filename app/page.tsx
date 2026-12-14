@@ -12,42 +12,29 @@ import { QUESTIONS } from "@/lib/questions";
 import { dailyQuestions } from "@/lib/daily";
 import { SUBJECTS } from "@/lib/subjects";
 
-const MENU_CARDS = [
+const CARD_GROUPS = [
   {
-    href: "/mock",
-    title: "필기 모의고사",
-    desc: "출제 빈도 높은 문제만 추려서",
-    icon: "✎",
+    label: "필기",
+    cards: [
+      { href: "/mock", title: "필기 모의고사", desc: "출제 빈도 높은 문제만 추려서", icon: "✎" },
+      { href: "/mock/cbt", title: "필기 CBT", desc: "문제은행에서 계속 풀어보기", icon: "▦" },
+    ],
   },
   {
-    href: "/past",
-    title: "실기 기출",
-    desc: "기출 개념 응용 문제",
-    icon: "▤",
+    label: "실기",
+    cards: [
+      { href: "/practical-mock", title: "실기 모의고사", desc: "이론과 코딩 섞은 20문제", icon: "✎" },
+      { href: "/past", title: "실기 기출", desc: "기출 개념 응용 문제", icon: "▤" },
+      { href: "/theory", title: "실기 이론", desc: "단답형 핵심 이론", icon: "☰" },
+      { href: "/coding", title: "실기 코딩", desc: "C·Java·Python·SQL 실행 검증", icon: "</>" },
+    ],
   },
   {
-    href: "/theory",
-    title: "실기 이론",
-    desc: "단답형 핵심 이론",
-    icon: "☰",
-  },
-  {
-    href: "/coding",
-    title: "실기 코딩",
-    desc: "C·Java·Python·SQL 실행 검증",
-    icon: "</>",
-  },
-  {
-    href: "/plan",
-    title: "공부 진행 상황",
-    desc: "단원별 칸반 학습 플랜",
-    icon: "▦",
-  },
-  {
-    href: "/my/wrong",
-    title: "오답노트",
-    desc: "틀린 문제만 모아서 다시 풀기",
-    icon: "↺",
+    label: "공통",
+    cards: [
+      { href: "/plan", title: "공부 진행 상황", desc: "필기·실기 단원별 칸반", icon: "▦" },
+      { href: "/my/wrong", title: "오답노트", desc: "틀린 문제만 모아서 다시 풀기", icon: "↺" },
+    ],
   },
 ];
 
@@ -101,8 +88,13 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-extrabold tracking-tight">
           무엇을 공부할까요?
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3">
-          {MENU_CARDS.map((c) => (
+        {CARD_GROUPS.map((g) => (
+          <div key={g.label} className="mb-6">
+            <p className="mb-2.5 text-sm font-extrabold tracking-wide text-gold">
+              {g.label}
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3">
+              {g.cards.map((c) => (
             <Link
               key={c.href}
               href={c.href}
@@ -113,9 +105,11 @@ export default function Home() {
               </span>
               <b className="mt-3 block text-lg tracking-tight">{c.title}</b>
               <span className="mt-1 block text-sm text-muted">{c.desc}</span>
-            </Link>
-          ))}
-        </div>
+              </Link>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="mt-12">
