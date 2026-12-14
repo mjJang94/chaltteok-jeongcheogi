@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TierBadge from "@/components/TierBadge";
 import { QUESTIONS } from "@/lib/questions";
 
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
@@ -7,7 +8,7 @@ export default function PastPage() {
   const practical = QUESTIONS.filter((q) => q.kind === "practical");
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">실기 기출</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">실기 기출<TierBadge tier="Starter" note="전체 회차" /></h1>
       <p className="mb-6 mt-2 text-muted">
         회차별 기출을 랜덤 순서로 풀고 실시간 채점해요. 실기 기출은 공단이
         공식 공개하지 않아서, 회차별 출제 경향을 분석한 자체 제작 응용 세트로 채워 나가요.

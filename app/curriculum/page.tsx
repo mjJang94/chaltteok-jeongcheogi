@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import TierBadge from "@/components/TierBadge";
 import Link from "next/link";
 import { EXAM_ROUNDS, buildPlan, type PlanDay } from "@/lib/studyPlan";
 
@@ -62,9 +63,7 @@ export default function CurriculumPage() {
       <p className="mb-6 mt-2 text-muted">
         실기 시험일까지 남은 기간에 맞춰 일자별 공부 순서를 짜드려요. 코딩
         기초부터 이론, 기출 실전, 파이널 정리 순서예요.
-        <span className="ml-2 rounded-full bg-goldsoft px-2.5 py-1 text-xs font-extrabold text-gold">
-          체험기간 무료 공개 · 정식 오픈 후 Starter부터
-        </span>
+        <TierBadge tier="Starter" />
       </p>
 
       <div className="mb-6 flex flex-wrap gap-2">

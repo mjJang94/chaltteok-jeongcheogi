@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import TierBadge from "@/components/TierBadge";
 import { auth } from "@clerk/nextjs/server";
 import { eq, sql, count } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -32,7 +33,7 @@ async function Board() {
 export default function PlanPage() {
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">공부 진행 상황</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">공부 진행 상황<TierBadge tier="Starter" /></h1>
       <p className="mb-6 mt-2 text-muted">
         시험일까지 세부 단원별로 어디까지 공부했는지 관리해요. 로그인하면
         단원별 정답률이 카드에 표시돼요.

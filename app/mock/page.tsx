@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TierBadge from "@/components/TierBadge";
 import { PRE_MOCK, FINAL_MOCK } from "@/lib/mockSets";
 
 const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
@@ -6,7 +7,7 @@ const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
 export default function MockPage() {
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">모의고사</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">모의고사<TierBadge tier="Starter" note="무제한" /></h1>
       <p className="mb-6 mt-2 text-muted">
         2027년 개편 4과목 기준으로 엄선한 모의고사 세트예요. 실제 시험은
         80문항 2시간, 과목별 40점 이상·평균 60점 이상 합격이에요.

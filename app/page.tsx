@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import TierBadge from "@/components/TierBadge";
 import Link from "next/link";
 import { connection } from "next/server";
 import MochiLoading from "@/components/MochiLoading";
@@ -167,6 +168,7 @@ export default function Home() {
         <div className="mb-5 flex flex-wrap items-end gap-3">
           <h2 className="text-2xl font-extrabold tracking-tight">
             오늘의 찰떡 문제
+            <TierBadge tier="Starter" note="10문제 전부" />
           </h2>
           <p className="text-sm text-muted">매일 자정에 새 세트로 바뀌어요</p>
         </div>

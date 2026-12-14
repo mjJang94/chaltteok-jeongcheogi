@@ -7,6 +7,7 @@ import { attempts } from "@/lib/db/schema";
 import { weakUnits, weakSet, predict } from "@/lib/weak";
 import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
+import TierBadge from "@/components/TierBadge";
 
 async function WeakContent() {
   const { userId } = await auth();
@@ -168,9 +169,7 @@ export default function WeakPage() {
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">
         약점 맞춤
-        <span className="ml-2 align-middle rounded-full bg-goldsoft px-2.5 py-1 text-xs font-extrabold text-gold">
-          체험기간 무료 공개 · 정식 오픈 후 Premium
-        </span>
+        <TierBadge tier="Premium" />
       </h1>
       <p className="mt-2 text-muted">
         푼 기록을 분석해 약점 단원과 예상 점수를 보여주고, 맞춤 문제를

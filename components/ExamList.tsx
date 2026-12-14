@@ -5,6 +5,7 @@ import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
+import TierBadge from "./TierBadge";
 
 // 시험지 목록형: 전체 문제를 한 화면에 나열하고 실시간 채점
 // allowWriteMode: 실기 주관식 직접 입력 채점 모드 토글 제공
@@ -148,6 +149,7 @@ export default function ExamList({
         <p className="mb-5 text-sm text-muted">
           실제 실기처럼 답을 직접 입력해 보세요. 용어, 코드 출력 결과, SQL
           결과를 그대로 쓰면 돼요. 공백과 대소문자 차이는 채점에서 무시해요.
+          <TierBadge tier="Starter" />
         </p>
       )}
 

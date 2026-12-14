@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import TierBadge from "@/components/TierBadge";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { desc, eq } from "drizzle-orm";
@@ -183,7 +184,7 @@ export default function WrongPage({
 }) {
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">오답노트</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">오답노트<TierBadge tier="Starter" note="전체" /></h1>
       <Suspense fallback={<MochiLoading label="오답노트를 불러오고 있어요" />}>
         <WrongContent searchParams={searchParams} />
       </Suspense>

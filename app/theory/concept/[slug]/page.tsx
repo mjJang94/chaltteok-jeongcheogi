@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CONCEPTS } from "@/lib/concepts";
 import { QUESTIONS } from "@/lib/questions";
 import ExamList from "@/components/ExamList";
+import TierBadge from "@/components/TierBadge";
 
 export function generateStaticParams() {
   return CONCEPTS.map((c) => ({ slug: c.slug }));
@@ -66,6 +67,7 @@ export default async function ConceptPage({
         <>
           <h2 className="mb-1 mt-10 text-2xl font-extrabold tracking-tight">
             연결 문제 풀기
+            <TierBadge tier="Starter" />
           </h2>
           <p className="mb-5 text-sm text-muted">
             방금 정리한 개념이 나오는 문제예요.
