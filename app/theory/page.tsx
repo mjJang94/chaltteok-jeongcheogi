@@ -65,7 +65,7 @@ export default function TheoryPage() {
       </div>
 
       {theory.length > 0 ? (
-        <ExamList key={cat} questions={theory} />
+        <ExamList key={cat} questions={theory} allowWriteMode />
       ) : (
         <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
           {cat} 카테고리 문제는 준비 중이에요. 매일 새 문제가 추가되니 곧

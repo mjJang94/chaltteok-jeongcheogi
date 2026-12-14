@@ -114,7 +114,7 @@ export default function CodingPage() {
             </span>
           </h2>
           {shown.length > 0 ? (
-            <ExamList key={`${lang}-${topic ?? "all"}`} questions={shown} />
+            <ExamList key={`${lang}-${topic ?? "all"}`} questions={shown} allowWriteMode />
           ) : (
             <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
               이 주제 문제는 준비 중이에요. 매일 새 문제가 추가되니 곧

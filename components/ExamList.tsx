@@ -3,25 +3,44 @@
 import { useMemo, useState } from "react";
 import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
+import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
 
 // 시험지 목록형: 전체 문제를 한 화면에 나열하고 실시간 채점
+// allowWriteMode: 실기 주관식 직접 입력 채점 모드 토글 제공
 export default function ExamList({
   questions,
   groupBySubject = false,
+  allowWriteMode = false,
 }: {
   questions: Question[];
   groupBySubject?: boolean;
+  allowWriteMode?: boolean;
 }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [order, setOrder] = useState<Question[]>(questions);
   const [random, setRandom] = useState(false);
+  const [writeMode, setWriteMode] = useState(false);
+  const [inputs, setInputs] = useState<Record<string, string>>({});
+  const [written, setWritten] = useState<Record<string, boolean>>({});
 
-  const answered = Object.keys(picked).length;
-  const correct = order.filter((q) => picked[q.id] === q.answer).length;
+  const answeredIds = new Set([
+    ...Object.keys(picked),
+    ...Object.keys(written),
+  ]);
+  const answered = answeredIds.size;
+  const correct = order.filter(
+    (q) => picked[q.id] === q.answer || written[q.id] === true
+  ).length;
   const score =
     order.length > 0 ? Math.round((correct / order.length) * 100) : 0;
   const done = answered === order.length && order.length > 0;
+
+  function reset() {
+    setPicked({});
+    setWritten({});
+    setInputs({});
+  }
 
   function toggleRandom() {
     if (random) {
@@ -31,16 +50,27 @@ export default function ExamList({
       setOrder([...questions].sort(() => Math.random() - 0.5));
       setRandom(true);
     }
-    setPicked({});
+    reset();
   }
 
   function pick(q: Question, idx: number) {
-    if (picked[q.id] !== undefined) return;
+    if (picked[q.id] !== undefined || written[q.id] !== undefined) return;
     setPicked((prev) => ({ ...prev, [q.id]: idx }));
     fetch("/api/attempts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ questionId: q.id, picked: idx }),
+    }).catch(() => {});
+  }
+
+  function submitWritten(q: Question) {
+    const input = inputs[q.id] ?? "";
+    if (!input.trim() || written[q.id] !== undefined) return;
+    setWritten((prev) => ({ ...prev, [q.id]: gradeWritten(q, input) }));
+    fetch("/api/attempts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ questionId: q.id, answerText: input }),
     }).catch(() => {});
   }
 
@@ -72,6 +102,32 @@ export default function ExamList({
         <span className="text-[15px] font-extrabold text-leaf">
           실시간 {score}점
         </span>
+        {allowWriteMode && (
+          <span className="flex overflow-hidden rounded-full bg-card text-[13px] font-bold">
+            <button
+              onClick={() => {
+                setWriteMode(false);
+                reset();
+              }}
+              className={`cursor-pointer px-3.5 py-1.5 ${
+                !writeMode ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+              }`}
+            >
+              객관식
+            </button>
+            <button
+              onClick={() => {
+                setWriteMode(true);
+                reset();
+              }}
+              className={`cursor-pointer px-3.5 py-1.5 ${
+                writeMode ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+              }`}
+            >
+              주관식 직접 입력
+            </button>
+          </span>
+        )}
         <button
           onClick={toggleRandom}
           className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-bold ${
@@ -81,12 +137,19 @@ export default function ExamList({
           랜덤 순서 {random ? "켜짐" : "꺼짐"}
         </button>
         <button
-          onClick={() => setPicked({})}
+          onClick={reset}
           className="cursor-pointer rounded-full bg-card px-3.5 py-1.5 text-[13px] font-bold text-muted hover:text-ink"
         >
           처음부터
         </button>
       </div>
+
+      {writeMode && (
+        <p className="mb-5 text-sm text-muted">
+          실제 실기처럼 답을 직접 입력해 보세요. 용어, 코드 출력 결과, SQL
+          결과를 그대로 쓰면 돼요. 공백과 대소문자 차이는 채점에서 무시해요.
+        </p>
+      )}
 
       {groups.map((g) => (
         <div key={g.subject?.id ?? "all"} className="mb-8">
@@ -103,12 +166,16 @@ export default function ExamList({
               numbering += 1;
               const num = numbering;
               const my = picked[q.id];
-              const isCorrect = my === q.answer;
+              const myWritten = written[q.id];
+              const isAnswered = my !== undefined || myWritten !== undefined;
+              const isCorrect =
+                my === q.answer || myWritten === true;
+              const writable = writeMode && isWritable(q);
               return (
                 <article
                   key={q.id}
                   className={`rounded-3xl border bg-card p-6 ${
-                    my === undefined
+                    !isAnswered
                       ? "border-line"
                       : isCorrect
                         ? "border-leaf/50"
@@ -143,7 +210,7 @@ export default function ExamList({
                         실행 검증 완료
                       </span>
                     )}
-                    {my !== undefined && (
+                    {isAnswered && (
                       <span
                         className={`ml-auto text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
                       >
@@ -161,34 +228,81 @@ export default function ExamList({
                     </pre>
                   )}
 
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {q.options.map((opt, idx) => {
-                      let cls =
-                        "border-line bg-bg2 hover:border-gold text-ink";
-                      if (my !== undefined) {
-                        if (idx === q.answer)
-                          cls = "border-leaf bg-leaf/10 text-ink";
-                        else if (idx === my)
-                          cls = "border-coral bg-coral/10 text-ink";
-                        else cls = "border-line bg-bg2 text-faint";
-                      }
-                      return (
+                  {writable ? (
+                    <div className="mt-4">
+                      <div className="flex gap-2">
+                        <input
+                          value={inputs[q.id] ?? ""}
+                          onChange={(e) =>
+                            setInputs((prev) => ({
+                              ...prev,
+                              [q.id]: e.target.value,
+                            }))
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") submitWritten(q);
+                          }}
+                          disabled={myWritten !== undefined}
+                          placeholder="답을 직접 입력하세요"
+                          className={`min-w-0 flex-1 rounded-2xl border-[1.5px] bg-bg2 px-4 py-3 text-[15px] font-semibold text-ink outline-none placeholder:text-faint ${
+                            myWritten === undefined
+                              ? "border-line focus:border-gold"
+                              : isCorrect
+                                ? "border-leaf"
+                                : "border-coral"
+                          }`}
+                        />
                         <button
-                          key={idx}
-                          onClick={() => pick(q, idx)}
-                          disabled={my !== undefined}
-                          className={`cursor-pointer rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold transition disabled:cursor-default ${cls}`}
+                          onClick={() => submitWritten(q)}
+                          disabled={myWritten !== undefined}
+                          className="shrink-0 cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155] disabled:cursor-default disabled:opacity-50"
                         >
-                          <span className="mr-2 font-extrabold text-faint">
-                            {idx + 1}
-                          </span>
-                          {opt}
+                          채점
                         </button>
-                      );
-                    })}
-                  </div>
+                      </div>
+                      {myWritten !== undefined && !isCorrect && (
+                        <p className="mt-2.5 text-sm font-bold text-coral">
+                          정답은 {q.options[q.answer]} 이에요
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <>
+                      {writeMode && (
+                        <p className="mt-3 text-[13px] font-semibold text-faint">
+                          이 문제는 객관식으로 풀어요
+                        </p>
+                      )}
+                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {q.options.map((opt, idx) => {
+                          let cls =
+                            "border-line bg-bg2 hover:border-gold text-ink";
+                          if (my !== undefined) {
+                            if (idx === q.answer)
+                              cls = "border-leaf bg-leaf/10 text-ink";
+                            else if (idx === my)
+                              cls = "border-coral bg-coral/10 text-ink";
+                            else cls = "border-line bg-bg2 text-faint";
+                          }
+                          return (
+                            <button
+                              key={idx}
+                              onClick={() => pick(q, idx)}
+                              disabled={isAnswered}
+                              className={`cursor-pointer rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold transition disabled:cursor-default ${cls}`}
+                            >
+                              <span className="mr-2 font-extrabold text-faint">
+                                {idx + 1}
+                              </span>
+                              {opt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
 
-                  {my !== undefined && (
+                  {isAnswered && (
                     <div className="mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
                       <b className="text-gold">해설</b> {q.explanation}
                       <ReportButton questionId={q.id} />
@@ -212,7 +326,7 @@ export default function ExamList({
             {score >= 60 ? " · 합격선 통과!" : " · 60점까지 조금만 더!"}
           </p>
           <button
-            onClick={() => setPicked({})}
+            onClick={reset}
             className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
           >
             다시 풀기
