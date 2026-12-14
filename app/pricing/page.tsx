@@ -86,6 +86,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
       ["약점 맞춤 출제", false, false, true],
       ["점수 예측·합격 가능성", false, false, true],
       ["망각곡선 자동 복습", false, false, true],
+      ["플래시카드 암기 모드", false, true, true],
     ],
   },
   {
