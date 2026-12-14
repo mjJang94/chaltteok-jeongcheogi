@@ -62,6 +62,9 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
       ["모의고사", "월 1회", "무제한", "무제한"],
       ["기출 회차별 문제", "최근 1회차", true, true],
       ["주관식 직접 입력 채점", false, true, true],
+      ["실전 타이머", false, true, true],
+      ["문제 검색", true, true, true],
+      ["이어 풀기", true, true, true],
     ],
   },
   {
@@ -76,6 +79,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
     category: "기록과 분석",
     rows: [
       ["오답노트", "최근 10개", true, true],
+      ["북마크", "최근 10개", true, true],
       ["정답률·푼 문제 기록", true, true, true],
       ["약점 단원 분석", false, false, true],
       ["약점 맞춤 출제", false, false, true],
@@ -97,6 +101,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
     rows: [
       ["광고", "표시됨", "없음", "없음"],
       ["오류 신고 처리", "일반", "일반", "우선"],
+      ["결과 공유 카드", true, true, true],
     ],
   },
 ];

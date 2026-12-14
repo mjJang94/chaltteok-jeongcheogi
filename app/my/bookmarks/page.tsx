@@ -6,6 +6,7 @@ import { QUESTIONS } from "@/lib/questions";
 import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
 import EmptyState from "@/components/EmptyState";
+import TierBadge from "@/components/TierBadge";
 
 export default function BookmarksPage() {
   const [ids, setIds] = useState<string[] | null>(null);
@@ -25,7 +26,7 @@ export default function BookmarksPage() {
       <Link href="/my" className="text-sm font-bold text-muted hover:text-ink">
         내 기록으로 돌아가기
       </Link>
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight">북마크</h1>
+      <h1 className="mt-4 text-3xl font-extrabold tracking-tight">북마크<TierBadge tier="Starter" note="전체" /></h1>
       <p className="mb-6 mt-2 text-muted">
         헷갈려서 저장해둔 문제만 모아서 다시 풀어요. 문제 카드의 북마크
         버튼으로 추가하고 뺄 수 있어요.

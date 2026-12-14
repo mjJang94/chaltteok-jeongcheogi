@@ -328,6 +328,9 @@ export default function ExamList({
             className="cursor-pointer rounded-full bg-card px-3.5 py-1.5 text-[13px] font-bold text-muted hover:text-ink"
           >
             실전 타이머 시작 ({Math.round(timeLimitSec / 60)}분)
+            <span className="ml-1.5 rounded-full bg-goldsoft px-2 py-0.5 text-[11px] font-extrabold text-gold">
+              체험기간 무료 · Starter부터
+            </span>
           </button>
         )}
         {remaining !== null && (
