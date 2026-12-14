@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ReminderSetting from "@/components/ReminderSetting";
 import Link from "next/link";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
@@ -138,6 +139,7 @@ async function Stats() {
           헷갈려서 저장해둔 문제만 모아서 다시 풀어요
         </span>
       </Link>
+      <ReminderSetting />
     </>
   );
 }
