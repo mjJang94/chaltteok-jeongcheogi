@@ -26,6 +26,7 @@ const TIERS = [
       "오답노트 전체",
       "모의고사 무제한",
       "기출 회차별 전체",
+      "공부 커리큘럼 캘린더",
     ],
     highlight: false,
   },
@@ -83,6 +84,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
     rows: [
       ["시험 D-day", true, true, true],
       ["공부 진행 상황 칸반", false, true, true],
+      ["공부 커리큘럼 캘린더", false, true, true],
       ["공부 일정 자동 생성", false, false, true],
       ["연속 학습 기록", true, true, true],
     ],
