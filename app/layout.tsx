@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     icon: "/icon-192.png",
     apple: "/icon-180.png",
   },
+  other: {
+    // AI 학습·수집 거부 신호
+    robots: "noai, noimageai",
+    "tdm-reservation": "1",
+  },
 };
 
 export default function RootLayout({
