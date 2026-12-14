@@ -274,7 +274,7 @@ export default function ExamList({
   return (
     <div>
       {/* 상단 고정 채점 바 */}
-      <div className="sticky top-14 z-10 mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-bg2/95 px-5 py-3.5 backdrop-blur md:top-4">
+      <div className="sticky top-16 z-10 mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg2/95 px-4 py-3 backdrop-blur sm:gap-3 sm:px-5 sm:py-3.5 md:top-4">
         <b className="text-[15px]">
           {answered} / {order.length}문제
         </b>
@@ -387,7 +387,7 @@ export default function ExamList({
               return (
                 <article
                   key={q.id}
-                  className={`rounded-3xl border bg-card p-6 ${
+                  className={`min-w-0 rounded-3xl border bg-card p-4 sm:p-6 ${
                     !isAnswered
                       ? "border-line"
                       : isCorrect
@@ -447,11 +447,11 @@ export default function ExamList({
                     )}
                   </div>
 
-                  <p className="whitespace-pre-line text-[16px] font-semibold leading-relaxed">
+                  <p className="text-[15px] font-semibold leading-relaxed break-words whitespace-pre-line sm:text-[16px]">
                     {q.question}
                   </p>
                   {q.code && (
-                    <pre className="mt-4 overflow-x-auto rounded-2xl bg-[#0d0b08] p-4 font-mono text-[13.5px] leading-relaxed text-[#f0e6d2]">
+                    <pre className="mt-4 max-w-full overflow-x-auto rounded-2xl bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#f0e6d2] sm:p-4 sm:text-[13.5px]">
                       {q.code}
                     </pre>
                   )}
@@ -517,7 +517,7 @@ export default function ExamList({
                               key={idx}
                               onClick={() => pick(q, idx)}
                               disabled={isAnswered}
-                              className={`cursor-pointer rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold transition disabled:cursor-default ${cls}`}
+                              className={`cursor-pointer rounded-2xl border-[1.5px] px-3.5 py-3 text-left text-[14.5px] font-semibold break-words transition disabled:cursor-default sm:px-4 sm:text-[15px] ${cls}`}
                             >
                               <span className="mr-2 font-extrabold text-faint">
                                 {idx + 1}

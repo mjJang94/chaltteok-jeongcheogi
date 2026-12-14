@@ -32,11 +32,11 @@ export default function RootLayout({
             <Sidebar />
           </Suspense>
           <div className="md:pl-60">
-            <main className="mx-auto max-w-6xl px-5 pb-28 md:pb-16">
+            <main className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-5 md:pb-16">
               {children}
             </main>
             <footer className="border-t border-line">
-              <div className="mx-auto max-w-6xl px-5 py-8 text-[13px] text-faint">
+              <div className="mx-auto max-w-6xl px-4 py-8 text-[13px] text-faint sm:px-5">
                 <p>
                   찰떡정처기 · 기출 원문 출처: 한국산업인력공단 · 해설과 응용
                   문제는 자체 제작

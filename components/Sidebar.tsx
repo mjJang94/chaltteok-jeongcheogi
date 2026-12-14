@@ -81,7 +81,7 @@ function UserName() {
     user?.primaryEmailAddress?.emailAddress ??
     "";
   return (
-    <span className="min-w-0 truncate text-sm font-bold text-ink">{name}</span>
+    <span className="max-w-[110px] min-w-0 truncate text-sm font-bold text-ink">{name}</span>
   );
 }
 
@@ -138,7 +138,7 @@ export default function Sidebar() {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur md:hidden">
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
         <Mochi size={32} />
         <span className="text-lg font-extrabold tracking-tight">
           찰떡<span className="text-gold">정처기</span>
@@ -153,7 +153,7 @@ export default function Sidebar() {
           >
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="cursor-pointer rounded-full bg-cream px-4 py-2 text-sm font-bold text-[#1c1813]">
+              <button className="w-[104px] shrink-0 cursor-pointer rounded-full bg-cream px-3 py-2 text-sm font-bold whitespace-nowrap text-[#1c1813]">
                 구글 로그인
               </button>
             </SignInButton>

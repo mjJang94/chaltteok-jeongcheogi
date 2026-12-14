@@ -55,38 +55,38 @@ export default function Home() {
 
   return (
     <>
-      <section className="grid items-center gap-9 py-10 md:grid-cols-[1.15fr_.85fr] md:py-14">
+      <section className="grid items-center gap-6 py-6 sm:gap-9 sm:py-10 md:grid-cols-[1.15fr_.85fr] md:py-14">
         <div>
-          <span className="mb-5 inline-block rounded-full bg-goldsoft px-3.5 py-1.5 text-[13px] font-bold text-gold">
+          <span className="mb-4 inline-block rounded-full bg-goldsoft px-3 py-1.5 text-xs font-bold text-gold sm:mb-5 sm:px-3.5 sm:text-[13px]">
             2027년 개편 4과목 기준 · 기출 응용 문제 {QUESTIONS.length}개
           </span>
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+          <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl">
             합격에 <em className="not-italic text-gold">찰싹</em> 붙는
             <br />
             정보처리기사 준비
           </h1>
-          <p className="mt-5 max-w-lg text-[17px] text-muted">
+          <p className="mt-4 max-w-lg text-[15px] text-muted sm:mt-5 sm:text-[17px]">
             모의고사부터 실기 기출, 이론, 코딩까지. 필기부터 실기까지
             한곳에서 준비해요.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
             <Link
               href="/quiz"
-              className="rounded-2xl bg-gold px-6 py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+              className="rounded-2xl bg-gold px-4 py-3.5 text-center font-extrabold text-[#241a08] hover:bg-[#f2b155] sm:px-6"
             >
               오늘의 문제 풀기
             </Link>
             <Link
               href="/plan"
-              className="rounded-2xl border-[1.5px] border-line px-6 py-3.5 font-extrabold hover:border-gold hover:text-gold"
+              className="rounded-2xl border-[1.5px] border-line px-4 py-3.5 text-center font-extrabold hover:border-gold hover:text-gold sm:px-6"
             >
               내 공부 플랜 보기
             </Link>
           </div>
         </div>
-        <div className="rounded-[28px] border border-line bg-gradient-to-br from-card2 to-card p-7 text-center">
+        <div className="rounded-[28px] border border-line bg-gradient-to-br from-card2 to-card p-5 text-center sm:p-7">
           <div className="flex justify-center">
-            <Mochi size={170} />
+            <Mochi size={140} />
           </div>
           <p className="mt-2 text-xl font-extrabold">찹쌀이</p>
           <p className="mt-1 text-sm text-muted">
@@ -100,12 +100,12 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-extrabold tracking-tight">
           무엇을 공부할까요?
         </h2>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3">
           {MENU_CARDS.map((c) => (
             <Link
               key={c.href}
               href={c.href}
-              className="rounded-3xl border border-line bg-card p-6 transition hover:-translate-y-0.5 hover:border-gold"
+              className="rounded-3xl border border-line bg-card p-4 transition hover:-translate-y-0.5 hover:border-gold sm:p-6"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-goldsoft text-lg font-extrabold text-gold">
                 {c.icon}

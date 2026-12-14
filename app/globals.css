@@ -21,6 +21,22 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+pre,
+code {
+  max-width: 100%;
+}
+
+* {
+  min-width: 0;
 }
 
 body {

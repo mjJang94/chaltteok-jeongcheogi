@@ -37,7 +37,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
   }
 
   return (
-    <div className="rounded-3xl border border-line bg-card p-5 sm:p-7">
+    <div className="min-w-0 rounded-3xl border border-line bg-card p-4 sm:p-7">
       <div className="mb-4 flex flex-wrap gap-2">
         <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-bold text-gold">
           {item.kind === "written" ? "필기" : "실기"} · {subject?.name} · {item.unit}
@@ -57,7 +57,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
 
       <p className="text-lg font-bold tracking-tight">{item.question}</p>
       {item.code && (
-        <pre className="mt-4 overflow-x-auto whitespace-pre rounded-2xl border border-line bg-[#0d0b08] p-4 font-mono text-[13.5px] leading-relaxed text-[#e8dfca]">
+        <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre rounded-2xl border border-line bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#e8dfca] sm:p-4 sm:text-[13.5px]">
           {item.code}
         </pre>
       )}
