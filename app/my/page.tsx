@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { eq } from "drizzle-orm";
+import { eq, sql, count } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Mochi from "@/components/Mochi";
@@ -19,26 +19,33 @@ async function Stats() {
     );
   }
 
-  const rows = await db
-    .select()
+  // 집계는 DB에서 계산해 가져온다 (기록이 쌓여도 빠르도록)
+  const [summary] = await db
+    .select({
+      total: count(),
+      correct: sql<number>`count(*) filter (where ${attempts.correct})`,
+    })
     .from(attempts)
     .where(eq(attempts.userId, userId));
 
-  const total = rows.length;
-  const correct = rows.filter((r) => r.correct).length;
+  const total = summary?.total ?? 0;
+  const correct = Number(summary?.correct ?? 0);
   const rate = total ? Math.round((correct / total) * 100) : 0;
 
-  // 단원별 정답률로 약점 단원 계산 (3문제 이상 푼 단원만)
-  const byUnit = new Map<string, { total: number; correct: number }>();
-  for (const r of rows) {
-    const cur = byUnit.get(r.unit) ?? { total: 0, correct: 0 };
-    cur.total += 1;
-    if (r.correct) cur.correct += 1;
-    byUnit.set(r.unit, cur);
-  }
-  const weak = [...byUnit.entries()]
-    .filter(([, v]) => v.total >= 3)
-    .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
+  const unitRows = await db
+    .select({
+      unit: attempts.unit,
+      total: count(),
+      correct: sql<number>`count(*) filter (where ${attempts.correct})`,
+    })
+    .from(attempts)
+    .where(eq(attempts.userId, userId))
+    .groupBy(attempts.unit);
+
+  const weak = unitRows
+    .filter((r) => r.total >= 3)
+    .sort((a, b) => Number(a.correct) / a.total - Number(b.correct) / b.total)
+    .map((r) => [r.unit] as const)[0];
 
   const cards: [string, string][] = [
     ["푼 문제", `${total}개`],
