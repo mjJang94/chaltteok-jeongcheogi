@@ -7,6 +7,7 @@ import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
 import TierBadge from "./TierBadge";
 import Mochi from "./Mochi";
+import { withFingerprint } from "@/lib/fingerprint";
 
 // 시험지 목록형: 전체 문제를 한 화면에 나열하고 실시간 채점
 // allowWriteMode: 실기 주관식 직접 입력 채점 모드 토글 제공
@@ -451,7 +452,7 @@ export default function ExamList({
                   </div>
 
                   <p className="text-[15px] font-semibold leading-relaxed break-words whitespace-pre-line sm:text-[16px]">
-                    {q.question}
+                    {withFingerprint(q.question, q.id)}
                   </p>
                   {q.code && (
                     <pre className="mt-4 max-w-full overflow-x-auto rounded-2xl bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#f0e6d2] sm:p-4 sm:text-[13.5px]">
@@ -535,7 +536,7 @@ export default function ExamList({
 
                   {isAnswered && (
                     <div className="animate-fade-up mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
-                      <b className="text-gold">해설</b> {q.explanation}
+                      <b className="text-gold">해설</b> {withFingerprint(q.explanation, q.id)}
                       <ReportButton questionId={q.id} />
                     </div>
                   )}

@@ -1,6 +1,7 @@
 "use client";
 
 import ReportButton from "./ReportButton";
+import { withFingerprint } from "@/lib/fingerprint";
 
 import { useState } from "react";
 import type { Question } from "@/lib/questions";
@@ -55,7 +56,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         </span>
       </div>
 
-      <p className="text-lg font-bold tracking-tight">{item.question}</p>
+      <p className="text-lg font-bold tracking-tight">{withFingerprint(item.question, item.id)}</p>
       {item.code && (
         <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre rounded-2xl border border-line bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#e8dfca] sm:p-4 sm:text-[13.5px]">
           {item.code}
@@ -93,7 +94,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
               : `아쉬워요. 정답은 ${MARKS[item.answer]}번이에요.`}
           </b>
           <br />
-          {item.explanation}
+          {withFingerprint(item.explanation, item.id)}
           <ReportButton questionId={item.id} />
         </div>
       )}

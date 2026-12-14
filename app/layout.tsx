@@ -38,10 +38,20 @@ export default function RootLayout({
             <footer className="border-t border-line">
               <div className="mx-auto max-w-6xl px-4 py-8 text-[13px] text-faint sm:px-5">
                 <p>
-                  찰떡정처기 · 기출 원문 출처: 한국산업인력공단 · 해설과 응용
-                  문제는 자체 제작
+                  찰떡정처기 · 문제와 해설, 이론 정리는 출제 경향 분석 기반
+                  자체 제작 콘텐츠입니다. 무단 복제와 배포를 금지합니다.
                 </p>
-                <p>이용약관 · 개인정보처리방침 · 환불정책은 정식 오픈 시 공개됩니다.</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  <a href="/terms" className="font-bold hover:text-ink">
+                    이용약관
+                  </a>
+                  <a href="/privacy" className="font-bold hover:text-ink">
+                    개인정보처리방침
+                  </a>
+                  <a href="/refund" className="font-bold hover:text-ink">
+                    환불정책
+                  </a>
+                </p>
               </div>
             </footer>
           </div>
