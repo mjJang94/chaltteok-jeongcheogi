@@ -31,9 +31,6 @@ export default function CodingPage() {
 
       <div className="mb-6 flex flex-wrap gap-2">
         {CURRICULUM.map((l) => {
-          const count = QUESTIONS.filter(
-            (q) => q.code && q.unit === l.name
-          ).length;
           return (
             <button
               key={l.name}
@@ -47,7 +44,7 @@ export default function CodingPage() {
                   : "bg-card text-muted hover:text-ink"
               }`}
             >
-              {l.name} {count}
+              {l.name}
             </button>
           );
         })}
