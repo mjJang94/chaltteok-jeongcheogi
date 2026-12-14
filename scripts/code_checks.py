@@ -39,12 +39,43 @@ CODE_CASES = [
      "[('b', 1), ('c', 2), ('a', 3)]"),
 ]
 
+CODE_CASES += [
+    ("q307", "c",
+     "#include <stdio.h>\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+     "30"),
+    ("q310", "python",
+     "nums = [5, 2, 8, 1]\nnums.sort()\nprint(nums[0], nums[-1])",
+     "1 8"),
+    ("q314", "c",
+     '#include <stdio.h>\nint main() {\n    char s[] = "HELLO";\n    printf("%d", (int)sizeof(s));\n    return 0;\n}',
+     "6"),
+    ("q507", "c",
+     "#include <stdio.h>\nint main() {\n    int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) sum += a[i][i];\n    printf(\"%d\", sum);\n    return 0;\n}",
+     "15"),
+    ("q508", "python",
+     'words = ["apple", "banana", "kiwi"]\nresult = [w.upper() for w in words if len(w) > 4]\nprint(result)',
+     "['APPLE', 'BANANA']"),
+    ("q513", "c",
+     "#include <stdio.h>\nint main() {\n    int x = 10;\n    int *p = &x;\n    *p = 20;\n    printf(\"%d\", x);\n    return 0;\n}",
+     "20"),
+]
+
 SQL_CASES = [
     ("q009",
      ["CREATE TABLE emp (dept TEXT, salary INT)",
       "INSERT INTO emp VALUES ('개발',300),('개발',400),('영업',250),('영업',350),('인사',200)"],
      "SELECT dept, AVG(salary) FROM emp GROUP BY dept HAVING AVG(salary) >= 300 ORDER BY dept",
      [("개발", 350.0), ("영업", 300.0)]),
+    ("q207",
+     ["CREATE TABLE emp (salary INT)",
+      "INSERT INTO emp VALUES (300),(400),(500)"],
+     "SELECT COUNT(*), SUM(salary) FROM emp WHERE salary >= 400",
+     [(2, 900)]),
+    ("q509",
+     ["CREATE TABLE emp (name TEXT, salary INT)",
+      "INSERT INTO emp VALUES ('김',300),('이',500),('박',400)"],
+     "SELECT name FROM emp ORDER BY salary DESC LIMIT 1",
+     [("이",)]),
     ("q503",
      ["CREATE TABLE dept (id INT, dname TEXT)",
       "INSERT INTO dept VALUES (10,'개발'),(20,'영업')",
@@ -58,7 +89,8 @@ SQL_CASES = [
 def format_checks():
     errors = []
     ids = []
-    for name in ["lib/questions.ts", "lib/questions-batch2.ts"]:
+    import glob
+    for name in ["lib/questions.ts"] + sorted(glob.glob("lib/questions-batch*.ts", root_dir=ROOT)):
         text = open(os.path.join(ROOT, name), encoding="utf-8").read()
         ids += re.findall(r'id:\s*"(q\d+)"', text)
         answers = [int(a) for a in re.findall(r"answer:\s*(\d)", text)]
