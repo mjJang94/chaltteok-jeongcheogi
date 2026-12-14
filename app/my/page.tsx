@@ -6,6 +6,7 @@ import { eq, sql, count } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Mochi from "@/components/Mochi";
+import StatsChart, { type DayStat } from "@/components/StatsChart";
 
 async function Stats() {
   const { userId } = await auth();
@@ -53,9 +54,36 @@ async function Stats() {
     ["약점 단원", weak ? weak[0] : "분석 중"],
   ];
 
+  // 최근 14일 일별 집계 (한국 시간 기준)
+  const dayRows = await db
+    .select({
+      date: sql<string>`to_char(${attempts.createdAt} at time zone 'Asia/Seoul', 'YYYY-MM-DD')`,
+      total: count(),
+      correct: sql<number>`count(*) filter (where ${attempts.correct})`,
+    })
+    .from(attempts)
+    .where(eq(attempts.userId, userId))
+    .groupBy(sql`1`);
+
+  const byDate = new Map(dayRows.map((r) => [r.date, r]));
+  const days: DayStat[] = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(Date.now() + 9 * 3600 * 1000 - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    const row = byDate.get(key);
+    days.push({
+      date: key,
+      total: row?.total ?? 0,
+      correct: Number(row?.correct ?? 0),
+    });
+  }
+
   return (
     <>
-      <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
+      <div className="mt-6">
+        <StatsChart days={days} />
+      </div>
+      <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
         {cards.map(([label, value]) => (
           <div
             key={label}
