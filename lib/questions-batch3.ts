@@ -302,7 +302,7 @@ export const BATCH3: Question[] = [
   },
   {
     id: "q510", subjectId: "practical", unit: "Java", kind: "practical",
-    difficulty: "보통", frequency: "자주 나와요", verified: false,
+    difficulty: "보통", frequency: "자주 나와요", verified: true,
     question: "다음 코드의 출력 결과는?",
     code: "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"JAVA\";\n        String s2 = new String(\"JAVA\");\n        System.out.println(s1.equals(s2));\n        System.out.println(s1 == s2);\n    }\n}",
     options: ["true / true", "true / false", "false / true", "false / false"],

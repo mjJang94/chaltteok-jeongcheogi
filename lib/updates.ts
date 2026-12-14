@@ -3,6 +3,7 @@ import { QUESTIONS, type Question } from "./questions";
 // 배치별 업데이트 날짜. 새 배치 추가 시 여기에 날짜를 등록한다.
 export const BATCH_DATES: { date: string; fromIndex: number }[] = [
   { date: "2026-12-14", fromIndex: 0 },
+  { date: "2026-12-15", fromIndex: 84 },
 ];
 
 export function questionDate(index: number): string {

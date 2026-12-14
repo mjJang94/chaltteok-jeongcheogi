@@ -237,7 +237,7 @@ export const BATCH2: Question[] = [
   },
   {
     id: "q504", subjectId: "practical", unit: "Java", kind: "practical",
-    difficulty: "보통", frequency: "자주 나와요", verified: false,
+    difficulty: "보통", frequency: "자주 나와요", verified: true,
     question: "다음 코드의 출력 결과는?",
     code: 'class Calc {\n    int add(int a, int b) { return a + b; }\n    double add(double a, double b) { return a + b; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Calc c = new Calc();\n        System.out.println(c.add(1, 2));\n    }\n}',
     options: ["3", "3.0", "컴파일 오류", "0"],

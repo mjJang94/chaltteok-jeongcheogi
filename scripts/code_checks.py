@@ -86,6 +86,84 @@ SQL_CASES = [
 ]
 
 
+# 배치 4 (2026-12-15) + 기존 Java 문제 소급 검증 (JDK 설치 후)
+CODE_CASES += [
+    ("q007", "java",
+     'class A { void show() { System.out.println("A"); } }\nclass B extends A { void show() { System.out.println("B"); } }\npublic class Main {\n    public static void main(String[] args) {\n        A obj = new B();\n        obj.show();\n    }\n}',
+     "B"),
+    ("q504", "java",
+     'class Calc {\n    int add(int a, int b) { return a + b; }\n    double add(double a, double b) { return a + b; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Calc c = new Calc();\n        System.out.println(c.add(1, 2));\n    }\n}',
+     "3"),
+    ("q510", "java",
+     'public class Main {\n    public static void main(String[] args) {\n        String s1 = "JAVA";\n        String s2 = new String("JAVA");\n        System.out.println(s1.equals(s2));\n        System.out.println(s1 == s2);\n    }\n}',
+     "true\nfalse"),
+    ("q519", "c",
+     "#include <stdio.h>\nstruct Item { int price; int qty; };\nint main() {\n    struct Item items[3] = {{100, 2}, {200, 3}, {300, 1}};\n    struct Item *p = items;\n    p += 1;\n    printf(\"%d\", p->price * p->qty + (p - 1)->price);\n    return 0;\n}",
+     "700"),
+    ("q520", "c",
+     "#include <stdio.h>\nint main() {\n    int x = 7;\n    int *p = &x;\n    int **pp = &p;\n    **pp += 5;\n    printf(\"%d %d\", x, *p);\n    return 0;\n}",
+     "12 12"),
+    ("q521", "c",
+     '#include <stdio.h>\nint main() {\n    char *names[] = {"kim", "lee", "park"};\n    printf("%c %s", names[1][0], names[2]);\n    return 0;\n}',
+     "l park"),
+    ("q522", "java",
+     'class Parent {\n    int x = 10;\n    int get() { return x; }\n}\nclass Child extends Parent {\n    int x = 20;\n    void print() {\n        System.out.println(x + " " + super.x + " " + get());\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Child().print();\n    }\n}',
+     "20 10 10"),
+    ("q523", "java",
+     'public class Main {\n    public static void main(String[] args) {\n        int[][] a = {{1, 2}, {3, 4}};\n        int[] row = a[0];\n        row[1] = 99;\n        a[1] = a[0];\n        a[1][0] = 77;\n        System.out.println(a[0][0] + " " + a[0][1] + " " + a[1][1]);\n    }\n}',
+     "77 99 99"),
+    ("q524", "java",
+     'class Box {\n    int w, h;\n    Box(int w) { this(w, w); }\n    Box(int w, int h) { this.w = w; this.h = h; }\n    int area() { return w * h; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Box(3).area() + " " + new Box(3, 4).area());\n    }\n}',
+     "9 12"),
+    ("q525", "python",
+     "def add(item, box=[]):\n    box.append(item)\n    return box\n\nprint(add(1))\nprint(add(2))\nprint(add(3, []))",
+     "[1]\n[1, 2]\n[3]"),
+    ("q526", "python",
+     "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a - b), sorted(a & b), sorted(a | b))",
+     "[1, 2] [3, 4] [1, 2, 3, 4, 5]"),
+    ("q544", "c",
+     '#include <stdio.h>\nint main() {\n    int a = 12, b = 10;\n    printf("%d %d %d", a & b, a | b, a ^ b);\n    return 0;\n}',
+     "8 14 6"),
+    ("q545", "java",
+     "interface Shape {\n    int area();\n}\nclass Square implements Shape {\n    int s;\n    Square(int s) { this.s = s; }\n    public int area() { return s * s; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape sh = new Square(5);\n        System.out.println(sh.area());\n    }\n}",
+     "25"),
+    ("q546", "python",
+     "a, b, *rest = [1, 2, 3, 4, 5]\nprint(a, b, rest)\nprint(rest[-1] + a)",
+     "1 2 [3, 4, 5]\n6"),
+    ("q548", "java",
+     'enum Level { LOW, MEDIUM, HIGH }\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Level.MEDIUM.ordinal() + " " + Level.values().length);\n    }\n}',
+     "1 3"),
+]
+
+SQL_CASES += [
+    ("q527",
+     ["CREATE TABLE dept (id INT, dname TEXT)",
+      "INSERT INTO dept VALUES (10,'개발'),(20,'영업'),(30,'인사')",
+      "CREATE TABLE emp (name TEXT, dept_id INT)",
+      "INSERT INTO emp VALUES ('김',10),('이',20),('박',20)"],
+     "SELECT COUNT(*) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id WHERE e.name IS NULL",
+     [(1,)]),
+    ("q528",
+     ["CREATE TABLE emp (salary INT)",
+      "INSERT INTO emp VALUES (300),(400),(500),(600)"],
+     "SELECT COUNT(*) FROM emp WHERE salary > (SELECT AVG(salary) FROM emp)",
+     [(2,)]),
+    ("q529",
+     ["CREATE TABLE student (name TEXT, score INT)",
+      "INSERT INTO student VALUES ('김',90),('이',90),('박',80)"],
+     "SELECT name FROM student ORDER BY score DESC, name ASC",
+     [("김",), ("이",), ("박",)]),
+    ("q547",
+     ["CREATE TABLE emp (name TEXT, salary INT)",
+      "INSERT INTO emp VALUES ('김',300),('이',450),('최',200)",
+      "UPDATE emp SET salary = salary + 100 WHERE name = '김'",
+      "INSERT INTO emp VALUES ('박', 500)",
+      "DELETE FROM emp WHERE salary < 400"],
+     "SELECT name, salary FROM emp ORDER BY salary",
+     [("김", 400), ("이", 450), ("박", 500)]),
+]
+
+
 def format_checks():
     errors = []
     ids = []
@@ -116,6 +194,14 @@ def run_code(lang, code):
             return out.stdout.strip()
         if lang == "python":
             out = subprocess.run([sys.executable, "-c", code],
+                                 capture_output=True, text=True)
+            return out.stdout.strip()
+        if lang == "java":
+            src = os.path.join(tmp, "Main.java")
+            open(src, "w").write(code)
+            subprocess.run(["javac", src], check=True,
+                           capture_output=True, text=True)
+            out = subprocess.run(["java", "-cp", tmp, "Main"],
                                  capture_output=True, text=True)
             return out.stdout.strip()
     raise ValueError(lang)

@@ -35,24 +35,45 @@ export default function PastPage() {
             {year}년 기출
           </h2>
           <div className="grid gap-3.5 sm:grid-cols-3">
-            {[1, 2, 3].map((round) => (
-              <div
-                key={round}
-                className="rounded-3xl border border-line bg-card p-5 opacity-70"
-              >
-                <div className="flex items-center gap-2">
-                  <b className="tracking-tight">
-                    {year}년 {round}회
-                  </b>
-                  <span className="rounded-full bg-bg2 px-2.5 py-1 text-xs font-bold text-faint">
-                    준비 중
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-muted">
-                  이 회차 출제 경향 응용 세트와 해설을 준비하고 있어요.
-                </p>
-              </div>
-            ))}
+            {[1, 2, 3].map((round) => {
+              const label = `${year}년 ${round}회`;
+              const count = practical.filter((q) => q.round === label).length;
+              if (count === 0) {
+                return (
+                  <div
+                    key={round}
+                    className="rounded-3xl border border-line bg-card p-5 opacity-70"
+                  >
+                    <div className="flex items-center gap-2">
+                      <b className="tracking-tight">{label}</b>
+                      <span className="rounded-full bg-bg2 px-2.5 py-1 text-xs font-bold text-faint">
+                        준비 중
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted">
+                      이 회차 출제 경향 응용 세트와 해설을 준비하고 있어요.
+                    </p>
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={round}
+                  href={`/past/set?round=${encodeURIComponent(label)}`}
+                  className="rounded-3xl border border-gold/40 bg-card p-5 transition hover:-translate-y-0.5 hover:border-gold"
+                >
+                  <div className="flex items-center gap-2">
+                    <b className="tracking-tight">{label}</b>
+                    <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-extrabold text-[#241a08]">
+                      응용 세트 {count}문제
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-muted">
+                    이 회차 출제 경향을 분석한 자체 제작 응용 세트예요.
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       ))}

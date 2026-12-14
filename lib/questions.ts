@@ -3,6 +3,7 @@ export type Question = {
   subjectId: string;
   unit: string;
   kind: "written" | "practical";
+  round?: string; // 실기 기출 응용 세트 회차 (예: "2026년 3회")
   difficulty: "쉬움" | "보통" | "어려움";
   frequency: "자주 나와요" | "가끔 나와요" | "드물게 나와요";
   verified: boolean; // 코딩 문제는 실행 검증 완료 여부
@@ -15,6 +16,7 @@ export type Question = {
 
 import { BATCH2 } from "./questions-batch2";
 import { BATCH3 } from "./questions-batch3";
+import { BATCH4 } from "./questions-batch4";
 
 // 시드 문제. 기출 개념을 응용한 자체 제작 문제이며, 코딩 문제는 실행 검증 완료.
 const SEED: Question[] = [
@@ -119,7 +121,7 @@ const SEED: Question[] = [
     kind: "practical",
     difficulty: "보통",
     frequency: "자주 나와요",
-    verified: false,
+    verified: true,
     question: "다음 코드의 출력 결과는?",
     code: 'class A { void show() { System.out.println("A"); } }\nclass B extends A { void show() { System.out.println("B"); } }\npublic class Main {\n    public static void main(String[] args) {\n        A obj = new B();\n        obj.show();\n    }\n}',
     options: ["A", "B", "컴파일 오류", "아무것도 출력되지 않음"],
@@ -188,4 +190,4 @@ const SEED: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3];
+export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4];
