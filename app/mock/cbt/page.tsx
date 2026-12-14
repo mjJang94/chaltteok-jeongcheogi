@@ -5,23 +5,30 @@ import { QUESTIONS } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import ExamList from "@/components/ExamList";
 import TierBadge from "@/components/TierBadge";
+import { useExamType, EXAM_LABEL, SANGI_SUBJECTS, sangiDifficulty } from "@/lib/exam";
 
 const WRITTEN = QUESTIONS.filter((q) => q.kind === "written");
 const SET_SIZE = 20;
 
 // 필기 CBT: 문제은행에서 계속 풀어보는 모드
 export default function CbtPage() {
+  const [examType] = useExamType();
+  const sangi = examType === "sangi";
   const [subject, setSubject] = useState("all");
   const [round, setRound] = useState(0);
   const [seen, setSeen] = useState<string[]>([]);
 
-  const pool = useMemo(
-    () =>
-      subject === "all"
-        ? WRITTEN
-        : WRITTEN.filter((q) => q.subjectId === subject),
-    [subject]
-  );
+  const pool = useMemo(() => {
+    const base = sangi
+      ? WRITTEN.filter((q) => sangiDifficulty(q.difficulty))
+      : WRITTEN;
+    if (subject === "all") return base;
+    if (sangi) {
+      const group = SANGI_SUBJECTS.find((g) => g.id === subject);
+      return group ? base.filter((q) => group.from.includes(q.subjectId)) : base;
+    }
+    return base.filter((q) => q.subjectId === subject);
+  }, [subject, sangi]);
 
   const set = useMemo(() => {
     const unseen = pool.filter((q) => !seen.includes(q.id));
@@ -41,12 +48,12 @@ export default function CbtPage() {
   return (
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">
-        필기 CBT
+        {EXAM_LABEL[examType]} 필기 CBT
         <TierBadge tier="Starter" note="전체 문제" />
       </h1>
       <p className="mt-2 text-muted">
         문제은행에서 계속 풀어보는 모드예요. 한 세트 {SET_SIZE}문제씩,
-        풀었던 문제는 다음 세트에서 제외돼요. 전체 {WRITTEN.length}문제 중{" "}
+        풀었던 문제는 다음 세트에서 제외돼요. 전체 {pool.length}문제 중{" "}
         {seen.length}문제 풀었어요.
       </p>
 
@@ -64,7 +71,10 @@ export default function CbtPage() {
         >
           전 과목 섞기
         </button>
-        {SUBJECTS.filter((s) => s.kind === "written").map((s) => (
+        {(sangi
+          ? SANGI_SUBJECTS
+          : SUBJECTS.filter((s) => s.kind === "written")
+        ).map((s) => (
           <button
             key={s.id}
             onClick={() => {

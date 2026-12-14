@@ -65,3 +65,52 @@ function pickPracticalMock(): Question[] {
 }
 
 export const PRACTICAL_MOCK = pickPracticalMock();
+
+// 산업기사 필기 모의고사: 3과목 구성, 어려움 제외
+const SANGI_GROUPS: string[][] = [
+  ["sw-dev", "system-mgmt"],
+  ["programming"],
+  ["db"],
+];
+
+function pickSangi(
+  difficultyOrder: string[],
+  exclude: Set<string>
+): Question[] {
+  const result: Question[] = [];
+  for (const group of SANGI_GROUPS) {
+    const pool = QUESTIONS.filter(
+      (q) =>
+        q.kind === "written" &&
+        group.includes(q.subjectId) &&
+        q.difficulty !== "어려움" &&
+        !exclude.has(q.id)
+    ).sort((a, b) => {
+      const d =
+        difficultyOrder.indexOf(a.difficulty) -
+        difficultyOrder.indexOf(b.difficulty);
+      if (d !== 0) return d;
+      return freqScore(a) - freqScore(b);
+    });
+    result.push(...pool.slice(0, PER_SUBJECT));
+  }
+  return result;
+}
+
+export const PRE_MOCK_SANGI = pickSangi(["쉬움", "보통"], new Set());
+export const FINAL_MOCK_SANGI = pickSangi(
+  ["보통", "쉬움"],
+  new Set(PRE_MOCK_SANGI.map((q) => q.id))
+);
+
+// 산업기사 실기 모의고사: 어려움 제외 혼합 20문항
+function pickPracticalMockSangi(): Question[] {
+  const practical = QUESTIONS.filter(
+    (q) => q.kind === "practical" && q.difficulty !== "어려움"
+  ).sort((a, b) => freqScore(a) - freqScore(b));
+  const coding = practical.filter((q) => q.code).slice(0, 7);
+  const theory = practical.filter((q) => !q.code).slice(0, 13);
+  return [...theory, ...coding].slice(0, 20);
+}
+
+export const PRACTICAL_MOCK_SANGI = pickPracticalMockSangi();

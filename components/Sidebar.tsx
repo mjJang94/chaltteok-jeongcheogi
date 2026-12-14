@@ -6,6 +6,7 @@ import { Suspense, useState } from "react";
 import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import Mochi from "./Mochi";
 import GoogleIcon from "./GoogleIcon";
+import { useExamType } from "@/lib/exam";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -99,6 +100,25 @@ function UserName() {
   );
 }
 
+
+function ExamToggle() {
+  const [examType, setExamType] = useExamType();
+  const btn = (active: boolean) =>
+    `flex-1 cursor-pointer rounded-xl px-2 py-2 text-[13px] font-extrabold whitespace-nowrap ${
+      active ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+    }`;
+  return (
+    <div className="flex rounded-2xl bg-card p-1" role="group" aria-label="종목 선택">
+      <button className={btn(examType === "gisa")} onClick={() => setExamType("gisa")}>
+        정보처리기사
+      </button>
+      <button className={btn(examType === "sangi")} onClick={() => setExamType("sangi")}>
+        산업기사
+      </button>
+    </div>
+  );
+}
+
 export default function Sidebar() {
   return (
     <>
@@ -107,6 +127,9 @@ export default function Sidebar() {
           <Mochi size={36} />
           찰떡<span className="text-gold">정처기</span>
         </Link>
+        <div className="mt-4 shrink-0">
+          <ExamToggle />
+        </div>
         <div className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
         <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
@@ -235,6 +258,9 @@ function MobileNav() {
             onClick={(e) => e.stopPropagation()}
           >
             <p className="mb-3 px-1 text-sm font-extrabold">더보기</p>
+            <div className="mb-3">
+              <ExamToggle />
+            </div>
             <div className="grid grid-cols-3 gap-2">
               {rest.map((m) => {
                 const active = pathname.startsWith(m.href);
