@@ -245,7 +245,7 @@ export const BATCH2: Question[] = [
     explanation: "정수 인자라 int 버전 메서드가 선택되어 3이 출력됩니다. 매개변수 타입이 다른 오버로딩입니다.",
   },
   {
-    id: "q505", subjectId: "practical", unit: "단답형", kind: "practical",
+    id: "q505", subjectId: "practical", unit: "SW 설계", kind: "practical",
     difficulty: "쉬움", frequency: "자주 나와요", verified: false,
     question:
       "객체의 인스턴스가 오직 하나만 생성되도록 보장하고, 어디서든 그 인스턴스에 접근할 수 있게 하는 디자인 패턴은?",
@@ -254,7 +254,7 @@ export const BATCH2: Question[] = [
     explanation: "싱글톤 패턴입니다. 생성자를 private으로 막고 정적 메서드로 단일 인스턴스를 반환합니다.",
   },
   {
-    id: "q506", subjectId: "practical", unit: "단답형", kind: "practical",
+    id: "q506", subjectId: "practical", unit: "DB", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: false,
     question:
       "제2정규형인 릴레이션에서 이행 함수 종속을 제거하면 어떤 정규형이 되는가?",

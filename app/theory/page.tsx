@@ -1,16 +1,77 @@
+"use client";
+
+import { useState } from "react";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 
+const CATEGORIES = [
+  { name: "전체", desc: "모든 이론 문제" },
+  { name: "DB", desc: "정규화·트랜잭션·SQL 개념" },
+  { name: "네트워크/OS", desc: "프로토콜·운영체제" },
+  { name: "SW 개발", desc: "테스트·개발 방법론" },
+  { name: "SW 설계", desc: "디자인 패턴·UML·SOLID" },
+  { name: "보안/신기술", desc: "암호화·신기술 용어" },
+] as const;
+
 export default function TheoryPage() {
-  const theory = QUESTIONS.filter((q) => q.kind === "practical" && !q.code);
+  const [cat, setCat] = useState<string>("전체");
+  const theory = QUESTIONS.filter(
+    (q) =>
+      q.kind === "practical" && !q.code && (cat === "전체" || q.unit === cat)
+  );
+
   return (
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">실기 이론</h1>
       <p className="mb-6 mt-2 text-muted">
-        실기 단답형 이론 문제예요. 실제 시험처럼 이론 문제가 한 세트로
-        출제돼요. 개념별 이론 정리 페이지는 매일 채워지고 있어요.
+        카테고리를 골라 약한 분야만 집중해서 풀어요. 문제는 매일 추가돼요.
       </p>
-      <ExamList questions={theory} />
+
+      <div className="mb-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {CATEGORIES.map((c) => {
+          const count = QUESTIONS.filter(
+            (q) =>
+              q.kind === "practical" &&
+              !q.code &&
+              (c.name === "전체" || q.unit === c.name)
+          ).length;
+          const active = cat === c.name;
+          return (
+            <button
+              key={c.name}
+              onClick={() => setCat(c.name)}
+              className={`cursor-pointer rounded-3xl border p-5 text-left transition hover:-translate-y-0.5 ${
+                active
+                  ? "border-gold bg-goldsoft"
+                  : "border-line bg-card hover:border-gold"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <b className="text-lg tracking-tight">{c.name}</b>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                    count > 0
+                      ? "bg-gold text-[#241a08]"
+                      : "bg-bg2 text-faint"
+                  }`}
+                >
+                  {count > 0 ? `${count}문제` : "준비 중"}
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm text-muted">{c.desc}</p>
+            </button>
+          );
+        })}
+      </div>
+
+      {theory.length > 0 ? (
+        <ExamList key={cat} questions={theory} />
+      ) : (
+        <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
+          {cat} 카테고리 문제는 준비 중이에요. 매일 새 문제가 추가되니 곧
+          채워져요.
+        </div>
+      )}
     </section>
   );
 }

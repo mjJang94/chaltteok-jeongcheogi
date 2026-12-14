@@ -170,7 +170,7 @@ const SEED: Question[] = [
   {
     id: "q010",
     subjectId: "practical",
-    unit: "단답형",
+    unit: "SW 설계",
     kind: "practical",
     difficulty: "쉬움",
     frequency: "자주 나와요",
