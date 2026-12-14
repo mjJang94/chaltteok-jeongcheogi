@@ -54,7 +54,8 @@ async function Stats() {
     ["약점 단원", weak ? weak[0] : "분석 중"],
   ];
 
-  // 최근 14일 일별 집계 (한국 시간 기준)
+  // 첫 기록일부터 오늘까지 일별 집계 (한국 시간 기준)
+  // 시작 전 빈 날짜는 보여주지 않고, 쉰 날은 빈칸으로 남긴다
   const dayRows = await db
     .select({
       date: sql<string>`to_char(${attempts.createdAt} at time zone 'Asia/Seoul', 'YYYY-MM-DD')`,
@@ -66,10 +67,20 @@ async function Stats() {
     .groupBy(sql`1`);
 
   const byDate = new Map(dayRows.map((r) => [r.date, r]));
+  const todayKey = new Date(Date.now() + 9 * 3600 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  const firstKey =
+    dayRows.length > 0
+      ? dayRows.map((r) => r.date).sort()[0]
+      : todayKey;
   const days: DayStat[] = [];
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() + 9 * 3600 * 1000 - i * 86400000);
-    const key = d.toISOString().slice(0, 10);
+  for (
+    let t = Date.parse(`${firstKey}T00:00:00Z`);
+    t <= Date.parse(`${todayKey}T00:00:00Z`);
+    t += 86400000
+  ) {
+    const key = new Date(t).toISOString().slice(0, 10);
     const row = byDate.get(key);
     days.push({
       date: key,
