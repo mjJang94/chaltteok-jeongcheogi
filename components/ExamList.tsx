@@ -6,6 +6,7 @@ import { SUBJECTS } from "@/lib/subjects";
 import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
 import TierBadge from "./TierBadge";
+import Mochi from "./Mochi";
 
 // 시험지 목록형: 전체 문제를 한 화면에 나열하고 실시간 채점
 // allowWriteMode: 실기 주관식 직접 입력 채점 모드 토글 제공
@@ -330,10 +331,13 @@ export default function ExamList({
                       {bookmarks.includes(q.id) ? "북마크됨" : "북마크"}
                     </button>
                     {isAnswered && (
-                      <span
-                        className={`text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
-                      >
-                        {isCorrect ? "정답" : "오답"}
+                      <span className="animate-pop flex items-center gap-1.5">
+                        <Mochi size={30} mood={isCorrect ? "happy" : "sad"} />
+                        <span
+                          className={`text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
+                        >
+                          {isCorrect ? "정답" : "오답"}
+                        </span>
                       </span>
                     )}
                   </div>
@@ -422,7 +426,7 @@ export default function ExamList({
                   )}
 
                   {isAnswered && (
-                    <div className="mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
+                    <div className="animate-fade-up mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
                       <b className="text-gold">해설</b> {q.explanation}
                       <ReportButton questionId={q.id} />
                     </div>
@@ -435,8 +439,11 @@ export default function ExamList({
       ))}
 
       {timeUp && !done && (
-        <div className="rounded-3xl border border-coral/40 bg-coral/10 p-7 text-center">
-          <p className="text-sm font-bold text-coral">시간 종료</p>
+        <div className="animate-pop rounded-3xl border border-coral/40 bg-coral/10 p-7 text-center">
+          <div className="flex justify-center">
+            <Mochi size={100} mood="sad" />
+          </div>
+          <p className="mt-2 text-sm font-bold text-coral">시간 종료</p>
           <p className="mt-1 text-4xl font-extrabold tracking-tight">
             {score}점
           </p>
@@ -453,8 +460,11 @@ export default function ExamList({
       )}
 
       {done && (
-        <div className="rounded-3xl border border-gold/40 bg-goldsoft p-7 text-center">
-          <p className="text-sm font-bold text-gold">채점 완료</p>
+        <div className="animate-pop rounded-3xl border border-gold/40 bg-goldsoft p-7 text-center">
+          <div className="flex justify-center">
+            <Mochi size={110} mood={score >= 60 ? "celebrate" : "sad"} />
+          </div>
+          <p className="mt-2 text-sm font-bold text-gold">채점 완료</p>
           <p className="mt-1 text-4xl font-extrabold tracking-tight">
             {score}점
           </p>

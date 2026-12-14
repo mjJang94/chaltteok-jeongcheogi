@@ -86,3 +86,47 @@ body {
 .animate-mochi-bar {
   animation: mochi-bar 1.2s ease-in-out infinite;
 }
+
+/* 마이크로 인터랙션 */
+@keyframes pop-in {
+  0% {
+    transform: scale(0.97);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.35s ease-out;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-fade-up,
+  .animate-mochi-bounce,
+  .animate-mochi-shadow,
+  .animate-mochi-bar {
+    animation: none;
+  }
+}

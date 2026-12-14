@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import Mochi from "./Mochi";
 
@@ -179,26 +179,76 @@ export default function Sidebar() {
   );
 }
 
+const MOBILE_MAIN = ["/", "/mock", "/past", "/weak", "/my"];
+
 function MobileNav() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const all = [...MENU, ...MENU2];
+  const main = MOBILE_MAIN.map((href) => all.find((m) => m.href === href)!);
+  const rest = all.filter((m) => !MOBILE_MAIN.includes(m.href));
+  const restActive = rest.some((m) => pathname.startsWith(m.href));
+  const itemCls = (active: boolean) =>
+    `flex flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold ${
+      active ? "bg-goldsoft text-gold" : "text-muted"
+    }`;
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto border-t border-line bg-bg2 px-2 py-2 md:hidden">
-      {all.map((m) => {
-        const active = m.href === "/" ? pathname === "/" : pathname.startsWith(m.href);
-        return (
-          <Link
-            key={m.href}
-            href={m.href}
-            className={`flex shrink-0 flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-bold ${
-              active ? "bg-goldsoft text-gold" : "text-muted"
-            }`}
+    <>
+      {open && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="animate-fade-up absolute inset-x-3 bottom-24 rounded-3xl border border-line bg-bg2 p-4"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Icon d={m.icon} />
-            {m.label}
-          </Link>
-        );
-      })}
-    </nav>
+            <p className="mb-3 px-1 text-sm font-extrabold">더보기</p>
+            <div className="grid grid-cols-3 gap-2">
+              {rest.map((m) => {
+                const active = pathname.startsWith(m.href);
+                return (
+                  <Link
+                    key={m.href}
+                    href={m.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-xs font-bold ${
+                      active ? "bg-goldsoft text-gold" : "bg-card text-muted"
+                    }`}
+                  >
+                    <Icon d={m.icon} />
+                    {m.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+      <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-bg2 px-2 py-2 md:hidden">
+        {main.map((m) => {
+          const active =
+            m.href === "/" ? pathname === "/" : pathname.startsWith(m.href);
+          return (
+            <Link
+              key={m.href}
+              href={m.href}
+              onClick={() => setOpen(false)}
+              className={itemCls(active)}
+            >
+              <Icon d={m.icon} />
+              {m.label}
+            </Link>
+          );
+        })}
+        <button
+          onClick={() => setOpen(!open)}
+          className={`cursor-pointer ${itemCls(restActive || open)}`}
+        >
+          <Icon d="M4 6h16M4 12h16M4 18h16" />
+          더보기
+        </button>
+      </nav>
+    </>
   );
 }

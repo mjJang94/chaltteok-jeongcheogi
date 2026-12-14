@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QUESTIONS } from "@/lib/questions";
 import { CONCEPTS } from "@/lib/concepts";
 import ExamList from "@/components/ExamList";
+import EmptyState from "@/components/EmptyState";
 
 export default function SearchPage() {
   const [keyword, setKeyword] = useState("");
@@ -93,9 +94,11 @@ export default function SearchPage() {
               setLabel={`검색: ${keyword.trim()}`}
             />
           ) : (
-            <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
-              검색 결과가 없어요. 다른 키워드로 찾아보세요.
-            </div>
+            <EmptyState
+              title="검색 결과가 없어요"
+              desc="다른 키워드로 찾아보세요. 문제는 매일 추가되고 있어요."
+              mood="sad"
+            />
           )}
         </>
       )}

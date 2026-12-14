@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QUESTIONS } from "@/lib/questions";
 import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
+import EmptyState from "@/components/EmptyState";
 
 export default function BookmarksPage() {
   const [ids, setIds] = useState<string[] | null>(null);
@@ -32,10 +33,10 @@ export default function BookmarksPage() {
       {ids === null ? (
         <MochiLoading label="북마크 불러오는 중" />
       ) : questions.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
-          아직 북마크한 문제가 없어요. 문제를 풀다가 헷갈리면 북마크 버튼을
-          눌러보세요.
-        </div>
+        <EmptyState
+          title="아직 북마크한 문제가 없어요"
+          desc="문제를 풀다가 헷갈리면 북마크 버튼을 눌러보세요."
+        />
       ) : (
         <ExamList questions={questions} allowWriteMode setLabel="북마크" />
       )}

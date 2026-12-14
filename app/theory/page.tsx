@@ -4,6 +4,7 @@ import { useState } from "react";
 import TierBadge from "@/components/TierBadge";
 import Link from "next/link";
 import { CONCEPTS } from "@/lib/concepts";
+import EmptyState from "@/components/EmptyState";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 
@@ -96,10 +97,10 @@ export default function TheoryPage() {
       {theory.length > 0 ? (
         <ExamList key={cat} questions={theory} allowWriteMode />
       ) : (
-        <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
-          {cat} 카테고리 문제는 준비 중이에요. 매일 새 문제가 추가되니 곧
-          채워져요.
-        </div>
+        <EmptyState
+          title={`${cat} 카테고리 문제는 준비 중이에요`}
+          desc="매일 새 문제가 추가되니 곧 채워져요."
+        />
       )}
     </section>
   );
