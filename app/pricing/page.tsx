@@ -79,6 +79,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
     category: "학습 도구",
     rows: [
       ["시험 D-day", true, true, true],
+      ["공부 진행 상황 칸반", false, true, true],
       ["공부 일정 자동 생성", false, false, true],
       ["연속 학습 기록", true, true, true],
     ],
