@@ -39,13 +39,21 @@ const ICONS = {
   info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01",
 };
 
-const MENU = [
-  { href: "/", label: "홈", icon: ICONS.home },
-  { href: "/mock", label: "모의고사", icon: ICONS.mock },
+const MENU_HOME = [{ href: "/", label: "홈", icon: ICONS.home }];
+
+const MENU_WRITTEN = [
+  { href: "/mock", label: "필기 모의고사", icon: ICONS.mock },
+  { href: "/mock/cbt", label: "필기 CBT", icon: ICONS.chart },
+];
+
+const MENU_PRACTICAL = [
+  { href: "/practical-mock", label: "실기 모의고사", icon: ICONS.mock },
   { href: "/past", label: "실기 기출", icon: ICONS.past },
   { href: "/theory", label: "실기 이론", icon: ICONS.theory },
   { href: "/coding", label: "실기 코딩", icon: ICONS.coding },
 ];
+
+const MENU = [...MENU_HOME, ...MENU_WRITTEN, ...MENU_PRACTICAL];
 
 const MENU2 = [
   { href: "/plan", label: "공부 진행 상황", icon: ICONS.plan },
@@ -61,7 +69,10 @@ const MENU2 = [
 
 function Item({ href, label, icon }: { href: string; label: string; icon: string }) {
   const pathname = usePathname();
-  const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const active =
+    href === "/" || href === "/mock"
+      ? pathname === href
+      : pathname.startsWith(href);
   return (
     <Link
       href={href}
@@ -96,7 +107,19 @@ export default function Sidebar() {
           찰떡<span className="text-gold">정처기</span>
         </Link>
         <nav className="mt-8 flex flex-col gap-1">
-          {MENU.map((m) => (
+          {MENU_HOME.map((m) => (
+            <Item key={m.href} {...m} />
+          ))}
+          <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+            필기
+          </p>
+          {MENU_WRITTEN.map((m) => (
+            <Item key={m.href} {...m} />
+          ))}
+          <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+            실기
+          </p>
+          {MENU_PRACTICAL.map((m) => (
             <Item key={m.href} {...m} />
           ))}
         </nav>

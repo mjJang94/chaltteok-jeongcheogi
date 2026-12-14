@@ -15,8 +15,8 @@ import { SUBJECTS } from "@/lib/subjects";
 const MENU_CARDS = [
   {
     href: "/mock",
-    title: "모의고사",
-    desc: "필기 4과목 섞어서 실전처럼",
+    title: "필기 모의고사",
+    desc: "출제 빈도 높은 문제만 추려서",
     icon: "✎",
   },
   {

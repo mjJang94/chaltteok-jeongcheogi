@@ -53,3 +53,15 @@ function pickCbt(): Question[] {
 }
 
 export const CBT_MOCK = pickCbt();
+
+// 실기 모의고사: 기출 응용·이론·코딩 혼합 20문항, 자주 출제 우선
+function pickPracticalMock(): Question[] {
+  const practical = QUESTIONS.filter((q) => q.kind === "practical").sort(
+    (a, b) => freqScore(a) - freqScore(b)
+  );
+  const coding = practical.filter((q) => q.code).slice(0, 7);
+  const theory = practical.filter((q) => !q.code).slice(0, 13);
+  return [...theory, ...coding].slice(0, 20);
+}
+
+export const PRACTICAL_MOCK = pickPracticalMock();
