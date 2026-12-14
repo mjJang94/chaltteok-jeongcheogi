@@ -25,6 +25,7 @@ export default function RootLayout({
                 <Link href="/study" className="hover:text-gold">과목별 공부</Link>
                 <Link href="/quiz" className="hover:text-gold">오늘의 문제</Link>
                 <Link href="/my" className="hover:text-gold">내 기록</Link>
+                <Link href="/pricing" className="hover:text-gold">요금제</Link>
               </div>
               <p>
                 찰떡정처기 · 기출 원문 출처: 한국산업인력공단 · 해설과 응용

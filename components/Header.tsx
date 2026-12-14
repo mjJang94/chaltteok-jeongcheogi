@@ -15,6 +15,7 @@ export default function Header() {
           <Link href="/study" className="hover:text-ink">과목별 공부</Link>
           <Link href="/quiz" className="hover:text-ink">오늘의 문제</Link>
           <Link href="/my" className="hover:text-ink">내 기록</Link>
+          <Link href="/pricing" className="hover:text-ink">요금제</Link>
         </nav>
         <div className="flex-1" />
         <Suspense fallback={null}><Show when="signed-out">
