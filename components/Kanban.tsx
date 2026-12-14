@@ -138,7 +138,7 @@ export default function Kanban({ stats }: { stats: UnitStat[] }) {
                       className="cursor-grab rounded-2xl border border-line bg-card p-3.5 active:cursor-grabbing"
                     >
                       <span className="text-[11px] font-extrabold tracking-wide text-gold">
-                        {subject?.no} · {subject?.name}
+                        {subject?.kind === "practical" ? "실기" : `필기 ${subject?.no}`} · {subject?.name}
                       </span>
                       <b className="mt-0.5 block text-[15px] tracking-tight">
                         {u.name}

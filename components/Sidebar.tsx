@@ -102,11 +102,12 @@ export default function Sidebar() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
-        <Link href="/" className="flex items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
+        <Link href="/" className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
           <Mochi size={36} />
           찰떡<span className="text-gold">정처기</span>
         </Link>
-        <nav className="mt-8 flex flex-col gap-1">
+        <div className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
+        <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
             <Item key={m.href} {...m} />
           ))}
@@ -124,13 +125,13 @@ export default function Sidebar() {
           ))}
         </nav>
         <div className="my-4 border-t border-line" />
-        <nav className="flex flex-col gap-1">
+        <nav className="flex flex-col gap-1 pb-2">
           {MENU2.map((m) => (
             <Item key={m.href} {...m} />
           ))}
         </nav>
-        <div className="flex-1" />
-        <div className="border-t border-line pt-4">
+        </div>
+        <div className="shrink-0 border-t border-line pt-4">
           <Suspense
             fallback={
               <div className="animate-mochi-bounce flex justify-center py-1">
