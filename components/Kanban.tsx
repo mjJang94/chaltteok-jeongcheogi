@@ -24,10 +24,25 @@ export default function Kanban({ stats }: { stats: UnitStat[] }) {
   const [ddays, setDdays] = useState<{ written: number; practical: number } | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setBoard(JSON.parse(saved));
-    } catch {}
+    // 계정에 저장된 플랜을 먼저 불러오고, 없으면 브라우저 저장본 사용
+    fetch("/api/plan")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.board && Object.keys(data.board).length > 0) {
+          setBoard(data.board);
+          return;
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) setBoard(JSON.parse(saved));
+        } catch {}
+      })
+      .catch(() => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) setBoard(JSON.parse(saved));
+        } catch {}
+      });
     setDdays({ written: dday(EXAM.writtenStart), practical: dday(EXAM.practical) });
   }, []);
 
@@ -37,6 +52,12 @@ export default function Kanban({ stats }: { stats: UnitStat[] }) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch {}
+      // 로그인 상태면 계정에도 저장
+      fetch("/api/plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ unitId, status: col }),
+      }).catch(() => {});
       return next;
     });
   }

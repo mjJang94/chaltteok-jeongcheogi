@@ -39,3 +39,18 @@ export const reports = pgTable("reports", {
     .notNull()
     .defaultNow(),
 });
+
+// 칸반 학습 플랜 상태. 사용자·단원별 한 행.
+import { primaryKey } from "drizzle-orm/pg-core";
+export const planStates = pgTable(
+  "plan_states",
+  {
+    userId: text("user_id").notNull(),
+    unitId: text("unit_id").notNull(),
+    status: text("status").notNull(), // todo | doing | review | done
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.unitId] })]
+);
