@@ -18,7 +18,7 @@ const TIERS = [
   {
     name: "Starter",
     price: "4,400원",
-    priceNote: "부가세 별도 · 결제 시 4,840원",
+    priceNote: "부가세 포함",
     desc: "광고 없이 전부 풀어요",
     features: [
       "광고 없음",
@@ -32,7 +32,7 @@ const TIERS = [
   {
     name: "Premium",
     price: "11,000원",
-    priceNote: "부가세 별도 · 결제 시 12,100원",
+    priceNote: "부가세 포함",
     desc: "나에게 맞춰서 준비해요",
     features: [
       "Starter의 모든 기능",
