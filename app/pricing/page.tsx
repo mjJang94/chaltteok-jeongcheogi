@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 const TIERS = [
   {
     name: "Free",
@@ -40,6 +42,63 @@ const TIERS = [
   },
 ];
 
+// 값: true = 사용 가능, false = 사용 불가, 문자열 = 제한 조건
+type Cell = boolean | string;
+
+const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
+  {
+    category: "문제 풀기",
+    rows: [
+      ["오늘의 문제", "하루 5문제", true, true],
+      ["과목별 문제", "맛보기", true, true],
+      ["단원별 퀴즈", false, true, true],
+      ["랜덤 실전 문제", false, true, true],
+      ["모의고사", "월 1회", "무제한", "무제한"],
+      ["기출 회차별 문제", "최근 1회차", true, true],
+    ],
+  },
+  {
+    category: "이론 학습",
+    rows: [
+      ["이론 개념 페이지", "핵심 일부", true, true],
+      ["출제 빈도·중요도 표시", true, true, true],
+      ["개념과 연결된 바로 풀기 문제", false, true, true],
+    ],
+  },
+  {
+    category: "기록과 분석",
+    rows: [
+      ["오답노트", "최근 10개", true, true],
+      ["정답률·푼 문제 기록", true, true, true],
+      ["약점 단원 분석", false, false, true],
+      ["약점 맞춤 출제", false, false, true],
+      ["점수 예측·합격 가능성", false, false, true],
+    ],
+  },
+  {
+    category: "학습 도구",
+    rows: [
+      ["시험 D-day", true, true, true],
+      ["공부 일정 자동 생성", false, false, true],
+      ["연속 학습 기록", true, true, true],
+    ],
+  },
+  {
+    category: "기타",
+    rows: [
+      ["광고", "표시됨", "없음", "없음"],
+      ["오류 신고 처리", "일반", "일반", "우선"],
+    ],
+  },
+];
+
+function Mark({ value }: { value: Cell }) {
+  if (value === true)
+    return <span className="font-extrabold text-leaf">✓</span>;
+  if (value === false) return <span className="text-faint">—</span>;
+  return <span className="text-[13px] font-semibold text-muted">{value}</span>;
+}
+
 export default function PricingPage() {
   return (
     <section className="py-10">
@@ -79,6 +138,68 @@ export default function PricingPage() {
             </button>
           </div>
         ))}
+      </div>
+
+      <h2 className="mb-4 mt-12 text-2xl font-extrabold tracking-tight">
+        기능 비교
+      </h2>
+      <div className="overflow-x-auto rounded-3xl border border-line bg-card">
+        <table className="w-full min-w-[560px] border-collapse text-[14.5px]">
+          <thead>
+            <tr className="border-b border-line text-left">
+              <th className="px-5 py-4 font-bold text-muted">기능</th>
+              <th className="w-28 px-3 py-4 text-center font-extrabold">
+                Free
+                <span className="block text-xs font-semibold text-faint">
+                  0원
+                </span>
+              </th>
+              <th className="w-28 px-3 py-4 text-center font-extrabold">
+                Starter
+                <span className="block text-xs font-semibold text-faint">
+                  5,000원
+                </span>
+              </th>
+              <th className="w-28 bg-goldsoft px-3 py-4 text-center font-extrabold text-gold">
+                Premium
+                <span className="block text-xs font-semibold text-gold/70">
+                  10,000원
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARISON.map((group) => (
+              <Fragment key={group.category}>
+                <tr className="bg-bg2">
+                  <td
+                    colSpan={4}
+                    className="px-5 py-2.5 text-[13px] font-extrabold tracking-wide text-gold"
+                  >
+                    {group.category}
+                  </td>
+                </tr>
+                {group.rows.map(([label, free, starter, premium]) => (
+                  <tr
+                    key={label}
+                    className="border-b border-line/60 last:border-0"
+                  >
+                    <td className="px-5 py-3">{label}</td>
+                    <td className="px-3 py-3 text-center">
+                      <Mark value={free} />
+                    </td>
+                    <td className="px-3 py-3 text-center">
+                      <Mark value={starter} />
+                    </td>
+                    <td className="bg-goldsoft/50 px-3 py-3 text-center">
+                      <Mark value={premium} />
+                    </td>
+                  </tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p className="mt-5 text-sm text-muted">
         지금은 무료로 모든 기능을 써볼 수 있어요. 유료 패스는 정식 오픈 때
