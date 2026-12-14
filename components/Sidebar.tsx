@@ -3,21 +3,50 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import Mochi from "./Mochi";
 
+function Icon({ d }: { d: string }) {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+const ICONS = {
+  home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
+  mock: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z",
+  past: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
+  theory: "M4 6h16M4 12h16M4 18h10",
+  coding: "m8 6-6 6 6 6M16 6l6 6-6 6",
+  plan: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z",
+  chart: "M3 3v18h18M8 17V9M13 17V5M18 17v-7",
+  tag: "M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4zM7 7h.01",
+};
+
 const MENU = [
-  { href: "/", label: "홈", icon: "⌂" },
-  { href: "/mock", label: "모의고사", icon: "✎" },
-  { href: "/past", label: "실기 기출", icon: "▤" },
-  { href: "/theory", label: "실기 이론", icon: "☰" },
-  { href: "/coding", label: "실기 코딩", icon: "</>" },
+  { href: "/", label: "홈", icon: ICONS.home },
+  { href: "/mock", label: "모의고사", icon: ICONS.mock },
+  { href: "/past", label: "실기 기출", icon: ICONS.past },
+  { href: "/theory", label: "실기 이론", icon: ICONS.theory },
+  { href: "/coding", label: "실기 코딩", icon: ICONS.coding },
 ];
 
 const MENU2 = [
-  { href: "/plan", label: "공부 진행 상황", icon: "▦" },
-  { href: "/my", label: "내 기록", icon: "◔" },
-  { href: "/pricing", label: "요금제", icon: "◆" },
+  { href: "/plan", label: "공부 진행 상황", icon: ICONS.plan },
+  { href: "/my", label: "내 기록", icon: ICONS.chart },
+  { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
 
 function Item({ href, label, icon }: { href: string; label: string; icon: string }) {
@@ -27,21 +56,30 @@ function Item({ href, label, icon }: { href: string; label: string; icon: string
     <Link
       href={href}
       className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold transition ${
-        active
-          ? "bg-goldsoft text-gold"
-          : "text-muted hover:bg-card hover:text-ink"
+        active ? "bg-goldsoft text-gold" : "text-muted hover:bg-card hover:text-ink"
       }`}
     >
-      <span className="w-6 text-center text-[15px]">{icon}</span>
+      <Icon d={icon} />
       {label}
     </Link>
+  );
+}
+
+function UserName() {
+  const { user } = useUser();
+  const name =
+    user?.fullName ??
+    user?.firstName ??
+    user?.primaryEmailAddress?.emailAddress ??
+    "";
+  return (
+    <span className="min-w-0 truncate text-sm font-bold text-ink">{name}</span>
   );
 }
 
 export default function Sidebar() {
   return (
     <>
-      {/* 데스크톱·태블릿 사이드바 */}
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
         <Link href="/" className="flex items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
           <Mochi size={36} />
@@ -73,14 +111,13 @@ export default function Sidebar() {
             <Show when="signed-in">
               <div className="flex items-center gap-3 px-2">
                 <UserButton />
-                <span className="text-sm font-semibold text-muted">로그인됨</span>
+                <UserName />
               </div>
             </Show>
           </Suspense>
         </div>
       </aside>
 
-      {/* 모바일 상단바 + 하단 메뉴 */}
       <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur md:hidden">
         <Mochi size={32} />
         <span className="text-lg font-extrabold tracking-tight">
@@ -98,7 +135,10 @@ export default function Sidebar() {
         </Suspense>
         <Suspense fallback={null}>
           <Show when="signed-in">
-            <UserButton />
+            <div className="flex items-center gap-2">
+              <UserName />
+              <UserButton />
+            </div>
           </Show>
         </Suspense>
       </header>
@@ -118,11 +158,11 @@ function MobileNav() {
           <Link
             key={m.href}
             href={m.href}
-            className={`flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-bold ${
+            className={`flex shrink-0 flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-bold ${
               active ? "bg-goldsoft text-gold" : "text-muted"
             }`}
           >
-            <span className="text-base leading-none">{m.icon}</span>
+            <Icon d={m.icon} />
             {m.label}
           </Link>
         );
