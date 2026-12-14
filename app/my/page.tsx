@@ -129,6 +129,15 @@ async function Stats() {
           틀린 문제만 모아서 다시 풀어요
         </span>
       </Link>
+      <Link
+        href="/my/bookmarks"
+        className="mt-4 block rounded-3xl border border-line bg-card p-6 transition hover:border-gold"
+      >
+        <b className="text-lg">북마크</b>
+        <span className="mt-1 block text-sm text-muted">
+          헷갈려서 저장해둔 문제만 모아서 다시 풀어요
+        </span>
+      </Link>
     </>
   );
 }

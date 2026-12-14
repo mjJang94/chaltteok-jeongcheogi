@@ -26,7 +26,7 @@ export default async function PastSetPage({
           ? `${roundLabel} 출제 경향을 분석한 자체 제작 응용 문제 ${practical.length}개예요. 랜덤 순서로 섞어서 풀 수도 있어요.`
           : `기출 개념과 출제 경향을 응용한 자체 제작 문제 ${practical.length}개예요. 랜덤 순서로 섞어서 풀 수도 있어요.`}
       </p>
-      <ExamList questions={practical} allowWriteMode />
+      <ExamList questions={practical} allowWriteMode timeLimitSec={9000} setLabel="실기 기출 응용 세트" />
     </section>
   );
 }

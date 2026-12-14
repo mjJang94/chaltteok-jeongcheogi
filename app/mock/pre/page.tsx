@@ -15,7 +15,7 @@ export default function PreMockPage() {
         과목별 5문항씩 {PRE_MOCK.length}문항이에요. 틀린 단원은 공부 진행
         상황 칸반에서 복습 필요로 옮겨 두면 좋아요.
       </p>
-      <ExamList questions={PRE_MOCK} groupBySubject />
+      <ExamList questions={PRE_MOCK} groupBySubject timeLimitSec={1800} setLabel="사전 모의고사" />
     </section>
   );
 }

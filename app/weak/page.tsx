@@ -159,7 +159,7 @@ async function WeakContent() {
       <p className="mb-5 text-sm text-muted">
         약점 단원에서 틀렸거나 아직 안 푼 문제를 우선으로 20문제를 골랐어요.
       </p>
-      <ExamList questions={set} allowWriteMode />
+      <ExamList questions={set} allowWriteMode timeLimitSec={1800} setLabel="약점 맞춤 출제" />
     </>
   );
 }

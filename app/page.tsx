@@ -6,6 +6,7 @@ import MochiLoading from "@/components/MochiLoading";
 import Mochi from "@/components/Mochi";
 import Quiz from "@/components/Quiz";
 import DdayCards from "@/components/DdayCards";
+import ContinueCard from "@/components/ContinueCard";
 import { QUESTIONS } from "@/lib/questions";
 import { dailyQuestions } from "@/lib/daily";
 import { SUBJECTS } from "@/lib/subjects";
@@ -163,6 +164,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ContinueCard />
 
       <section className="mt-12">
         <div className="mb-5 flex flex-wrap items-end gap-3">

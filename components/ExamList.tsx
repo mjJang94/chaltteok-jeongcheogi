@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import { gradeWritten, isWritable } from "@/lib/grade";
@@ -13,10 +13,14 @@ export default function ExamList({
   questions,
   groupBySubject = false,
   allowWriteMode = false,
+  timeLimitSec,
+  setLabel,
 }: {
   questions: Question[];
   groupBySubject?: boolean;
   allowWriteMode?: boolean;
+  timeLimitSec?: number;
+  setLabel?: string;
 }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [order, setOrder] = useState<Question[]>(questions);
@@ -24,6 +28,87 @@ export default function ExamList({
   const [writeMode, setWriteMode] = useState(false);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [written, setWritten] = useState<Record<string, boolean>>({});
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [timeUp, setTimeUp] = useState(false);
+  const restored = useRef(false);
+  const progressKey =
+    typeof window !== "undefined"
+      ? `exam-progress:${window.location.pathname}:${questions.map((q) => q.id).join(",")}`
+      : "";
+
+  // 이어 풀기: 저장된 진행 상황 복원
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(progressKey);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        setPicked(saved.picked ?? {});
+        setWritten(saved.written ?? {});
+        setInputs(saved.inputs ?? {});
+        if (saved.writeMode) setWriteMode(true);
+      }
+      setBookmarks(JSON.parse(localStorage.getItem("bookmarks") ?? "[]"));
+    } catch {}
+    restored.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 진행 상황 저장 (홈 이어 풀기 카드용 요약 포함)
+  useEffect(() => {
+    if (!restored.current || !progressKey) return;
+    const answeredCount = new Set([
+      ...Object.keys(picked),
+      ...Object.keys(written),
+    ]).size;
+    try {
+      if (answeredCount === 0) {
+        localStorage.removeItem(progressKey);
+      } else {
+        localStorage.setItem(
+          progressKey,
+          JSON.stringify({ picked, written, inputs, writeMode })
+        );
+      }
+      const summaries = JSON.parse(
+        localStorage.getItem("exam-progress-summary") ?? "{}"
+      );
+      if (answeredCount === 0 || answeredCount >= questions.length) {
+        delete summaries[progressKey];
+      } else {
+        summaries[progressKey] = {
+          label: setLabel ?? document.title.replace(" | 찰떡정처기", ""),
+          href: window.location.pathname + window.location.search,
+          answered: answeredCount,
+          total: questions.length,
+          updatedAt: Date.now(),
+        };
+      }
+      localStorage.setItem("exam-progress-summary", JSON.stringify(summaries));
+    } catch {}
+  }, [picked, written, inputs, writeMode, progressKey, questions.length, setLabel]);
+
+  // 실전 타이머
+  useEffect(() => {
+    if (remaining === null || remaining <= 0) return;
+    const t = setTimeout(() => {
+      if (remaining === 1) setTimeUp(true);
+      setRemaining(remaining - 1);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [remaining]);
+
+  function toggleBookmark(id: string) {
+    setBookmarks((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((b) => b !== id)
+        : [...prev, id];
+      try {
+        localStorage.setItem("bookmarks", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }
 
   const answeredIds = new Set([
     ...Object.keys(picked),
@@ -41,6 +126,8 @@ export default function ExamList({
     setPicked({});
     setWritten({});
     setInputs({});
+    setRemaining(null);
+    setTimeUp(false);
   }
 
   function toggleRandom() {
@@ -55,7 +142,8 @@ export default function ExamList({
   }
 
   function pick(q: Question, idx: number) {
-    if (picked[q.id] !== undefined || written[q.id] !== undefined) return;
+    if (timeUp || picked[q.id] !== undefined || written[q.id] !== undefined)
+      return;
     setPicked((prev) => ({ ...prev, [q.id]: idx }));
     fetch("/api/attempts", {
       method: "POST",
@@ -66,7 +154,7 @@ export default function ExamList({
 
   function submitWritten(q: Question) {
     const input = inputs[q.id] ?? "";
-    if (!input.trim() || written[q.id] !== undefined) return;
+    if (timeUp || !input.trim() || written[q.id] !== undefined) return;
     setWritten((prev) => ({ ...prev, [q.id]: gradeWritten(q, input) }));
     fetch("/api/attempts", {
       method: "POST",
@@ -127,6 +215,24 @@ export default function ExamList({
             >
               주관식 직접 입력
             </button>
+          </span>
+        )}
+        {timeLimitSec && remaining === null && !timeUp && (
+          <button
+            onClick={() => setRemaining(timeLimitSec)}
+            className="cursor-pointer rounded-full bg-card px-3.5 py-1.5 text-[13px] font-bold text-muted hover:text-ink"
+          >
+            실전 타이머 시작 ({Math.round(timeLimitSec / 60)}분)
+          </button>
+        )}
+        {remaining !== null && (
+          <span
+            className={`rounded-full px-3.5 py-1.5 text-[13px] font-extrabold ${
+              remaining <= 60 ? "bg-coral/15 text-coral" : "bg-card text-ink"
+            }`}
+          >
+            남은 시간 {String(Math.floor(remaining / 60)).padStart(2, "0")}:
+            {String(remaining % 60).padStart(2, "0")}
           </span>
         )}
         <button
@@ -212,9 +318,20 @@ export default function ExamList({
                         실행 검증 완료
                       </span>
                     )}
+                    <button
+                      onClick={() => toggleBookmark(q.id)}
+                      aria-label="북마크"
+                      className={`ml-auto cursor-pointer rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                        bookmarks.includes(q.id)
+                          ? "bg-gold text-[#241a08]"
+                          : "bg-bg2 text-muted hover:text-ink"
+                      }`}
+                    >
+                      {bookmarks.includes(q.id) ? "북마크됨" : "북마크"}
+                    </button>
                     {isAnswered && (
                       <span
-                        className={`ml-auto text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
+                        className={`text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
                       >
                         {isCorrect ? "정답" : "오답"}
                       </span>
@@ -316,6 +433,24 @@ export default function ExamList({
           </div>
         </div>
       ))}
+
+      {timeUp && !done && (
+        <div className="rounded-3xl border border-coral/40 bg-coral/10 p-7 text-center">
+          <p className="text-sm font-bold text-coral">시간 종료</p>
+          <p className="mt-1 text-4xl font-extrabold tracking-tight">
+            {score}점
+          </p>
+          <p className="mt-2 text-muted">
+            {order.length}문제 중 {answered}문제 풀고 {correct}문제 정답
+          </p>
+          <button
+            onClick={reset}
+            className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          >
+            다시 풀기
+          </button>
+        </div>
+      )}
 
       {done && (
         <div className="rounded-3xl border border-gold/40 bg-goldsoft p-7 text-center">

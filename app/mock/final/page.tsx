@@ -15,7 +15,7 @@ export default function FinalMockPage() {
         과목별 5문항씩 {FINAL_MOCK.length}문항이에요. 실제 시험처럼 랜덤
         순서로 섞어서 풀어 보세요.
       </p>
-      <ExamList questions={FINAL_MOCK} groupBySubject />
+      <ExamList questions={FINAL_MOCK} groupBySubject timeLimitSec={1800} setLabel="파이널 모의고사" />
     </section>
   );
 }
