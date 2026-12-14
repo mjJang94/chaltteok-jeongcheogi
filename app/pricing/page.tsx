@@ -4,6 +4,7 @@ const TIERS = [
   {
     name: "Free",
     price: "0원",
+    priceNote: "무료",
     desc: "맛보기로 시작해요",
     features: [
       "오늘의 문제 하루 5문제",
@@ -16,7 +17,8 @@ const TIERS = [
   },
   {
     name: "Starter",
-    price: "5,000원",
+    price: "4,400원",
+    priceNote: "부가세 별도 · 결제 시 4,840원",
     desc: "광고 없이 전부 풀어요",
     features: [
       "광고 없음",
@@ -29,7 +31,8 @@ const TIERS = [
   },
   {
     name: "Premium",
-    price: "10,000원",
+    price: "11,000원",
+    priceNote: "부가세 별도 · 결제 시 12,100원",
     desc: "나에게 맞춰서 준비해요",
     features: [
       "Starter의 모든 기능",
@@ -122,6 +125,9 @@ export default function PricingPage() {
               {t.name}
             </span>
             <b className="mt-1.5 block text-3xl tracking-tight">{t.price}</b>
+            <span className="block text-xs font-semibold text-faint">
+              {t.priceNote}
+            </span>
             <span className="mt-1 block text-sm text-muted">{t.desc}</span>
             <ul className="mt-5 space-y-2 text-[14.5px]">
               {t.features.map((f) => (
@@ -158,13 +164,13 @@ export default function PricingPage() {
               <th className="w-28 px-3 py-4 text-center font-extrabold">
                 Starter
                 <span className="block text-xs font-semibold text-faint">
-                  5,000원
+                  4,400원
                 </span>
               </th>
               <th className="w-28 bg-goldsoft px-3 py-4 text-center font-extrabold text-gold">
                 Premium
                 <span className="block text-xs font-semibold text-gold/70">
-                  10,000원
+                  11,000원
                 </span>
               </th>
             </tr>
