@@ -9,8 +9,8 @@ export default function PastPage() {
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">실기 기출</h1>
       <p className="mb-6 mt-2 text-muted">
-        회차별 기출을 랜덤 순서로 풀고 실시간 채점해요. 공단 공개 기출 원문
-        세트는 준비 중이고, 지금은 기출 개념 응용 세트를 먼저 풀 수 있어요.
+        회차별 기출을 랜덤 순서로 풀고 실시간 채점해요. 실기 기출은 공단이
+        공식 공개하지 않아서, 회차별 출제 경향을 분석한 자체 제작 응용 세트로 채워 나가요.
       </p>
 
       <Link
@@ -49,7 +49,7 @@ export default function PastPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-muted">
-                  기출 원문과 해설, 회차 분석을 준비하고 있어요.
+                  이 회차 출제 경향 응용 세트와 해설을 준비하고 있어요.
                 </p>
               </div>
             ))}
