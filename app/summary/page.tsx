@@ -57,6 +57,15 @@ export default function SummaryPage() {
         <nav className="mt-6 rounded-3xl bg-bg2 p-5 print:bg-[#faf6ec]">
           <b className="tracking-tight">목차</b>
           <ol className="mt-2 grid gap-1 text-sm text-muted print:text-[#5c5344] sm:grid-cols-2">
+            {Array.from(new Set(CHEATSHEET.map((sec) => sec.group))).map(
+              (group) => (
+                <li key={group}>
+                  ★ {group} 치트시트 (
+                  {CHEATSHEET.filter((sec) => sec.group === group).length}개
+                  영역)
+                </li>
+              )
+            )}
             {categories.map((cat, i) => (
               <li key={cat}>
                 {i + 1}. {cat} (
@@ -72,12 +81,12 @@ export default function SummaryPage() {
               <span className="text-gold">★</span> {group} 치트시트
             </h3>
             {CHEATSHEET.filter((s) => s.group === group).map((sec) => (
-              <div key={sec.id} className="mt-6 print:break-inside-avoid">
-                <h4 className="text-lg font-extrabold tracking-tight">
+              <div key={sec.id} className="mt-6">
+                <h4 className="text-lg font-extrabold tracking-tight print:break-after-avoid">
                   {sec.title}
                 </h4>
                 {sec.tables?.map((t) => (
-                  <div key={t.caption} className="mt-3 overflow-x-auto">
+                  <div key={t.caption} className="mt-3 overflow-x-auto print:break-inside-avoid print:overflow-visible">
                     {t.caption && (
                       <p className="mb-1.5 text-sm font-bold text-gold">
                         {t.caption}
@@ -102,7 +111,7 @@ export default function SummaryPage() {
                             {row.map((cell, ci) => (
                               <td
                                 key={ci}
-                                className="border border-line px-3 py-1.5 leading-relaxed print:border-[#e8dfc9]"
+                                className="border border-line px-3 py-1.5 leading-relaxed print:break-words print:border-[#e8dfc9]"
                               >
                                 {cell}
                               </td>
@@ -114,19 +123,19 @@ export default function SummaryPage() {
                   </div>
                 ))}
                 {sec.codes?.map((c) => (
-                  <div key={c.caption} className="mt-3">
+                  <div key={c.caption} className="mt-3 print:break-inside-avoid">
                     {c.caption && (
                       <p className="mb-1.5 text-sm font-bold text-gold">
                         {c.caption} ({c.lang})
                       </p>
                     )}
-                    <pre className="overflow-x-auto rounded-2xl bg-[#14110d] p-4 text-[13px] leading-relaxed text-[#f5ead2] print:bg-[#1c1813]">
+                    <pre className="overflow-x-auto rounded-2xl bg-[#14110d] p-4 text-[13px] leading-relaxed text-[#f5ead2] print:overflow-visible print:bg-[#1c1813] print:whitespace-pre-wrap print:break-words">
                       {c.code}
                     </pre>
                   </div>
                 ))}
                 {sec.notes && (
-                  <ul className="mt-3 grid gap-1 rounded-2xl bg-bg2 p-4 print:bg-[#faf6ec]">
+                  <ul className="mt-3 grid gap-1 rounded-2xl bg-bg2 p-4 print:break-inside-avoid print:bg-[#faf6ec]">
                     {sec.notes.map((n) => (
                       <li key={n} className="flex gap-2 text-sm leading-relaxed">
                         <span className="text-gold">✓</span>

@@ -42,7 +42,7 @@ export default function RootLayout({
             <main className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-5 md:pb-16">
               {children}
             </main>
-            <footer className="border-t border-line">
+            <footer className="site-footer border-t border-line">
               <div className="mx-auto max-w-6xl px-4 py-8 text-[13px] text-faint sm:px-5">
                 <p>
                   찰떡정처기 · 문제와 해설, 이론 정리는 출제 경향 분석 기반

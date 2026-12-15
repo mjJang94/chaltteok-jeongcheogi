@@ -154,12 +154,28 @@ body {
   border-radius: 8px;
 }
 
+@page {
+  margin: 14mm;
+}
+
 @media print {
-  aside, header, nav, footer {
+  /* 사이드바·모바일 바·사이트 푸터만 숨긴다. 요약본 문서 안의
+     표지(header)·목차(nav)·마무리(footer)는 인쇄에 나와야 한다. */
+  aside,
+  body > header,
+  body > nav,
+  .site-footer {
     display: none !important;
   }
   main {
     margin: 0 !important;
     padding: 0 !important;
+  }
+  /* 코드 블록(어두운 배경+밝은 글자)과 틴트 박스가 배경 그래픽
+     설정과 무관하게 그대로 찍히도록 강제한다. */
+  .summary-doc,
+  .summary-doc * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
