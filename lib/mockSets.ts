@@ -107,9 +107,13 @@ export const FINAL_MOCK_SANGI = pickSangi(
 function pickPracticalMockSangi(): Question[] {
   const practical = QUESTIONS.filter(
     (q) => q.kind === "practical" && q.difficulty !== "어려움"
-  ).sort((a, b) => freqScore(a) - freqScore(b));
-  const coding = practical.filter((q) => q.code).slice(0, 7);
-  const theory = practical.filter((q) => !q.code).slice(0, 13);
+  ).sort((a, b) => {
+    const d =
+      (a.difficulty === "쉬움" ? 0 : 1) - (b.difficulty === "쉬움" ? 0 : 1);
+    return d !== 0 ? d : freqScore(a) - freqScore(b);
+  });
+  const coding = practical.filter((q) => q.code).slice(0, 5);
+  const theory = practical.filter((q) => !q.code).slice(0, 15);
   return [...theory, ...coding].slice(0, 20);
 }
 

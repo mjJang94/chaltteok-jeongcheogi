@@ -6,6 +6,7 @@ import TierBadge from "@/components/TierBadge";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 import { CURRICULUM, QUESTION_TOPIC } from "@/lib/curriculum";
+import { useExamType, sangiDifficulty } from "@/lib/exam";
 
 const IMPORTANCE_STYLE: Record<string, string> = {
   필수: "bg-coral/15 text-coral",
@@ -14,11 +15,17 @@ const IMPORTANCE_STYLE: Record<string, string> = {
 };
 
 export default function CodingPage() {
+  const [examType] = useExamType();
   const [lang, setLang] = useState("C언어");
   const [topic, setTopic] = useState<string | null>(null);
 
   const language = CURRICULUM.find((l) => l.name === lang)!;
-  const langQuestions = QUESTIONS.filter((q) => q.code && q.unit === lang);
+  const langQuestions = QUESTIONS.filter(
+    (q) =>
+      q.code &&
+      q.unit === lang &&
+      (examType !== "sangi" || sangiDifficulty(q.difficulty))
+  );
   const shown = topic
     ? langQuestions.filter((q) => QUESTION_TOPIC[q.id] === topic)
     : langQuestions;
@@ -130,7 +137,7 @@ export default function CodingPage() {
             </span>
           </h2>
           {shown.length > 0 ? (
-            <ExamList key={`${lang}-${topic ?? "all"}`} questions={shown} allowWriteMode />
+            <ExamList key={`${lang}-${topic ?? "all"}-${examType}`} questions={shown} allowWriteMode />
           ) : (
             <div className="rounded-3xl border border-line bg-card p-8 text-center text-muted">
               이 주제 문제는 준비 중이에요. 매일 새 문제가 추가되니 곧

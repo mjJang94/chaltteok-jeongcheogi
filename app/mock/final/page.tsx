@@ -23,7 +23,7 @@ export default function FinalMockPage() {
         key={examType}
         questions={set}
         groupBySubject
-        timeLimitSec={1800}
+        timeLimitSec={examType === "sangi" ? 1320 : 1800}
         setLabel="파이널 모의고사"
       />
     </section>

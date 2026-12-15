@@ -7,6 +7,7 @@ import { CONCEPTS } from "@/lib/concepts";
 import EmptyState from "@/components/EmptyState";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
+import { useExamType, sangiDifficulty } from "@/lib/exam";
 
 const CATEGORIES = [
   { name: "전체", desc: "모든 이론 문제" },
@@ -18,10 +19,14 @@ const CATEGORIES = [
 ] as const;
 
 export default function TheoryPage() {
+  const [examType] = useExamType();
   const [cat, setCat] = useState<string>("전체");
   const theory = QUESTIONS.filter(
     (q) =>
-      q.kind === "practical" && !q.code && (cat === "전체" || q.unit === cat)
+      q.kind === "practical" &&
+      !q.code &&
+      (examType !== "sangi" || sangiDifficulty(q.difficulty)) &&
+      (cat === "전체" || q.unit === cat)
   );
 
   return (
@@ -95,7 +100,7 @@ export default function TheoryPage() {
         이론 문제 풀기
       </h2>
       {theory.length > 0 ? (
-        <ExamList key={cat} questions={theory} allowWriteMode />
+        <ExamList key={`${cat}-${examType}`} questions={theory} allowWriteMode />
       ) : (
         <EmptyState
           title={`${cat} 카테고리 문제는 준비 중이에요`}
