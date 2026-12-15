@@ -2,7 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
-import { QUESTIONS } from "@/lib/questions";
+import { ALL_QUESTIONS as QUESTIONS } from "@/lib/questions";
 import { gradeWritten } from "@/lib/grade";
 
 // 풀이 기록 저장. 정답 여부는 서버에서 문제 은행과 대조해 판정한다.

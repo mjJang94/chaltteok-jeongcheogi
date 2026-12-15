@@ -5,7 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
-import { QUESTIONS, type Question } from "@/lib/questions";
+import { ALL_QUESTIONS as QUESTIONS, type Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import Quiz from "@/components/Quiz";
 import MochiLoading from "@/components/MochiLoading";

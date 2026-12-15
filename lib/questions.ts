@@ -192,3 +192,7 @@ const SEED: Question[] = [
 ];
 
 export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5];
+
+// 히스토리 조회용: 현재 문제은행 + 교체로 빠진 보관 문제
+import { ARCHIVED_QUESTIONS } from "./questions-archive";
+export const ALL_QUESTIONS: Question[] = [...QUESTIONS, ...ARCHIVED_QUESTIONS];

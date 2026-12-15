@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { QUESTIONS } from "@/lib/questions";
+import { ALL_QUESTIONS as QUESTIONS } from "@/lib/questions";
 import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
 import EmptyState from "@/components/EmptyState";
