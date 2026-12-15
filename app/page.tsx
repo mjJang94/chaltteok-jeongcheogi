@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import TierBadge from "@/components/TierBadge";
+import { ExamName, ExamShort, ExamHeroBadge } from "@/components/ExamName";
 import Link from "next/link";
 import { connection } from "next/server";
 import MochiLoading from "@/components/MochiLoading";
@@ -46,12 +47,12 @@ export default function Home() {
       <section className="grid items-center gap-6 py-6 sm:gap-9 sm:py-10 md:grid-cols-[1.15fr_.85fr] md:py-14">
         <div>
           <span className="mb-4 inline-block rounded-full bg-goldsoft px-3 py-1.5 text-xs font-bold text-gold sm:mb-5 sm:px-3.5 sm:text-[13px]">
-            2027년 개편 4과목 기준 · 기출 응용 문제 {QUESTIONS.length}개
+            <ExamHeroBadge count={QUESTIONS.length} />
           </span>
           <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl">
             합격에 <em className="not-italic text-gold">찰싹</em> 붙는
             <br />
-            정보처리기사 준비
+            <ExamName /> 준비
           </h1>
           <p className="mt-4 max-w-lg text-[15px] text-muted sm:mt-5 sm:text-[17px]">
             모의고사부터 실기 기출, 이론, 코딩까지. 필기부터 실기까지
@@ -103,7 +104,7 @@ export default function Home() {
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-goldsoft text-lg font-extrabold text-gold">
                 {c.icon}
               </span>
-              <b className="mt-3 block text-lg tracking-tight">{c.title}</b>
+              <b className="mt-3 block text-lg tracking-tight">{g.label !== "공통" && <><ExamShort /> </>}{c.title}</b>
               <span className="mt-1 block text-sm text-muted">{c.desc}</span>
               </Link>
               ))}

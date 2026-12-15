@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TierBadge from "@/components/TierBadge";
+import { ExamShort } from "@/components/ExamName";
 import Link from "next/link";
 import { CONCEPTS } from "@/lib/concepts";
 import EmptyState from "@/components/EmptyState";
@@ -31,7 +32,7 @@ export default function TheoryPage() {
 
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">실기 이론<TierBadge tier="Starter" note="전체 개념·연결 문제" /></h1>
+      <h1 className="text-3xl font-extrabold tracking-tight"><ExamShort /> 실기 이론<TierBadge tier="Starter" note="전체 개념·연결 문제" /></h1>
       <p className="mb-6 mt-2 text-muted">
         카테고리를 골라 약한 분야만 집중해서 풀어요. 문제는 매일 추가돼요.
       </p>

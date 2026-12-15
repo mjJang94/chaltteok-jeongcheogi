@@ -8,6 +8,7 @@ import { withFingerprint } from "@/lib/fingerprint";
 import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
 import EmptyState from "@/components/EmptyState";
+import { useExamType } from "@/lib/exam";
 
 type Card = {
   id: string;
@@ -15,6 +16,7 @@ type Card = {
   front: string;
   back: string;
   detail?: string;
+  hard?: boolean;
 };
 
 // 이론 문제(짧은 정답)와 개념 핵심 체크로 플래시카드를 만든다
@@ -27,6 +29,7 @@ function buildCards(): Card[] {
     front: q.question,
     back: q.options[q.answer],
     detail: q.explanation,
+    hard: q.difficulty === "어려움",
   }));
   const fromConcepts: Card[] = CONCEPTS.map((c) => ({
     id: `c-${c.slug}`,
@@ -42,6 +45,7 @@ const ALL = buildCards();
 const CATEGORIES = ["전체", ...Array.from(new Set(ALL.map((c) => c.category)))];
 
 export default function FlashcardsPage() {
+  const [examType] = useExamType();
   const [cat, setCat] = useState("전체");
   const [deck, setDeck] = useState<Card[]>(ALL);
   const [idx, setIdx] = useState(0);
@@ -56,10 +60,11 @@ export default function FlashcardsPage() {
     } catch {}
   }, []);
 
-  const pool = useMemo(
-    () => (cat === "전체" ? ALL : ALL.filter((c) => c.category === cat)),
-    [cat]
-  );
+  const pool = useMemo(() => {
+    const base =
+      examType === "sangi" ? ALL.filter((c) => !c.hard) : ALL;
+    return cat === "전체" ? base : base.filter((c) => c.category === cat);
+  }, [cat, examType]);
 
   function start(cards: Card[]) {
     setDeck([...cards].sort(() => Math.random() - 0.5));

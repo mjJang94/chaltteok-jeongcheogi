@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import TierBadge from "@/components/TierBadge";
+import { ExamShort } from "@/components/ExamName";
 import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 import { CURRICULUM, QUESTION_TOPIC } from "@/lib/curriculum";
@@ -32,7 +33,7 @@ export default function CodingPage() {
 
   return (
     <section className="py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">실기 코딩<TierBadge tier="Starter" note="전체 문제" /></h1>
+      <h1 className="text-3xl font-extrabold tracking-tight"><ExamShort /> 실기 코딩<TierBadge tier="Starter" note="전체 문제" /></h1>
       <p className="mb-6 mt-2 text-muted">
         언어별 단원과 세부 주제를 골라 집중해서 풀어요. 필수 배지는 거의
         매회 출제되는 주제예요.
