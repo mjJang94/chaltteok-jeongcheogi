@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import { CONCEPTS } from "@/lib/concepts";
 import { CHEATSHEET } from "@/lib/cheatsheet";
 import TierBadge from "@/components/TierBadge";
@@ -7,7 +9,22 @@ import Mochi from "@/components/Mochi";
 
 // 프리미엄 암기 요약본: 개념 핵심 + 함정 포인트를 모아 PDF로 저장(인쇄)하는 페이지
 // 인쇄 시 밝은 배경 문서 형태로 전환된다.
+function Hideable({ text, hide }: { text: string; hide: boolean }) {
+  const [open, setOpen] = useState(false);
+  if (!hide || open) return <span>{text}</span>;
+  return (
+    <button
+      onClick={() => setOpen(true)}
+      className="cursor-pointer rounded bg-gold px-2 py-0.5 font-bold text-transparent print:hidden"
+      title="클릭하면 보여요"
+    >
+      {text}
+    </button>
+  );
+}
+
 export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
+  const [hideMode, setHideMode] = useState(false);
   const isCoding = kind === "coding";
   const categories = isCoding ? [] : Array.from(new Set(CONCEPTS.map((c) => c.category)));
   const today = new Date().toLocaleDateString("ko-KR", {
@@ -30,8 +47,14 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
           </p>
         </div>
         <button
+          onClick={() => setHideMode(!hideMode)}
+          className="ml-auto cursor-pointer rounded-2xl border border-line bg-card px-5 py-3 font-extrabold hover:border-gold"
+        >
+          {hideMode ? "가림막 끄기" : "가림막 모드"}
+        </button>
+        <button
           onClick={() => window.print()}
-          className="ml-auto cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          className="cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
         >
           PDF로 저장하기
         </button>
@@ -93,7 +116,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                         {t.caption}
                       </p>
                     )}
-                    <table className="w-full border-collapse text-sm">
+                    <table className="w-full border-collapse text-[13px]">
                       <thead>
                         <tr>
                           {t.head.map((h) => (
@@ -140,7 +163,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                     {sec.notes.map((n) => (
                       <li key={n} className="flex gap-2 text-sm leading-relaxed">
                         <span className="text-gold">✓</span>
-                        <span>{n}</span>
+                        <Hideable text={n} hide={hideMode} />
                       </li>
                     ))}
                   </ul>
@@ -180,7 +203,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                             className="flex gap-2 text-[15px] font-semibold leading-relaxed"
                           >
                             <span className="text-gold">✓</span>
-                            <span>{k}</span>
+                            <Hideable text={k} hide={hideMode} />
                           </li>
                         ))}
                       </ul>

@@ -167,9 +167,18 @@ body {
   .site-footer {
     display: none !important;
   }
+  body > div {
+    padding: 0 !important;
+  }
   main {
     margin: 0 !important;
     padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
   }
   /* 코드 블록(어두운 배경+밝은 글자)과 틴트 박스가 배경 그래픽
      설정과 무관하게 그대로 찍히도록 강제한다. */
