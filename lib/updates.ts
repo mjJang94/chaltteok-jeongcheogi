@@ -4,6 +4,7 @@ import { QUESTIONS, type Question } from "./questions";
 export const BATCH_DATES: { date: string; fromIndex: number }[] = [
   { date: "2026-12-14", fromIndex: 0 },
   { date: "2026-12-15", fromIndex: 84 },
+  { date: "2026-12-15", fromIndex: 124 },
 ];
 
 export function questionDate(index: number): string {

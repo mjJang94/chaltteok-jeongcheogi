@@ -164,6 +164,60 @@ SQL_CASES += [
 ]
 
 
+CODE_CASES += [
+    ('q601', 'c',
+     '#include <stdio.h>\nint main() {\n    int a[] = {5, 3, 8, 1};\n    int *p = a + 3;\n    printf("%d %d", *p, *(p - 2));\n    return 0;\n}',
+     '1 3'),
+    ('q602', 'c',
+     '#include <stdio.h>\nint f() {\n    static int n = 0;\n    n += 2;\n    return n;\n}\nint main() {\n    printf("%d ", f());\n    printf("%d", f());\n    return 0;\n}',
+     '2 4'),
+    ('q603', 'c',
+     '#include <stdio.h>\nint main() {\n    char s[] = "KOREA";\n    char *p = s;\n    p += 2;\n    printf("%s %c", p, *s);\n    return 0;\n}',
+     'REA K'),
+    ('q604', 'java',
+     'class Animal {\n    String sound() { return "동물 소리"; }\n}\nclass Dog extends Animal {\n    String sound() { return "멍멍"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.sound());\n    }\n}',
+     '멍멍'),
+    ('q605', 'java',
+     'public class Main {\n    public static void main(String[] args) {\n        String s = "Java";\n        String t = s;\n        s = s.concat("21");\n        System.out.println(s + " " + t);\n    }\n}',
+     'Java21 Java'),
+    ('q606', 'java',
+     'public class Main {\n    static int f() {\n        try {\n            return 1;\n        } finally {\n            System.out.print("F");\n        }\n    }\n    public static void main(String[] args) {\n        System.out.print(f());\n    }\n}',
+     'F1'),
+    ('q607', 'python',
+     'd = {"a": 1, "b": 3}\nprint(d.get("b"), d.get("d", 0))',
+     '3 0'),
+    ('q608', 'python',
+     'a = [[1, 2], [3]]\nb = a.copy()\nb[0][0] = 9\nprint(a, b)',
+     '[[9, 2], [3]] [[9, 2], [3]]'),
+    ('q636', 'c',
+     '#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int *p = (int *)malloc(sizeof(int) * 3);\n    p[0] = 2; p[1] = 4; p[2] = 6;\n    printf("%d", p[0] + p[1] + p[2]);\n    free(p);\n    return 0;\n}',
+     '12'),
+    ('q637', 'java',
+     'abstract class Shape {\n    abstract String name();\n}\nclass Circle extends Shape {\n    String name() { return "원"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        System.out.println(s.name());\n    }\n}',
+     '원'),
+    ('q638', 'python',
+     'for i, v in enumerate(["a", "b"], start=1):\n    print(f"{i}:{v}", end=" ")',
+     '1:a 2:b'),
+    ('q640', 'java',
+     'public class Main {\n    public static void main(String[] args) {\n        int season = 2;\n        switch (season) {\n            case 1: System.out.println("봄"); break;\n            case 2: System.out.println("여름"); break;\n            case 3: System.out.println("가을"); break;\n            default: System.out.println("겨울");\n        }\n    }\n}',
+     '여름'),
+]
+
+SQL_CASES += [
+    ('q609',
+     ['CREATE TABLE dept (id INT, dname TEXT)', "INSERT INTO dept VALUES (1,'개발'),(2,'영업'),(3,'인사')", 'CREATE TABLE emp (id INT, dept_id INT)', 'INSERT INTO emp VALUES (1,1),(2,1),(3,2)'],
+     'SELECT d.dname, COUNT(e.id) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id GROUP BY d.dname ORDER BY d.id',
+     [('개발', 2), ('영업', 1), ('인사', 0)]),
+    ('q610',
+     ['CREATE TABLE emp (salary INT)', 'INSERT INTO emp VALUES (250),(350),(450)'],
+     "SELECT CASE WHEN salary >= 400 THEN 'A' WHEN salary >= 300 THEN 'B' ELSE 'C' END AS grade, COUNT(*) FROM emp GROUP BY grade ORDER BY grade",
+     [('A', 1), ('B', 1), ('C', 1)]),
+    ('q639',
+     ['CREATE TABLE a (n INT)', 'INSERT INTO a VALUES (1),(2),(3)', 'CREATE TABLE b (n INT)', 'INSERT INTO b VALUES (2),(3),(4)'],
+     'SELECT n FROM a EXCEPT SELECT n FROM b',
+     [(1,)]),
+]
+
 def format_checks():
     errors = []
     ids = []

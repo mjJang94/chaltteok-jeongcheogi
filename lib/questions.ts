@@ -17,6 +17,7 @@ export type Question = {
 import { BATCH2 } from "./questions-batch2";
 import { BATCH3 } from "./questions-batch3";
 import { BATCH4 } from "./questions-batch4";
+import { BATCH5 } from "./questions-batch5";
 
 // 시드 문제. 기출 개념을 응용한 자체 제작 문제이며, 코딩 문제는 실행 검증 완료.
 const SEED: Question[] = [
@@ -190,4 +191,4 @@ const SEED: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4];
+export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5];
