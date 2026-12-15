@@ -39,13 +39,16 @@ const ICONS = {
   target: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
   tag: "M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4zM7 7h.01",
   info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01",
+  compass: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z",
+  layers: "M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+  monitor: "M2 4h20v13H2zM8 21h8M12 17v4",
 };
 
 const MENU_HOME = [{ href: "/", label: "홈", icon: ICONS.home }];
 
 const MENU_WRITTEN = [
   { href: "/mock", label: "필기 모의고사", icon: ICONS.mock, exam: true },
-  { href: "/mock/cbt", label: "필기 CBT", icon: ICONS.chart, exam: true },
+  { href: "/mock/cbt", label: "필기 CBT", icon: ICONS.monitor, exam: true },
 ];
 
 const MENU_PRACTICAL = [
@@ -63,10 +66,10 @@ const MENU2 = [
   { href: "/search", label: "문제 검색", icon: ICONS.search },
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
   { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
-  { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.past },
+  { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.layers },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
-  { href: "/guide", label: "사용 가이드", icon: ICONS.info },
+  { href: "/guide", label: "사용 가이드", icon: ICONS.compass },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
 
