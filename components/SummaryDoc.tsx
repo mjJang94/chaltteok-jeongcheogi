@@ -60,7 +60,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
         </button>
       </div>
 
-      <article className="summary-doc mt-8 rounded-[28px] border border-line bg-card px-6 py-8 sm:px-12 sm:py-12 print:mt-0 print:rounded-none print:border-0 print:bg-white print:px-2 print:py-0 print:text-[#1c1813]">
+      <article className="summary-doc mt-8 rounded-[28px] border border-line bg-card px-8 py-10 sm:px-16 sm:py-14 print:mt-0 print:rounded-none print:border-0 print:bg-white print:px-6 print:py-0 print:text-[#1c1813]">
         {/* 표지 */}
         <header className="border-b-2 border-gold pb-6 text-center print:pb-8">
           <div className="flex justify-center print:hidden">
