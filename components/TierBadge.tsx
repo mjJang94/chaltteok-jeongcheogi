@@ -7,7 +7,7 @@ export default function TierBadge({
   note?: string;
 }) {
   return (
-    <span className="ml-2 inline-block align-middle rounded-full bg-goldsoft px-2.5 py-1 text-xs font-extrabold text-gold">
+    <span className="ml-2 inline-flex items-center whitespace-nowrap rounded-full bg-goldsoft px-2.5 py-1 align-middle text-[11px] font-extrabold leading-none text-gold">
       체험기간 무료 공개 · 정식 오픈 후 {tier}부터{note ? ` ${note}` : ""}
     </span>
   );

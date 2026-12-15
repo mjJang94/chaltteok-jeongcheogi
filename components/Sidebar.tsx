@@ -64,7 +64,6 @@ const MENU2 = [
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
   { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
   { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.past },
-  { href: "/summary", label: "암기 요약본 PDF", icon: ICONS.theory, premium: true },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
   { href: "/guide", label: "사용 가이드", icon: ICONS.info },
@@ -166,6 +165,15 @@ export default function Sidebar() {
           {MENU_PRACTICAL.map((m) => (
             <Item key={m.href} {...m} />
           ))}
+          <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+            암기 요약
+          </p>
+          <Item
+            href="/summary"
+            label="암기 요약본 PDF"
+            icon={ICONS.theory}
+            premium
+          />
         </nav>
         <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
           공통
