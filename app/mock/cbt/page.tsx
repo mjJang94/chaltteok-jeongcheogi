@@ -53,8 +53,8 @@ export default function CbtPage() {
       </h1>
       <p className="mt-2 text-muted">
         문제은행에서 계속 풀어보는 모드예요. 한 세트 {SET_SIZE}문제씩,
-        풀었던 문제는 다음 세트에서 제외돼요. 전체 {pool.length}문제 중{" "}
-        {seen.length}문제 풀었어요.
+        다음 세트에서는 봤던 문제를 제외해요. 전체 {pool.length}문제 중{" "}
+        {seen.length}문제를 봤어요.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">

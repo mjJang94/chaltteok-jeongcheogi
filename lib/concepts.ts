@@ -34,7 +34,7 @@ export const CONCEPTS: Concept[] = [
       "이상 현상 3종: 삽입, 삭제, 갱신 이상",
       "반정규화는 성능을 위해 일부러 중복을 허용하는 것",
     ],
-    relatedUnits: ["DB"],
+    relatedUnits: ["정규화", "DB"],
   },
   {
     slug: "sql-join",

@@ -25,7 +25,7 @@ function buildCards(): Card[] {
     (q) => q.kind === "practical" && !q.code && isWritable(q)
   ).map((q) => ({
     id: `q-${q.id}`,
-    category: q.unit,
+    category: q.unit.replace("/", "·"),
     front: q.question,
     back: q.options[q.answer],
     detail: q.explanation,

@@ -20,7 +20,13 @@ export default async function ConceptPage({
 
   const related = QUESTIONS.filter((q) =>
     concept.relatedUnits.includes(q.unit)
-  ).slice(0, 10);
+  )
+    .sort(
+      (a, b) =>
+        concept.relatedUnits.indexOf(a.unit) -
+        concept.relatedUnits.indexOf(b.unit)
+    )
+    .slice(0, 10);
 
   return (
     <section className="py-10">

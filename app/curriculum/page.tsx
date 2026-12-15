@@ -137,7 +137,7 @@ export default function CurriculumPage() {
                   : "border-line text-muted hover:border-leaf hover:text-leaf"
               }`}
             >
-              {done[selectedDay.date] ? "완료했어요 ✓" : "오늘 분량 완료 체크"}
+              {done[selectedDay.date] ? "완료했어요 ✓" : "이 날 분량 완료 체크"}
             </button>
           </div>
         </div>
