@@ -1,6 +1,7 @@
 "use client";
 
 import { CONCEPTS } from "@/lib/concepts";
+import { CHEATSHEET } from "@/lib/cheatsheet";
 import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
 
@@ -48,7 +49,7 @@ export default function SummaryPage() {
             찰떡정처기 암기 요약본
           </h2>
           <p className="mt-2 text-sm text-muted print:text-[#5c5344]">
-            핵심 개념 {CONCEPTS.length}개 · {today} 기준 · 자체 제작 요약
+            치트시트 {CHEATSHEET.length}개 영역 · 핵심 개념 {CONCEPTS.length}개 · {today} 기준 · 자체 제작 요약
           </p>
         </header>
 
@@ -64,6 +65,80 @@ export default function SummaryPage() {
             ))}
           </ol>
         </nav>
+
+        {Array.from(new Set(CHEATSHEET.map((s) => s.group))).map((group) => (
+          <div key={group} className="mt-10">
+            <h3 className="text-2xl font-extrabold tracking-tight">
+              <span className="text-gold">★</span> {group} 치트시트
+            </h3>
+            {CHEATSHEET.filter((s) => s.group === group).map((sec) => (
+              <div key={sec.id} className="mt-6 print:break-inside-avoid">
+                <h4 className="text-lg font-extrabold tracking-tight">
+                  {sec.title}
+                </h4>
+                {sec.tables?.map((t) => (
+                  <div key={t.caption} className="mt-3 overflow-x-auto">
+                    {t.caption && (
+                      <p className="mb-1.5 text-sm font-bold text-gold">
+                        {t.caption}
+                      </p>
+                    )}
+                    <table className="w-full border-collapse text-sm">
+                      <thead>
+                        <tr>
+                          {t.head.map((h) => (
+                            <th
+                              key={h}
+                              className="border border-line bg-goldsoft px-3 py-2 text-left font-extrabold print:border-[#e8dfc9] print:bg-[#fdf3dd]"
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {t.rows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className="border border-line px-3 py-1.5 leading-relaxed print:border-[#e8dfc9]"
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+                {sec.codes?.map((c) => (
+                  <div key={c.caption} className="mt-3">
+                    {c.caption && (
+                      <p className="mb-1.5 text-sm font-bold text-gold">
+                        {c.caption} ({c.lang})
+                      </p>
+                    )}
+                    <pre className="overflow-x-auto rounded-2xl bg-[#14110d] p-4 text-[13px] leading-relaxed text-[#f5ead2] print:bg-[#1c1813]">
+                      {c.code}
+                    </pre>
+                  </div>
+                ))}
+                {sec.notes && (
+                  <ul className="mt-3 grid gap-1 rounded-2xl bg-bg2 p-4 print:bg-[#faf6ec]">
+                    {sec.notes.map((n) => (
+                      <li key={n} className="flex gap-2 text-sm leading-relaxed">
+                        <span className="text-gold">✓</span>
+                        <span>{n}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
 
         {categories.map((cat, ci) => (
           <div key={cat} className="mt-10 print:break-before-page">
