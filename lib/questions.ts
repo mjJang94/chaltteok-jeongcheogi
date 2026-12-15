@@ -18,6 +18,7 @@ import { BATCH2 } from "./questions-batch2";
 import { BATCH3 } from "./questions-batch3";
 import { BATCH4 } from "./questions-batch4";
 import { BATCH5 } from "./questions-batch5";
+import { BATCH6 } from "./questions-batch6";
 
 // 시드 문제. 기출 개념을 응용한 자체 제작 문제이며, 코딩 문제는 실행 검증 완료.
 const SEED: Question[] = [
@@ -191,7 +192,7 @@ const SEED: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5];
+export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6];
 
 // 히스토리 조회용: 현재 문제은행 + 교체로 빠진 보관 문제
 import { ARCHIVED_QUESTIONS } from "./questions-archive";
