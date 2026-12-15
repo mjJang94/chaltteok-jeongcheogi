@@ -169,8 +169,14 @@ export default function Sidebar() {
             암기 요약
           </p>
           <Item
-            href="/summary"
-            label="요약본 PDF"
+            href="/summary/coding"
+            label="코딩 요약본 PDF"
+            icon={ICONS.coding}
+            premium
+          />
+          <Item
+            href="/summary/theory"
+            label="이론 요약본 PDF"
             icon={ICONS.theory}
             premium
           />
