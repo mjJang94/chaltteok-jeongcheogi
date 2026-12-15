@@ -81,9 +81,7 @@ function Item({
   exam?: boolean;
 }) {
   const [examType] = useExamType();
-  const display = exam
-    ? `${examType === "sangi" ? "산업기사" : "기사"} ${label}`
-    : label;
+  const display = label;
   const pathname = usePathname();
   const active =
     href === "/" || href === "/mock"
@@ -141,9 +139,7 @@ export default function Sidebar() {
           <Mochi size={36} />
           찰떡<span className="text-gold">정처기</span>
         </Link>
-        <div className="mt-4 shrink-0">
-          <ExamToggle />
-        </div>
+
         <div className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
         <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
@@ -273,9 +269,7 @@ function MobileNav() {
             onClick={(e) => e.stopPropagation()}
           >
             <p className="mb-3 px-1 text-sm font-extrabold">더보기</p>
-            <div className="mb-3">
-              <ExamToggle />
-            </div>
+
             <div className="grid grid-cols-3 gap-2">
               {rest.map((m) => {
                 const active = pathname.startsWith(m.href);
@@ -289,9 +283,7 @@ function MobileNav() {
                     }`}
                   >
                     <Icon d={m.icon} />
-                    {"exam" in m && m.exam
-                      ? `${examType === "sangi" ? "산업기사" : "기사"} ${m.label}`
-                      : m.label}
+{m.label}
                   </Link>
                 );
               })}

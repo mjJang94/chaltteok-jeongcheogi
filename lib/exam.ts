@@ -12,8 +12,8 @@ export function useExamType(): [ExamType, (t: ExamType) => void] {
   const [type, setType] = useState<ExamType>("gisa");
   useEffect(() => {
     const read = () => {
-      const v = localStorage.getItem(KEY);
-      if (v === "sangi" || v === "gisa") setType(v);
+      // 산업기사 토글 제거 (2026-12-15): 기사 단일 모드 고정, 코드는 보존
+      setType("gisa");
     };
     read();
     window.addEventListener(EVENT, read);

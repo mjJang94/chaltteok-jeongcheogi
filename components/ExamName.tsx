@@ -10,7 +10,7 @@ export function ExamName() {
 
 export function ExamShort() {
   const [examType] = useExamType();
-  return <>{examType === "sangi" ? "산업기사" : "기사"}</>;
+  return null;
 }
 
 export function ExamHeroBadge({ count }: { count: number }) {
