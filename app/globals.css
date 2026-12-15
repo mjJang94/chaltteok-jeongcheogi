@@ -8,12 +8,16 @@
   --color-ink: #f2f4f6;
   --color-muted: #b0b8c1;
   --color-faint: #8b95a1;
-  --color-line: #262c36;
+  --color-line: #22272f;
   --color-cream: #ffffff;
   --color-gold: #3b8bff;
   --color-goldsoft: rgba(59, 139, 255, 0.14);
   --color-leaf: #8fce6e;
   --color-coral: #ff7a6e;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Pretendard", "Malgun Gothic", sans-serif;
 }
@@ -187,4 +191,9 @@ body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* 토스 바이브 마무리: 제목 자간, 카드 그림자 */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
