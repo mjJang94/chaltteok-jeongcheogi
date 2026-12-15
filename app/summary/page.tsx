@@ -101,12 +101,14 @@ export default function SummaryPage() {
                       </ul>
                     </div>
                     {trap && (
-                      <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted print:text-[#5c5344]">
-                        <span className="shrink-0 rounded-full bg-coral/15 px-2 py-0.5 text-xs font-extrabold text-coral">
-                          함정
+                      <div className="mt-3 rounded-2xl bg-coral/10 p-4 print:bg-[#fdeeea]">
+                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-coral/20 px-2.5 py-1 text-xs font-extrabold leading-none text-coral">
+                          함정 포인트
                         </span>
-                        <span>{trap.body}</span>
-                      </p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted print:text-[#5c5344]">
+                          {trap.body}
+                        </p>
+                      </div>
                     )}
                   </div>
                 );
