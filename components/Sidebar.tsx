@@ -42,6 +42,13 @@ const ICONS = {
   compass: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z",
   layers: "M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
   monitor: "M2 4h20v13H2zM8 21h8M12 17v4",
+  clipboard:
+    "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 2h6v4H9zM9 14l2 2 4-4",
+  repeat: "M3 2v6h6M3 13a9 9 0 1 0 3-7.7L3 8",
+  fileCode:
+    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 13l-2 2 2 2M14 13l2 2-2 2",
+  fileText:
+    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
 };
 
 const MENU_HOME = [{ href: "/", label: "홈", icon: ICONS.home }];
@@ -52,7 +59,7 @@ const MENU_WRITTEN = [
 ];
 
 const MENU_PRACTICAL = [
-  { href: "/practical-mock", label: "실기 모의고사", icon: ICONS.mock, exam: true },
+  { href: "/practical-mock", label: "실기 모의고사", icon: ICONS.clipboard, exam: true },
   { href: "/past", label: "실기 기출", icon: ICONS.past, exam: true },
   { href: "/theory", label: "실기 이론", icon: ICONS.theory, exam: true },
   { href: "/coding", label: "실기 코딩", icon: ICONS.coding, exam: true },
@@ -65,7 +72,7 @@ const MENU2 = [
   { href: "/curriculum", label: "실기 공부 커리큘럼", icon: ICONS.calendar },
   { href: "/search", label: "문제 검색", icon: ICONS.search },
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
-  { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
+  { href: "/review", label: "망각곡선 복습", icon: ICONS.repeat },
   { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.layers },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
@@ -174,13 +181,13 @@ export default function Sidebar() {
           <Item
             href="/summary/coding"
             label="코딩 요약본 PDF"
-            icon={ICONS.coding}
+            icon={ICONS.fileCode}
             premium
           />
           <Item
             href="/summary/theory"
             label="이론 요약본 PDF"
-            icon={ICONS.theory}
+            icon={ICONS.fileText}
             premium
           />
         </nav>

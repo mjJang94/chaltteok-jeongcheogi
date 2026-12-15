@@ -17,7 +17,7 @@ const CARD_GROUPS = [
   {
     label: "필기",
     cards: [
-      { href: "/mock", title: "필기 모의고사", desc: "출제 빈도 높은 문제만 추려서", icon: "✎" },
+      { href: "/mock", title: "필기 모의고사", desc: "출제 빈도 높은 문제만 추려서", icon: "◉" },
       { href: "/mock/cbt", title: "필기 CBT", desc: "문제은행에서 계속 풀어보기", icon: "▦" },
     ],
   },
@@ -33,7 +33,7 @@ const CARD_GROUPS = [
   {
     label: "공통",
     cards: [
-      { href: "/plan", title: "공부 진행 상황", desc: "필기·실기 단원별 칸반", icon: "▦" },
+      { href: "/plan", title: "공부 진행 상황", desc: "필기·실기 단원별 칸반", icon: "▥" },
       { href: "/my/wrong", title: "오답노트", desc: "틀린 문제만 모아서 다시 풀기", icon: "↺" },
     ],
   },
