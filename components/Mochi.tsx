@@ -22,7 +22,7 @@ export default function Mochi({
         <>
           <path d="M14 22l1.8 4.2L20 28l-4.2 1.8L14 34l-1.8-4.2L8 28l4.2-1.8z" fill="#3b8bff" />
           <path d="M86 16l1.5 3.5L91 21l-3.5 1.5L86 26l-1.5-3.5L81 21l3.5-1.5z" fill="#3b8bff" />
-          <circle cx="90" cy="40" r="2.2" fill="#8fce6e" />
+          <circle cx="90" cy="40" r="2.2" fill="#22c55e" />
           <circle cx="10" cy="46" r="2.2" fill="#ff7a6e" />
         </>
       )}

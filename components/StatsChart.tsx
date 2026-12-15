@@ -191,7 +191,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
           <polyline
             points={polyline}
             fill="none"
-            stroke="#8fce6e"
+            stroke="#22c55e"
             strokeWidth="3"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -199,7 +199,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
         )}
         {points.map((p) => (
           <g key={p.i}>
-            <circle cx={x(p.i)} cy={lineY(p.rate)} r="5" fill="#8fce6e" stroke="#101318" strokeWidth="2" />
+            <circle cx={x(p.i)} cy={lineY(p.rate)} r="5" fill="#22c55e" stroke="#101318" strokeWidth="2" />
             {showValues && (
               <text
                 x={x(p.i)}
@@ -207,7 +207,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
                 textAnchor="middle"
                 fontSize="13"
                 fontWeight="800"
-                fill="#8fce6e"
+                fill="#22c55e"
               >
                 {p.rate}%
               </text>
