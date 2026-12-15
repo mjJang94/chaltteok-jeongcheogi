@@ -100,7 +100,7 @@ function Item({
       <Icon d={icon} />
       {display}
       {premium && (
-        <span className="ml-auto rounded-full bg-gold px-2 py-0.5 text-[10px] font-extrabold text-[#241a08]">
+        <span className="ml-auto inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-2 py-1 text-[10px] font-extrabold leading-none text-[#241a08]">
           Premium
         </span>
       )}
@@ -170,7 +170,7 @@ export default function Sidebar() {
           </p>
           <Item
             href="/summary"
-            label="암기 요약본 PDF"
+            label="요약본 PDF"
             icon={ICONS.theory}
             premium
           />
