@@ -1,5 +1,7 @@
 "use client";
 
+import { recordAttempt } from "@/lib/pendingAttempts";
+
 import ReportButton from "./ReportButton";
 import { withFingerprint } from "@/lib/fingerprint";
 
@@ -25,11 +27,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
     next[cur] = i;
     setPicked(next);
     // 로그인 상태면 서버에 풀이 기록 저장 (오답노트·약점 분석용)
-    fetch("/api/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: item.id, picked: i }),
-    }).catch(() => {});
+    recordAttempt({ questionId: item.id, picked: i });
   }
 
   function move(d: number) {

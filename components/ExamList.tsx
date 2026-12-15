@@ -1,5 +1,7 @@
 "use client";
 
+import { recordAttempt } from "@/lib/pendingAttempts";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
@@ -149,22 +151,14 @@ export default function ExamList({
     if (timeUp || picked[q.id] !== undefined || written[q.id] !== undefined)
       return;
     setPicked((prev) => ({ ...prev, [q.id]: idx }));
-    fetch("/api/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: q.id, picked: idx }),
-    }).catch(() => {});
+    recordAttempt({ questionId: q.id, picked: idx });
   }
 
   function submitWritten(q: Question) {
     const input = inputs[q.id] ?? "";
     if (timeUp || !input.trim() || written[q.id] !== undefined) return;
     setWritten((prev) => ({ ...prev, [q.id]: gradeWritten(q, input) }));
-    fetch("/api/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: q.id, answerText: input }),
-    }).catch(() => {});
+    recordAttempt({ questionId: q.id, answerText: input });
   }
 
 
