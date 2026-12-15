@@ -100,7 +100,7 @@ function Item({
       <Icon d={icon} />
       {display}
       {premium && (
-        <span className="ml-auto inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-2 py-1 text-[10px] font-extrabold leading-none text-[#241a08]">
+        <span className="ml-auto inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-2 py-1 text-[10px] font-extrabold leading-none text-[#ffffff]">
           Premium
         </span>
       )}
@@ -125,7 +125,7 @@ function ExamToggle() {
   const [examType, setExamType] = useExamType();
   const btn = (active: boolean) =>
     `flex-1 cursor-pointer rounded-xl px-2 py-2 text-[13px] font-extrabold whitespace-nowrap ${
-      active ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+      active ? "bg-gold text-[#ffffff]" : "text-muted hover:text-ink"
     }`;
   return (
     <div className="flex rounded-2xl bg-card p-1" role="group" aria-label="종목 선택">
@@ -200,7 +200,7 @@ export default function Sidebar() {
           >
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#1c1813] hover:bg-cream">
+                <button className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#161a21] hover:bg-cream">
                   <GoogleIcon />
                   Google로 로그인
                 </button>
@@ -239,7 +239,7 @@ export default function Sidebar() {
           >
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold whitespace-nowrap text-[#1c1813]">
+              <button className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold whitespace-nowrap text-[#161a21]">
                 <GoogleIcon size={16} />
                 Google 로그인
               </button>

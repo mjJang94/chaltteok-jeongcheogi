@@ -108,7 +108,7 @@ export default function ReviewPage() {
         <div className="mt-8 rounded-3xl border border-line bg-card p-7 text-center">
           <p className="font-bold">로그인하면 내 기록으로 복습 일정을 짜드려요</p>
           <SignInButton mode="modal">
-            <button className="mt-4 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]">
+            <button className="mt-4 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]">
               로그인하기
             </button>
           </SignInButton>

@@ -68,7 +68,7 @@ export default function ReminderSetting() {
           className={`cursor-pointer rounded-2xl px-6 py-3 font-extrabold ${
             enabled
               ? "bg-card2 text-ink"
-              : "bg-gold text-[#241a08] hover:bg-[#f2b155]"
+              : "bg-gold text-[#ffffff] hover:bg-[#5b9bff]"
           }`}
         >
           {enabled ? "알림 끄기" : "알림 켜기"}

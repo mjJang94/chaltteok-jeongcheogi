@@ -76,7 +76,7 @@ export default function CurriculumPage() {
             }}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
               roundId === r.id
-                ? "bg-gold text-[#241a08]"
+                ? "bg-gold text-[#ffffff]"
                 : "bg-card text-muted hover:text-ink"
             }`}
           >
@@ -125,7 +125,7 @@ export default function CurriculumPage() {
           <div className="mt-4 flex flex-wrap gap-2.5">
             <Link
               href={selectedDay.href}
-              className="rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+              className="rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
             >
               바로 공부하러 가기
             </Link>

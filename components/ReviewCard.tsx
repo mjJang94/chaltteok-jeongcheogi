@@ -39,7 +39,7 @@ export default async function ReviewCard() {
             망각곡선 간격으로 다시 출제됐어요. 지금 풀면 오래 기억나요.
           </span>
         </span>
-        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#241a08]">
+        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#ffffff]">
           복습하기
         </span>
       </Link>

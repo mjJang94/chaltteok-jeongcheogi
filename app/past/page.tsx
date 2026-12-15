@@ -26,7 +26,7 @@ export default function PastPage() {
             단답형 포함
           </p>
         </div>
-        <span className="rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08]">
+        <span className="rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff]">
           풀러 가기
         </span>
       </Link>
@@ -66,7 +66,7 @@ export default function PastPage() {
                 >
                   <div className="flex items-center gap-2">
                     <b className="tracking-tight">{label}</b>
-                    <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-extrabold text-[#241a08]">
+                    <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-extrabold text-[#ffffff]">
                       응용 세트 {count}문제
                     </span>
                   </div>

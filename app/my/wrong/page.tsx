@@ -128,7 +128,7 @@ async function WrongContent({
         </p>
         <Link
           href="/my/wrong?mode=all"
-          className="ml-auto rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          className="ml-auto rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
         >
           전체 다시 풀기
         </Link>

@@ -173,13 +173,13 @@ export default function ExamList({
       canvas.width = 1080;
       canvas.height = 1080;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = "#14110d";
+      ctx.fillStyle = "#101318";
       ctx.fillRect(0, 0, 1080, 1080);
-      ctx.fillStyle = "#211c16";
+      ctx.fillStyle = "#1b1f26";
       ctx.beginPath();
       ctx.roundRect(90, 180, 900, 720, 60);
       ctx.fill();
-      ctx.strokeStyle = "#e8a33d";
+      ctx.strokeStyle = "#3b8bff";
       ctx.lineWidth = 4;
       ctx.stroke();
       // 찹쌀이
@@ -190,13 +190,13 @@ export default function ExamList({
       ctx.beginPath();
       ctx.ellipse(540, 332, 98, 55, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#2a2118";
+      ctx.fillStyle = "#232830";
       for (const cx of [496, 584]) {
         ctx.beginPath();
         ctx.arc(cx, 430, 15, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.strokeStyle = "#2a2118";
+      ctx.strokeStyle = "#232830";
       ctx.lineWidth = 12;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -209,20 +209,20 @@ export default function ExamList({
         ctx.fill();
       }
       ctx.textAlign = "center";
-      ctx.fillStyle = "#b8ab94";
+      ctx.fillStyle = "#b0b8c1";
       ctx.font = "bold 44px sans-serif";
       ctx.fillText(label, 540, 640);
-      ctx.fillStyle = "#f5efe4";
+      ctx.fillStyle = "#f2f4f6";
       ctx.font = "800 150px sans-serif";
       ctx.fillText(`${score}점`, 540, 790);
-      ctx.fillStyle = "#e8a33d";
+      ctx.fillStyle = "#3b8bff";
       ctx.font = "bold 40px sans-serif";
       ctx.fillText(
         score >= 60 ? "합격선 통과! 찰싹 붙었어요" : "60점까지 조금만 더!",
         540,
         860
       );
-      ctx.fillStyle = "#b8ab94";
+      ctx.fillStyle = "#b0b8c1";
       ctx.font = "bold 36px sans-serif";
       ctx.fillText("찰떡정처기 · chaltteok-jeongcheogi.vercel.app", 540, 990);
 
@@ -301,7 +301,7 @@ export default function ExamList({
                 reset();
               }}
               className={`cursor-pointer px-3.5 py-1.5 ${
-                !writeMode ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+                !writeMode ? "bg-gold text-[#ffffff]" : "text-muted hover:text-ink"
               }`}
             >
               객관식
@@ -312,7 +312,7 @@ export default function ExamList({
                 reset();
               }}
               className={`cursor-pointer px-3.5 py-1.5 ${
-                writeMode ? "bg-gold text-[#241a08]" : "text-muted hover:text-ink"
+                writeMode ? "bg-gold text-[#ffffff]" : "text-muted hover:text-ink"
               }`}
             >
               주관식 직접 입력
@@ -429,7 +429,7 @@ export default function ExamList({
                       aria-pressed={bookmarks.includes(q.id)}
                       className={`ml-auto cursor-pointer rounded-full px-2.5 py-1 text-xs font-extrabold ${
                         bookmarks.includes(q.id)
-                          ? "bg-gold text-[#241a08]"
+                          ? "bg-gold text-[#ffffff]"
                           : "bg-bg2 text-muted hover:text-ink"
                       }`}
                     >
@@ -483,7 +483,7 @@ export default function ExamList({
                         <button
                           onClick={() => submitWritten(q)}
                           disabled={myWritten !== undefined}
-                          className="shrink-0 cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155] disabled:cursor-default disabled:opacity-50"
+                          className="shrink-0 cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff] disabled:cursor-default disabled:opacity-50"
                         >
                           채점
                         </button>
@@ -557,7 +557,7 @@ export default function ExamList({
           </p>
           <button
             onClick={reset}
-            className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+            className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
           >
             다시 풀기
           </button>
@@ -608,7 +608,7 @@ export default function ExamList({
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <button
               onClick={shareResult}
-              className="cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+              className="cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
             >
               {shared ? "공유했어요" : "결과 공유 카드 만들기"}
             </button>

@@ -41,7 +41,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-bold text-gold">
           {item.kind === "written" ? "필기" : "실기"} · {subject?.name} · {item.unit}
         </span>
-        <span className="rounded-full bg-[#2c2619] px-3 py-1 text-xs font-bold text-muted">
+        <span className="rounded-full bg-[#232830] px-3 py-1 text-xs font-bold text-muted">
           {item.frequency} · 난이도 {item.difficulty}
         </span>
         {item.verified && (
@@ -49,7 +49,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
             코드 실행 검증 완료
           </span>
         )}
-        <span className="rounded-full bg-[#2c2619] px-3 py-1 text-xs font-bold text-muted">
+        <span className="rounded-full bg-[#232830] px-3 py-1 text-xs font-bold text-muted">
           {cur + 1} / {questions.length}
         </span>
       </div>
@@ -106,7 +106,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
           이전 문제
         </button>
         <button
-          className="flex-1 cursor-pointer rounded-2xl bg-gold py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          className="flex-1 cursor-pointer rounded-2xl bg-gold py-3.5 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
           onClick={() => move(1)}
         >
           {cur === questions.length - 1 ? "처음부터 다시" : "다음 문제"}

@@ -54,13 +54,13 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
         </button>
         <button
           onClick={() => window.print()}
-          className="cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+          className="cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
         >
           PDF로 저장하기
         </button>
       </div>
 
-      <article className="summary-doc mt-8 rounded-[28px] border border-line bg-card px-8 py-10 sm:px-16 sm:py-14 print:mt-0 print:rounded-none print:border-0 print:bg-white print:px-6 print:py-0 print:text-[#1c1813]">
+      <article className="summary-doc mt-8 rounded-[28px] border border-line bg-card px-8 py-10 sm:px-16 sm:py-14 print:mt-0 print:rounded-none print:border-0 print:bg-white print:px-6 print:py-0 print:text-[#161a21]">
         {/* 표지 */}
         <header className="border-b-2 border-gold pb-6 text-center print:pb-8">
           <div className="flex justify-center print:hidden">
@@ -72,7 +72,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
           <h2 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
             찰떡정처기 {isCoding ? "코딩" : "이론"} 요약본
           </h2>
-          <p className="mt-2 text-sm text-muted print:text-[#5c5344]">
+          <p className="mt-2 text-sm text-muted print:text-[#6b7684]">
             {isCoding ? `코딩 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 코딩").length}개 영역` : `이론 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 이론").length}개 영역 · 핵심 개념 ${CONCEPTS.length}개`} · {today} 기준 · 자체 제작 요약
           </p>
         </header>
@@ -80,7 +80,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
         {/* 목차 */}
         <nav className="mt-6 rounded-3xl bg-bg2 p-5 print:bg-[#faf6ec]">
           <b className="tracking-tight">목차</b>
-          <ol className="mt-2 grid gap-1 text-sm text-muted print:text-[#5c5344] sm:grid-cols-2">
+          <ol className="mt-2 grid gap-1 text-sm text-muted print:text-[#6b7684] sm:grid-cols-2">
             {Array.from(new Set(CHEATSHEET.map((sec) => sec.group))).map(
               (group) => (
                 <li key={group}>
@@ -153,7 +153,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                         {c.caption} ({c.lang})
                       </p>
                     )}
-                    <pre className="overflow-x-auto rounded-2xl bg-[#14110d] p-4 text-[13px] leading-relaxed text-[#f5ead2] print:overflow-visible print:bg-[#1c1813] print:whitespace-pre-wrap print:break-words">
+                    <pre className="overflow-x-auto rounded-2xl bg-[#101318] p-4 text-[13px] leading-relaxed text-[#f5ead2] print:overflow-visible print:bg-[#161a21] print:whitespace-pre-wrap print:break-words">
                       {c.code}
                     </pre>
                   </div>
@@ -189,7 +189,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                     className="break-inside-avoid rounded-3xl border border-line bg-bg2 p-5 print:border-[#e8dfc9] print:bg-white"
                   >
                     <b className="text-lg tracking-tight">{c.title}</b>
-                    <p className="mt-1 text-sm leading-relaxed text-muted print:text-[#5c5344]">
+                    <p className="mt-1 text-sm leading-relaxed text-muted print:text-[#6b7684]">
                       {c.summary}
                     </p>
                     <div className="mt-3 rounded-2xl bg-goldsoft p-4 print:bg-[#fdf3dd]">
@@ -213,7 +213,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                         <span className="inline-flex items-center whitespace-nowrap rounded-full bg-coral/20 px-2.5 py-1 text-xs font-extrabold leading-none text-coral">
                           함정 포인트
                         </span>
-                        <p className="mt-2 text-sm leading-relaxed text-muted print:text-[#5c5344]">
+                        <p className="mt-2 text-sm leading-relaxed text-muted print:text-[#6b7684]">
                           {trap.body}
                         </p>
                       </div>
@@ -225,7 +225,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
           </div>
         ))}
 
-        <footer className="mt-12 border-t border-line pt-5 text-center text-sm text-muted print:border-[#e8dfc9] print:text-[#5c5344]">
+        <footer className="mt-12 border-t border-line pt-5 text-center text-sm text-muted print:border-[#e8dfc9] print:text-[#6b7684]">
           찰떡정처기 자체 제작 요약본이에요. 개인 학습 목적으로만 사용해
           주세요. 합격에 찰싹 붙으세요!
         </footer>

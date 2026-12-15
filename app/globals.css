@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #14110d;
-  --color-bg2: #1c1813;
-  --color-card: #211c16;
-  --color-card2: #282219;
-  --color-ink: #f5efe4;
-  --color-muted: #b8ab94;
-  --color-faint: #a2937a;
-  --color-line: #37301f;
-  --color-cream: #fff6e9;
-  --color-gold: #e8a33d;
-  --color-goldsoft: rgba(232, 163, 61, 0.14);
+  --color-bg: #101318;
+  --color-bg2: #161a21;
+  --color-card: #1b1f26;
+  --color-card2: #232830;
+  --color-ink: #f2f4f6;
+  --color-muted: #b0b8c1;
+  --color-faint: #8b95a1;
+  --color-line: #262c36;
+  --color-cream: #ffffff;
+  --color-gold: #3b8bff;
+  --color-goldsoft: rgba(59, 139, 255, 0.14);
   --color-leaf: #8fce6e;
   --color-coral: #ff7a6e;
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",

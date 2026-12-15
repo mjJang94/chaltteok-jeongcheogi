@@ -31,7 +31,7 @@ export default function SummaryPage() {
             C, Java, Python, SQL 문법표와 코드 예시, 연산자 우선순위,
             자료구조 비교까지 한 번에 정리했어요.
           </p>
-          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08]">
+          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff]">
             보러 가기
           </span>
         </Link>
@@ -47,7 +47,7 @@ export default function SummaryPage() {
             DB, 네트워크·OS, SW 설계, 테스트, 보안 치트시트와 개념별 시험
             직전 체크, 함정 포인트를 모았어요.
           </p>
-          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08]">
+          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff]">
             보러 가기
           </span>
         </Link>

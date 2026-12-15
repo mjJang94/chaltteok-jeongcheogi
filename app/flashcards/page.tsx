@@ -120,7 +120,7 @@ export default function FlashcardsPage() {
             }}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
               cat === c
-                ? "bg-gold text-[#241a08]"
+                ? "bg-gold text-[#ffffff]"
                 : "bg-card text-muted hover:text-ink"
             }`}
           >
@@ -143,7 +143,7 @@ export default function FlashcardsPage() {
                 onClick={() =>
                   start(ALL.filter((c) => unknown.includes(c.id)))
                 }
-                className="cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+                className="cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
               >
                 모르는 {unknown.length}장만 다시
               </button>
@@ -226,7 +226,7 @@ export default function FlashcardsPage() {
             </button>
             <button
               onClick={() => answer(true)}
-              className="cursor-pointer rounded-2xl bg-gold py-4 font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+              className="cursor-pointer rounded-2xl bg-gold py-4 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
             >
               알아요
             </button>

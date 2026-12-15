@@ -47,7 +47,7 @@ export default function BlankPage() {
             onClick={() => setLang(l)}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
               lang === l
-                ? "bg-gold text-[#241a08]"
+                ? "bg-gold text-[#ffffff]"
                 : "bg-card text-muted hover:text-ink"
             }`}
           >
@@ -114,7 +114,7 @@ export default function BlankPage() {
                 <button
                   onClick={() => grade(b.id)}
                   disabled={result !== undefined}
-                  className="shrink-0 cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08] hover:bg-[#f2b155] disabled:cursor-default disabled:opacity-50"
+                  className="shrink-0 cursor-pointer rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff] disabled:cursor-default disabled:opacity-50"
                 >
                   채점
                 </button>

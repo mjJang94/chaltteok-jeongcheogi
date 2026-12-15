@@ -48,7 +48,7 @@ export default function CodingPage() {
             실제 실기처럼 빈칸에 들어갈 코드를 직접 입력해요.
           </span>
         </span>
-        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#241a08]">
+        <span className="ml-auto shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#ffffff]">
           풀어보기
         </span>
       </Link>
@@ -64,7 +64,7 @@ export default function CodingPage() {
               }}
               className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
                 lang === l.name
-                  ? "bg-gold text-[#241a08]"
+                  ? "bg-gold text-[#ffffff]"
                   : "bg-card text-muted hover:text-ink"
               }`}
             >

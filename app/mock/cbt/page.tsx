@@ -65,7 +65,7 @@ export default function CbtPage() {
           }}
           className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
             subject === "all"
-              ? "bg-gold text-[#241a08]"
+              ? "bg-gold text-[#ffffff]"
               : "bg-card text-muted hover:text-ink"
           }`}
         >
@@ -83,7 +83,7 @@ export default function CbtPage() {
             }}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
               subject === s.id
-                ? "bg-gold text-[#241a08]"
+                ? "bg-gold text-[#ffffff]"
                 : "bg-card text-muted hover:text-ink"
             }`}
           >
@@ -102,7 +102,7 @@ export default function CbtPage() {
 
       <button
         onClick={nextSet}
-        className="mt-6 w-full cursor-pointer rounded-2xl bg-gold py-4 text-lg font-extrabold text-[#241a08] hover:bg-[#f2b155]"
+        className="mt-6 w-full cursor-pointer rounded-2xl bg-gold py-4 text-lg font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
       >
         다음 {SET_SIZE}문제 풀기
       </button>

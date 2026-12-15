@@ -53,7 +53,7 @@ export default function MockPage() {
             자주 출제되는 주제 위주로 {final.length}문항을 엄선했어요.
             사전 세트와 겹치지 않아요.
           </p>
-          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#241a08]">
+          <span className="mt-4 inline-block rounded-2xl bg-gold px-5 py-3 font-extrabold text-[#ffffff]">
             풀러 가기
           </span>
         </Link>

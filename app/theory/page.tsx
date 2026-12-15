@@ -61,7 +61,7 @@ export default function TheoryPage() {
                 <span
                   className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
                     count > 0
-                      ? "bg-gold text-[#241a08]"
+                      ? "bg-gold text-[#ffffff]"
                       : "bg-bg2 text-faint"
                   }`}
                 >

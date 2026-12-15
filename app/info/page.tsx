@@ -76,7 +76,7 @@ export default function InfoPage() {
             onClick={() => setTab(t)}
             className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
               tab === t
-                ? "bg-gold text-[#241a08]"
+                ? "bg-gold text-[#ffffff]"
                 : "bg-card text-muted hover:text-ink"
             }`}
           >

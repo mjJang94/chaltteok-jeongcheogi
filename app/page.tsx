@@ -61,7 +61,7 @@ export default function Home() {
           <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
             <Link
               href="/quiz"
-              className="rounded-2xl bg-gold px-4 py-3.5 text-center font-extrabold text-[#241a08] hover:bg-[#f2b155] sm:px-6"
+              className="rounded-2xl bg-gold px-4 py-3.5 text-center font-extrabold text-[#ffffff] hover:bg-[#5b9bff] sm:px-6"
             >
               오늘의 문제 풀기
             </Link>

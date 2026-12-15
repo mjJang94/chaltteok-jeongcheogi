@@ -159,7 +159,7 @@ export default function MyPage() {
               푼 문제, 오답노트, 약점 단원 기록을 계정에 저장해요.
             </p>
             <SignInButton mode="modal">
-              <button className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3.5 font-extrabold text-[#241a08] hover:bg-[#f2b155]">
+              <button className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3.5 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]">
                 구글 로그인
               </button>
             </SignInButton>
