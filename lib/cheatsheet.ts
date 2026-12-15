@@ -445,4 +445,378 @@ export const CHEATSHEET: SheetSection[] = [
       "해시 충돌 해결: 체이닝, 개방 주소법",
     ],
   },
+
+  {
+    id: "c-patterns",
+    title: "C 코드 패턴",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "파일 입출력 함수",
+        head: ["함수", "용도"],
+        rows: [
+          ["fopen(파일, 모드)", "파일 열기 (r 읽기, w 쓰기, a 추가)"],
+          ["fprintf(fp, ...)", "파일에 서식 출력"],
+          ["fscanf(fp, ...)", "파일에서 서식 입력"],
+          ["fgets(buf, 크기, fp)", "한 줄 읽기"],
+          ["fclose(fp)", "파일 닫기"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "재귀: 팩토리얼과 피보나치",
+        lang: "C",
+        code: "int fact(int n) {\n  if (n <= 1) return 1;\n  return n * fact(n - 1);\n}\nint fibo(int n) {\n  if (n <= 2) return 1;\n  return fibo(n - 1) + fibo(n - 2);\n}",
+      },
+      {
+        caption: "버블 정렬",
+        lang: "C",
+        code: "for (i = 0; i < n - 1; i++)\n  for (j = 0; j < n - 1 - i; j++)\n    if (a[j] > a[j + 1]) {\n      tmp = a[j]; a[j] = a[j + 1]; a[j + 1] = tmp;\n    }",
+      },
+      {
+        caption: "구조체와 포인터",
+        lang: "C",
+        code: "struct Student { char name[20]; int score; };\nstruct Student s = {\"kim\", 90};\nstruct Student *p = &s;\nprintf(\"%s %d\", p->name, p->score);  // 화살표 연산자",
+      },
+      {
+        caption: "동적 메모리",
+        lang: "C",
+        code: "int *p = (int *)malloc(sizeof(int) * 5);\nif (p == NULL) return 1;\np[0] = 10;\nfree(p);  // 사용 후 반드시 해제",
+      },
+    ],
+    notes: [
+      "재귀는 종료 조건이 없으면 스택 오버플로",
+      "구조체 포인터는 ->, 구조체 변수는 . 으로 멤버 접근",
+      "malloc으로 받은 메모리는 free로 해제, 안 하면 메모리 누수",
+      "버블 정렬은 인접 원소 비교·교환, 한 회전마다 가장 큰 값이 뒤로 감",
+    ],
+  },
+  {
+    id: "java-patterns",
+    title: "Java 코드 패턴",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "컬렉션 비교",
+        head: ["컬렉션", "구조", "특징"],
+        rows: [
+          ["ArrayList", "동적 배열", "순서 유지, 인덱스 접근 빠름"],
+          ["LinkedList", "연결 리스트", "삽입·삭제 빠름"],
+          ["HashSet", "해시", "중복 불가, 순서 없음"],
+          ["HashMap", "키-값 쌍", "키로 빠른 조회, 키 중복 불가"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "추상 클래스와 인터페이스",
+        lang: "Java",
+        code: "abstract class Shape { abstract double area(); }\ninterface Drawable { void draw(); }\nclass Circle extends Shape implements Drawable {\n  double area() { return 3.14; }\n  public void draw() { System.out.println(\"circle\"); }\n}",
+      },
+      {
+        caption: "예외 처리",
+        lang: "Java",
+        code: "try {\n  int r = 10 / 0;\n} catch (ArithmeticException e) {\n  System.out.println(\"0으로 나눔\");\n} finally {\n  System.out.println(\"항상 실행\");\n}",
+      },
+      {
+        caption: "컬렉션 사용",
+        lang: "Java",
+        code: "ArrayList<String> list = new ArrayList<>();\nlist.add(\"a\"); list.get(0); list.size();\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"kim\", 90); map.get(\"kim\");",
+      },
+      {
+        caption: "스레드 기초",
+        lang: "Java",
+        code: "class Task extends Thread {\n  public void run() { System.out.println(\"run\"); }\n}\nTask t = new Task();\nt.start();  // run()이 새 스레드에서 실행",
+      },
+    ],
+    notes: [
+      "추상 클래스는 extends 하나, 인터페이스는 implements 여러 개 가능",
+      "finally는 return이 있어도 먼저 실행",
+      "스레드는 start()로 시작, run() 직접 호출은 일반 메서드 호출",
+      "ArrayList 인덱스는 0부터, size()가 원소 수",
+    ],
+  },
+  {
+    id: "python-patterns",
+    title: "Python 코드 패턴",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "문자열 메서드",
+        head: ["메서드", "동작", "예시"],
+        rows: [
+          ["upper() / lower()", "대문자·소문자 변환", "\"hi\".upper() → \"HI\""],
+          ["strip()", "양쪽 공백 제거", "\" hi \".strip() → \"hi\""],
+          ["split(구분자)", "나누어 리스트로", "\"a,b\".split(\",\") → [\"a\",\"b\"]"],
+          ["join(리스트)", "구분자로 합치기", "\"-\".join([\"a\",\"b\"]) → \"a-b\""],
+          ["replace(a, b)", "문자열 교체", "\"aaa\".replace(\"a\",\"b\") → \"bbb\""],
+          ["find(s)", "위치 찾기, 없으면 -1", "\"hello\".find(\"l\") → 2"],
+          ["count(s)", "개수 세기", "\"aaa\".count(\"a\") → 3"],
+        ],
+      },
+      {
+        caption: "집합 연산",
+        head: ["연산", "기호", "의미"],
+        rows: [
+          ["합집합", "a | b", "둘 중 하나에 있는 원소"],
+          ["교집합", "a & b", "둘 다 있는 원소"],
+          ["차집합", "a - b", "a에만 있는 원소"],
+          ["대칭차", "a ^ b", "한쪽에만 있는 원소"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "딕셔너리 활용",
+        lang: "Python",
+        code: "d = {\"kim\": 90, \"lee\": 80}\nd[\"park\"] = 70\nd.get(\"kim\", 0)      # 없으면 0\nfor k, v in d.items():\n    print(k, v)",
+      },
+      {
+        caption: "파일 입출력",
+        lang: "Python",
+        code: "with open(\"data.txt\", \"w\") as f:\n    f.write(\"hello\\n\")\nwith open(\"data.txt\") as f:\n    lines = f.readlines()",
+      },
+      {
+        caption: "클래스와 상속",
+        lang: "Python",
+        code: "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\nclass Dog(Animal):\n    def speak(self):\n        return \"멍멍\"",
+      },
+    ],
+    notes: [
+      "with 문을 쓰면 파일이 자동으로 닫힘",
+      "딕셔너리 키는 중복 불가, 나중 값이 덮어씀",
+      "__init__은 생성자, self는 객체 자신",
+      "집합은 중복 자동 제거, 순서 없음",
+    ],
+  },
+  {
+    id: "sql-functions",
+    title: "SQL 함수표",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "문자열 함수",
+        head: ["함수", "동작"],
+        rows: [
+          ["UPPER / LOWER", "대문자·소문자 변환"],
+          ["LENGTH(s)", "문자열 길이"],
+          ["SUBSTR(s, 시작, 길이)", "부분 문자열"],
+          ["CONCAT(a, b)", "문자열 연결"],
+          ["TRIM(s)", "양쪽 공백 제거"],
+          ["REPLACE(s, a, b)", "문자열 교체"],
+        ],
+      },
+      {
+        caption: "숫자·날짜 함수",
+        head: ["함수", "동작"],
+        rows: [
+          ["ROUND(n, 자리)", "반올림"],
+          ["TRUNC(n, 자리)", "버림"],
+          ["MOD(a, b)", "나머지"],
+          ["ABS(n)", "절댓값"],
+          ["SYSDATE / NOW()", "현재 날짜·시간"],
+          ["ADD_MONTHS(날짜, n)", "개월 더하기 (Oracle)"],
+        ],
+      },
+      {
+        caption: "윈도우 함수",
+        head: ["함수", "동작"],
+        rows: [
+          ["ROW_NUMBER()", "행 번호 부여"],
+          ["RANK()", "순위, 동순위 다음 건너뜀"],
+          ["DENSE_RANK()", "순위, 동순위 다음 안 건너뜀"],
+          ["OVER (PARTITION BY ...)", "그룹별 윈도우 지정"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "서브쿼리와 CASE WHEN",
+        lang: "SQL",
+        code: "SELECT name,\n  CASE WHEN score >= 90 THEN 'A'\n       WHEN score >= 80 THEN 'B'\n       ELSE 'C' END AS grade\nFROM student\nWHERE score > (SELECT AVG(score) FROM student);",
+      },
+    ],
+    notes: [
+      "스칼라 서브쿼리는 값 하나, IN 서브쿼리는 여러 값",
+      "NVL(값, 대체값)은 NULL이면 대체값 (Oracle), COALESCE는 표준",
+      "RANK는 1,2,2,4 / DENSE_RANK는 1,2,2,3",
+      "CASE WHEN은 조건 순서대로 평가, 처음 참인 것 선택",
+    ],
+  },
+  {
+    id: "requirements-uml",
+    title: "요구사항·UML",
+    group: "실기 이론",
+    tables: [
+      {
+        caption: "UML 다이어그램 종류",
+        head: ["구분", "다이어그램", "설명"],
+        rows: [
+          ["구조", "클래스", "클래스·속성·메서드·관계"],
+          ["구조", "객체", "특정 시점 객체 상태"],
+          ["구조", "컴포넌트", "구성 요소와 의존"],
+          ["구조", "배치", "하드웨어 노드 배치"],
+          ["행위", "유스케이스", "사용자와 시스템 상호작용"],
+          ["행위", "시퀀스", "시간 순서 메시지 흐름"],
+          ["행위", "활동", "업무 흐름·분기"],
+          ["행위", "상태", "객체 상태 전이"],
+        ],
+      },
+      {
+        caption: "요구사항 분류",
+        head: ["구분", "설명", "예시"],
+        rows: [
+          ["기능 요구사항", "시스템이 해야 할 일", "로그인, 조회, 결제"],
+          ["비기능 요구사항", "품질·제약 조건", "응답 2초 이내, 보안, 가용성"],
+        ],
+      },
+    ],
+    notes: [
+      "유스케이스 관계: 포함(include)은 필수, 확장(extend)은 선택",
+      "요구사항 명세 기법: 정형 명세(수학 기호), 비정형 명세(자연어)",
+      "요구사항 검증: 타당성, 일관성, 완전성, 현실성 검토",
+      "시퀀스 다이어그램은 생명선과 활성화 막대로 시간 흐름 표현",
+    ],
+  },
+  {
+    id: "interface-middleware",
+    title: "인터페이스·미들웨어",
+    group: "실기 이론",
+    tables: [
+      {
+        caption: "EAI 구축 유형",
+        head: ["유형", "특징"],
+        rows: [
+          ["포인트 투 포인트", "시스템끼리 직접 연결, 단순하지만 확장 어려움"],
+          ["허브 앤 스포크", "중앙 허브 경유, 허브 장애 시 전체 영향"],
+          ["메시지 버스", "버스에 어댑터 연결, 확장성 좋음"],
+          ["하이브리드", "허브와 메시지 버스 결합"],
+        ],
+      },
+      {
+        caption: "미들웨어 종류",
+        head: ["종류", "역할"],
+        rows: [
+          ["DB 미들웨어", "데이터베이스 연결"],
+          ["RPC", "원격 프로시저 호출"],
+          ["MOM", "메시지 큐 기반 비동기 통신"],
+          ["TP 모니터", "트랜잭션 처리·감시"],
+          ["ORB", "객체 간 통신 (CORBA)"],
+          ["WAS", "웹 애플리케이션 실행 환경"],
+        ],
+      },
+    ],
+    notes: [
+      "ESB는 서비스 중심으로 표준 인터페이스를 제공하는 통합 버스",
+      "JSON은 가볍고 읽기 쉬움, XML은 태그로 구조 표현",
+      "REST는 자원 중심, HTTP 메서드로 행위 표현 (GET 조회, POST 생성, PUT 수정, DELETE 삭제)",
+      "인터페이스 보안: IPSec, SSL/TLS, S-HTTP",
+    ],
+  },
+  {
+    id: "db-design",
+    title: "데이터베이스 설계",
+    group: "실기 이론",
+    tables: [
+      {
+        caption: "설계 단계",
+        head: ["단계", "산출물"],
+        rows: [
+          ["요구 조건 분석", "요구 명세서"],
+          ["개념적 설계", "ERD, 개념 스키마"],
+          ["논리적 설계", "테이블 스키마, 정규화"],
+          ["물리적 설계", "인덱스, 저장 구조, 접근 경로"],
+          ["구현", "DDL로 실제 생성"],
+        ],
+      },
+      {
+        caption: "인덱스와 뷰",
+        head: ["구분", "특징"],
+        rows: [
+          ["인덱스", "검색 속도 향상, 삽입·삭제 시 유지 비용"],
+          ["뷰", "가상 테이블, 보안·편의성, 실제 데이터 없음"],
+          ["클러스터드 인덱스", "데이터 자체가 정렬 저장"],
+          ["논클러스터드 인덱스", "별도 인덱스 구조에서 위치 참조"],
+        ],
+      },
+    ],
+    notes: [
+      "ERD 구성: 개체(사각형), 관계(마름모), 속성(타원)",
+      "카디널리티 1:1, 1:N, N:M은 교차 테이블로 해소",
+      "뷰는 원본 변경 시 자동 반영, 뷰에 대한 삽입·삭제는 제한적",
+      "반정규화는 조회 성능을 위해 중복 허용, 무결성 관리 부담 증가",
+    ],
+  },
+  {
+    id: "os-memory",
+    title: "운영체제 메모리·디스크",
+    group: "실기 이론",
+    tables: [
+      {
+        caption: "메모리 관리 기법",
+        head: ["기법", "방식"],
+        rows: [
+          ["페이징", "고정 크기 페이지로 분할, 내부 단편화"],
+          ["세그먼테이션", "논리 단위 가변 분할, 외부 단편화"],
+          ["가상 메모리", "보조기억장치 일부를 주기억장치처럼 사용"],
+          ["요구 페이징", "필요한 페이지만 적재, 페이지 부재 시 교체"],
+        ],
+      },
+      {
+        caption: "디스크 스케줄링",
+        head: ["기법", "방식"],
+        rows: [
+          ["FCFS", "요청 순서대로"],
+          ["SSTF", "현재 위치에서 가장 가까운 요청 먼저"],
+          ["SCAN", "한 방향으로 이동하며 처리, 끝에서 방향 전환"],
+          ["C-SCAN", "한 방향만 처리, 끝에서 처음으로 점프"],
+          ["LOOK", "요청 있는 곳까지만 이동 후 방향 전환"],
+        ],
+      },
+    ],
+    notes: [
+      "스래싱: 페이지 부재가 잦아 CPU 이용률이 급락하는 현상",
+      "워킹 세트: 일정 시간 자주 참조하는 페이지 집합",
+      "내부 단편화는 할당 공간 안 낭비, 외부 단편화는 공간 사이 낭비",
+      "SSTF는 기아 상태 발생 가능",
+    ],
+  },
+  {
+    id: "newtech",
+    title: "신기술 용어",
+    group: "실기 이론",
+    tables: [
+      {
+        caption: "클라우드 서비스 모델",
+        head: ["모델", "제공 범위"],
+        rows: [
+          ["IaaS", "인프라 (서버, 스토리지, 네트워크)"],
+          ["PaaS", "플랫폼 (개발·실행 환경)"],
+          ["SaaS", "소프트웨어 완성품"],
+        ],
+      },
+      {
+        caption: "빅데이터·AI 단골 용어",
+        head: ["용어", "의미"],
+        rows: [
+          ["하둡 Hadoop", "분산 저장·처리 프레임워크"],
+          ["맵리듀스", "분산 병렬 처리 모델"],
+          ["데이터 마이닝", "대량 데이터에서 패턴 발견"],
+          ["머신러닝", "데이터로 학습해 예측·분류"],
+          ["딥러닝", "신경망 기반 심층 학습"],
+          ["자연어 처리 NLP", "사람 언어 이해·생성"],
+          ["블록체인", "분산 원장, 위변조 어려움"],
+          ["IoT", "사물인터넷, 기기 간 연결"],
+          ["엣지 컴퓨팅", "데이터 발생 지점 근처에서 처리"],
+          ["디지털 트윈", "현실 대상의 가상 복제 모델"],
+        ],
+      },
+    ],
+    notes: [
+      "빅데이터 3V: Volume(양), Velocity(속도), Variety(다양성)",
+      "지도 학습은 정답 있는 데이터, 비지도 학습은 정답 없이 패턴 탐색",
+      "클라우드 배포: 퍼블릭, 프라이빗, 하이브리드",
+    ],
+  },
 ];
