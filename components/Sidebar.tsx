@@ -44,15 +44,15 @@ const ICONS = {
 const MENU_HOME = [{ href: "/", label: "홈", icon: ICONS.home }];
 
 const MENU_WRITTEN = [
-  { href: "/mock", label: "필기 모의고사", icon: ICONS.mock },
-  { href: "/mock/cbt", label: "필기 CBT", icon: ICONS.chart },
+  { href: "/mock", label: "필기 모의고사", icon: ICONS.mock, exam: true },
+  { href: "/mock/cbt", label: "필기 CBT", icon: ICONS.chart, exam: true },
 ];
 
 const MENU_PRACTICAL = [
-  { href: "/practical-mock", label: "실기 모의고사", icon: ICONS.mock },
-  { href: "/past", label: "실기 기출", icon: ICONS.past },
-  { href: "/theory", label: "실기 이론", icon: ICONS.theory },
-  { href: "/coding", label: "실기 코딩", icon: ICONS.coding },
+  { href: "/practical-mock", label: "실기 모의고사", icon: ICONS.mock, exam: true },
+  { href: "/past", label: "실기 기출", icon: ICONS.past, exam: true },
+  { href: "/theory", label: "실기 이론", icon: ICONS.theory, exam: true },
+  { href: "/coding", label: "실기 코딩", icon: ICONS.coding, exam: true },
 ];
 
 const MENU = [...MENU_HOME, ...MENU_WRITTEN, ...MENU_PRACTICAL];
@@ -69,7 +69,21 @@ const MENU2 = [
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
 
-function Item({ href, label, icon }: { href: string; label: string; icon: string }) {
+function Item({
+  href,
+  label,
+  icon,
+  exam,
+}: {
+  href: string;
+  label: string;
+  icon: string;
+  exam?: boolean;
+}) {
+  const [examType] = useExamType();
+  const display = exam
+    ? `${examType === "sangi" ? "산업기사" : "기사"} ${label}`
+    : label;
   const pathname = usePathname();
   const active =
     href === "/" || href === "/mock"
@@ -83,7 +97,7 @@ function Item({ href, label, icon }: { href: string; label: string; icon: string
       }`}
     >
       <Icon d={icon} />
-      {label}
+      {display}
     </Link>
   );
 }
@@ -236,6 +250,7 @@ export default function Sidebar() {
 const MOBILE_MAIN = ["/", "/mock", "/past", "/weak", "/my"];
 
 function MobileNav() {
+  const [examType] = useExamType();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const all = [...MENU, ...MENU2];
@@ -274,7 +289,9 @@ function MobileNav() {
                     }`}
                   >
                     <Icon d={m.icon} />
-                    {m.label}
+                    {"exam" in m && m.exam
+                      ? `${examType === "sangi" ? "산업기사" : "기사"} ${m.label}`
+                      : m.label}
                   </Link>
                 );
               })}
