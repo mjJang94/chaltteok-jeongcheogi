@@ -27,9 +27,18 @@ export function weakSet(
     if (q.frequency === "자주 나와요") s += 1;
     return s;
   };
-  return [...QUESTIONS]
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, size);
+  const sorted = [...QUESTIONS].sort((a, b) => score(b) - score(a));
+  // 단원 편중 방지: 단원당 최대 6문제
+  const picked: Question[] = [];
+  const perUnit = new Map<string, number>();
+  for (const q of sorted) {
+    if (picked.length >= size) break;
+    const n = perUnit.get(q.unit) ?? 0;
+    if (n >= 6) continue;
+    perUnit.set(q.unit, n + 1);
+    picked.push(q);
+  }
+  return picked;
 }
 
 export type Prediction = {
