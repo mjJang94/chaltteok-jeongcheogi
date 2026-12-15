@@ -64,8 +64,10 @@ const MENU2 = [
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
   { href: "/review", label: "망각곡선 복습", icon: ICONS.calendar },
   { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.past },
+  { href: "/summary", label: "암기 요약본", icon: ICONS.theory },
   { href: "/my", label: "내 기록", icon: ICONS.chart },
   { href: "/info", label: "시험정보", icon: ICONS.info },
+  { href: "/guide", label: "사용 가이드", icon: ICONS.info },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
 
