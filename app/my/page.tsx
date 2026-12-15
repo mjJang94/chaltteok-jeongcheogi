@@ -107,7 +107,33 @@ async function Stats() {
 
   return (
     <>
-      <div className="mt-6">
+      <div className="mt-6 rounded-3xl border border-gold/40 bg-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <b className="text-lg">내 이용권</b>
+          <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-extrabold text-gold">
+            체험기간 무료 이용 중
+          </span>
+        </div>
+        <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+          <div>
+            <span className="block text-muted">다음 실기 시험일</span>
+            <b>2027년 4월 18일 (1회)</b>
+          </div>
+          <div>
+            <span className="block text-muted">이용권 만료일</span>
+            <b>정식 오픈 후 표시돼요</b>
+          </div>
+          <div>
+            <span className="block text-muted">이용 방식</span>
+            <b>회차 실기 시험일 23:59까지</b>
+          </div>
+        </div>
+        <p className="mt-3 text-sm text-muted">
+          패스는 구매 시점과 관계없이 해당 회차 실기 시험일 밤 11시 59분까지
+          쓸 수 있어요.
+        </p>
+      </div>
+      <div className="mt-4">
         <StatsChart days={days} />
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
