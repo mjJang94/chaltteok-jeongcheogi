@@ -885,4 +885,48 @@ export const CHEATSHEET: SheetSection[] = [
       "IPv6는 브로드캐스트 없이 멀티캐스트·애니캐스트 사용",
     ],
   },
+  {
+    id: "sql-null-traps",
+    title: "SQL NULL과 조건 함정",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "NULL이 섞일 때의 결과",
+        head: ["표현", "결과", "주의점"],
+        rows: [
+          ["열 = NULL", "항상 알 수 없음", "IS NULL을 써야 함"],
+          ["COUNT(열)", "NULL 제외하고 셈", "COUNT(*)는 행 전체를 셈"],
+          ["NOT IN (NULL 포함 목록)", "결과가 비어 버림", "NOT EXISTS로 교체"],
+          ["COALESCE(열, 0)", "NULL을 0으로 바꿔 계산", "합계·평균 전에 처리"],
+          ["LEFT JOIN + COUNT(상대 열)", "짝 없는 행은 0", "COUNT(*)면 1로 잘못 셈"],
+        ],
+      },
+      {
+        caption: "조건 연산자 우선순위",
+        head: ["순서", "연산자"],
+        rows: [
+          ["1", "비교 연산자 (=, >, <)"],
+          ["2", "NOT"],
+          ["3", "AND"],
+          ["4", "OR"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "NULL이 있어도 안전한 제외 조회 (NOT EXISTS)",
+        lang: "SQL",
+        code: "SELECT dname FROM dept d\nWHERE NOT EXISTS (SELECT 1 FROM emp e\n                  WHERE e.dept_id = d.id);",
+      },
+      {
+        caption: "조건 개수 세기 (CASE WHEN)",
+        lang: "SQL",
+        code: "SELECT SUM(CASE WHEN salary >= 400\n                THEN 1 ELSE 0 END)\nFROM emp;",
+      },
+    ],
+    notes: [
+      "AND가 OR보다 먼저 결합하므로, 의도가 다르면 괄호를 꼭 친다",
+      "SELECT 실행 순서: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+    ],
+  },
 ];
