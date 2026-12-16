@@ -192,8 +192,46 @@ const SEED: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...SEED, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6];
+// 보기 순서 고정 셔플: 원본 데이터의 정답 위치가 특정 번호에 몰리는 편향을 막는다.
+// 문항 id 해시 기반이라 같은 문항은 언제나 같은 순서로 보이고, 새 배치가 추가돼도
+// 기존 문항의 보기 순서는 바뀌지 않는다(풀이 기록의 선택 번호와 어긋나지 않음).
+// 숫자만으로 이뤄진 보기(크기 순 배열이 자연스러운 경우)는 순서를 유지한다.
+const NUMERIC_OPTION = /^[\d,.\s%개원초분시간일년배]+$/;
+
+function shuffleOptions(q: Question): Question {
+  if (q.options.length < 2) return q;
+  if (q.options.every((o) => NUMERIC_OPTION.test(o))) return q;
+  let hash = 2166136261;
+  for (let i = 0; i < q.id.length; i++) {
+    hash ^= q.id.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const order = q.options.map((_, i) => i);
+  let state = hash >>> 0;
+  for (let i = order.length - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    ...q,
+    options: order.map((i) => q.options[i]),
+    answer: order.indexOf(q.answer),
+  };
+}
+
+export const QUESTIONS: Question[] = [
+  ...SEED,
+  ...BATCH2,
+  ...BATCH3,
+  ...BATCH4,
+  ...BATCH5,
+  ...BATCH6,
+].map(shuffleOptions);
 
 // 히스토리 조회용: 현재 문제은행 + 교체로 빠진 보관 문제
 import { ARCHIVED_QUESTIONS } from "./questions-archive";
-export const ALL_QUESTIONS: Question[] = [...QUESTIONS, ...ARCHIVED_QUESTIONS];
+export const ALL_QUESTIONS: Question[] = [
+  ...QUESTIONS,
+  ...ARCHIVED_QUESTIONS.map(shuffleOptions),
+];
