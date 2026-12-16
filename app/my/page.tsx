@@ -3,7 +3,7 @@ import ReminderSetting from "@/components/ReminderSetting";
 import Link from "next/link";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { eq, sql, count } from "drizzle-orm";
+import { eq, sql, count, and } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Mochi from "@/components/Mochi";
@@ -29,7 +29,7 @@ async function Stats() {
       correct: sql<number>`count(*) filter (where ${attempts.correct})`,
     })
     .from(attempts)
-    .where(eq(attempts.userId, userId));
+    .where(and(eq(attempts.userId, userId), eq(attempts.examId, "jeongcheogi")));
 
   const total = summary?.total ?? 0;
   const correct = Number(summary?.correct ?? 0);
@@ -42,7 +42,7 @@ async function Stats() {
       correct: sql<number>`count(*) filter (where ${attempts.correct})`,
     })
     .from(attempts)
-    .where(eq(attempts.userId, userId))
+    .where(and(eq(attempts.userId, userId), eq(attempts.examId, "jeongcheogi")))
     .groupBy(attempts.unit);
 
   const weak = unitRows
@@ -60,7 +60,7 @@ async function Stats() {
       correct: sql<number>`count(*) filter (where ${attempts.correct})`,
     })
     .from(attempts)
-    .where(eq(attempts.userId, userId))
+    .where(and(eq(attempts.userId, userId), eq(attempts.examId, "jeongcheogi")))
     .groupBy(sql`1`);
 
   const byDate = new Map(dayRows.map((r) => [r.date, r]));

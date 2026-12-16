@@ -24,6 +24,7 @@ export default function PendingSync() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               questionId: p.questionId,
+              examId: p.examId,
               picked: p.picked,
               answerText: p.answerText,
             }),

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import TierBadge from "@/components/TierBadge";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, and } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import { ALL_QUESTIONS as QUESTIONS, type Question } from "@/lib/questions";
@@ -26,7 +26,7 @@ async function loadWrong(userId: string): Promise<WrongItem[]> {
   const rows = await db
     .select()
     .from(attempts)
-    .where(eq(attempts.userId, userId))
+    .where(and(eq(attempts.userId, userId), eq(attempts.examId, "jeongcheogi")))
     .orderBy(desc(attempts.createdAt))
     .limit(1000);
 

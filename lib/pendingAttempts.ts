@@ -1,6 +1,7 @@
 // 비로그인 풀이 기록 보관: 로그인하면 계정 기록으로 연동한다
 export type PendingAttempt = {
   questionId: string;
+  examId?: string;
   picked?: number;
   answerText?: string;
   at: number;
@@ -35,7 +36,9 @@ export function recordAttempt(payload: Omit<PendingAttempt, "at">) {
     .then((data) => {
       if (!data?.saved && data?.reason === "signed-out") {
         const list = loadPending().filter(
-          (p) => p.questionId !== payload.questionId
+          (p) =>
+            p.questionId !== payload.questionId ||
+            (p.examId ?? "jeongcheogi") !== (payload.examId ?? "jeongcheogi")
         );
         list.push({ ...payload, at: Date.now() });
         savePending(list);

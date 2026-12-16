@@ -14,6 +14,7 @@ export const attempts = pgTable(
   {
     id: serial("id").primaryKey(),
     userId: text("user_id").notNull(), // Clerk user id
+    examId: text("exam_id").notNull().default("jeongcheogi"),
     questionId: text("question_id").notNull(),
     subjectId: text("subject_id").notNull(),
     unit: text("unit").notNull(),
@@ -25,6 +26,8 @@ export const attempts = pgTable(
   },
   (t) => [
     index("attempts_user_idx").on(t.userId),
+    index("attempts_user_exam_idx").on(t.userId, t.examId),
+    index("attempts_user_exam_question_idx").on(t.userId, t.examId, t.questionId),
     index("attempts_user_question_idx").on(t.userId, t.questionId),
   ]
 );
@@ -33,6 +36,7 @@ export const attempts = pgTable(
 export const reports = pgTable("reports", {
   id: serial("id").primaryKey(),
   userId: text("user_id"),
+  examId: text("exam_id").notNull().default("jeongcheogi"),
   questionId: text("question_id").notNull(),
   reason: text("reason").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -40,17 +44,36 @@ export const reports = pgTable("reports", {
     .defaultNow(),
 });
 
-// 칸반 학습 플랜 상태. 사용자·단원별 한 행.
+// 칸반 학습 플랜 상태. 사용자·종목·단원별 한 행.
 import { primaryKey } from "drizzle-orm/pg-core";
 export const planStates = pgTable(
   "plan_states",
   {
     userId: text("user_id").notNull(),
+    examId: text("exam_id").notNull().default("jeongcheogi"),
     unitId: text("unit_id").notNull(),
     status: text("status").notNull(), // todo | doing | review | done
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.userId, t.unitId] })]
+  (t) => [primaryKey({ columns: [t.userId, t.examId, t.unitId] })]
+);
+
+// 이용권. 종목별 구매·만료 관리 (결제 연동 시 사용).
+export const entitlements = pgTable(
+  "entitlements",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    examId: text("exam_id").notNull(),
+    plan: text("plan").notNull(), // starter | premium
+    scope: text("scope").notNull(), // written | practical
+    round: text("round"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("entitlements_user_exam_idx").on(t.userId, t.examId)]
 );

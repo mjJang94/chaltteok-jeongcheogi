@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { eq, asc } from "drizzle-orm";
+import { eq, asc, and } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import { QUESTIONS } from "@/lib/questions";
@@ -31,7 +31,7 @@ async function ReviewContent() {
       createdAt: attempts.createdAt,
     })
     .from(attempts)
-    .where(eq(attempts.userId, userId))
+    .where(and(eq(attempts.userId, userId), eq(attempts.examId, "jeongcheogi")))
     .orderBy(asc(attempts.createdAt));
 
   const { due, upcoming } = reviewSchedule(rows, todayKst());

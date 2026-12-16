@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { SANANGI } from "@/lib/exams/registry";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_WRITTEN } from "@/lib/sanangi/data";
+import { recordAttempt } from "@/lib/pendingAttempts";
 
-// 산안기 필기 모의고사(객관식). 기록은 종목 분리 DB 마이그레이션 전까지
-// 이 기기의 localStorage(sanangi: 네임스페이스)에만 남긴다.
+// 산안기 필기 모의고사(객관식). 풀이 기록은 exam_id=sanangi로 DB에 저장하고
+// (비로그인은 로그인 시 연동), 이어 풀기 상태는 localStorage에 남긴다.
 const STORAGE_KEY = "sanangi:mock-picked";
 
 export default function SanangiMock({
@@ -52,6 +53,11 @@ export default function SanangiMock({
     if (!question || picked[question.id] !== undefined) return;
     const next = { ...picked, [question.id]: optionIndex };
     setPicked(next);
+    recordAttempt({
+      questionId: question.id,
+      examId: "sanangi",
+      picked: optionIndex,
+    });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
