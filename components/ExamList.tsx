@@ -249,7 +249,7 @@ export default function ExamList({
       );
       ctx.fillStyle = "#b0b8c1";
       ctx.font = "bold 36px sans-serif";
-      ctx.fillText("찰떡정처기 · chaltteok-jeongcheogi.vercel.app", 540, 990);
+      ctx.fillText("찰떡정처기 · chaltteok-exam.vercel.app", 540, 990);
 
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png")
@@ -276,7 +276,7 @@ export default function ExamList({
     } catch {
       try {
         await navigator.clipboard.writeText(
-          `${text}\nhttps://chaltteok-jeongcheogi.vercel.app`
+          `${text}\nhttps://chaltteok-exam.vercel.app`
         );
         setShared(true);
       } catch {}

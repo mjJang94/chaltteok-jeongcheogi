@@ -20,7 +20,6 @@ type Base = {
   frequency: null;
   question: string;
   explanation: string;
-  contentHash: string;
   source?: { name: string; url: string } | null;
 };
 
@@ -42,7 +41,6 @@ export type SanangiPracticalWritten = Base & {
   validAnswerPool: string[] | null;
   acceptedVariants: string[];
   insufficientExamples: string[];
-  tolerance: number | null;
   scoringBasis: string;
 };
 
@@ -50,7 +48,6 @@ export type SanangiValidAnswer = {
   groupId: string;
   hazard: string;
   measure: string;
-  imageVerdict: string;
   scoringExcluded: boolean;
   scoringExcludedNotice: string | null;
 };

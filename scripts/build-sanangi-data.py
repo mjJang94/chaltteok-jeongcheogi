@@ -10,8 +10,46 @@ dataset-hold.json(미게시 문항)은 절대 포함하지 않는다.
 """
 import json
 import os
+import re
 import shutil
 import sys
+
+# 사용자 화면·번들에 나가면 안 되는 내부 표기 (2026-12-16 사용자 지적).
+# 순수 enum 값(answerMode 등 코드에서만 쓰는 값)은 검사에서 제외한다.
+INTERNAL_TOKEN = re.compile(
+    r"scoring_excluded|out_of_pool|scene_spec|CONFIRMED|AMBIGUOUS|NOT_VISIBLE"
+    r"|별도 검증|이미지 제작 후|게시하지 않는다|법령 원문 대조는 완료"
+)
+ENUM_VALUES = {"all_required", "choose_n", "written-mcq", "practical-written", "practical-task"}
+
+
+def clean_user_text(raw):
+    """채점 안내 원문에서 내부 표기를 걷어낸다. 표시 단계(displayText.ts)와 이중 방어."""
+    if not raw:
+        return raw
+    sentences = [
+        s for s in re.split(r"(?<=\.)\s+", raw)
+        if s.strip() and not INTERNAL_TOKEN.search(s)
+    ]
+    text = " ".join(sentences)
+    text = re.sub(r"\s*\([^)]*[A-Za-z][A-Za-z0-9_]{2,}[^)]*\)", "", text)
+    text = re.sub(r"[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+)+\s*", "", text)
+    text = text.replace("CONFIRMED 위험요인만 채점하며", "사진에서 확인할 수 있는 위험요인만 채점하고")
+    text = text.replace("유효 답안 풀", "유효 답안 예시")
+    text = text.replace("풀에서", "예시 중에서").replace("풀 밖", "예시에 없는")
+    text = text.replace("풀에 없어도", "예시에 없어도").replace("풀의", "예시의")
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
+def assert_no_internal_text(value, path="") -> None:
+    if isinstance(value, dict):
+        for k, v in value.items():
+            assert_no_internal_text(v, f"{path}.{k}")
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            assert_no_internal_text(v, f"{path}[{i}]")
+    elif isinstance(value, str) and value not in ENUM_VALUES:
+        assert not INTERNAL_TOKEN.search(value), f"내부 표기 노출: {path} = {value[:120]}"
 
 SRC = os.path.expanduser("~/workspace/projects/chaltteok-sanangi")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +72,10 @@ def main() -> None:
             ]
         }
         base["format"] = s["format"]
-        base["contentHash"] = s["contentHash"]
+        if s["format"] != "written-mcq":
+            # 실기 explanation은 채점 기준 원문(내부 메모 포함)이라 화면에 쓰지 않는다.
+            # 채점 안내는 scoringBasis를 표시 단계에서 다듬어 보여준다.
+            base["explanation"] = ""
         if s["format"] == "written-mcq":
             base["type"] = s.get("type")
             base["optionsDetail"] = [
@@ -53,9 +94,10 @@ def main() -> None:
             for k in [
                 "answerMode", "requiredCount", "modelAnswer",
                 "requiredElements", "validAnswerPool", "acceptedVariants",
-                "insufficientExamples", "tolerance", "scoringBasis", "source",
+                "insufficientExamples", "scoringBasis", "source",
             ]:
                 base[k] = s.get(k)
+            base["scoringBasis"] = clean_user_text(base.get("scoringBasis"))
         elif s["format"] == "practical-task":
             base["requiredCount"] = s["requiredCount"]
             base["publicSituation"] = s["publicSituation"]
@@ -65,9 +107,8 @@ def main() -> None:
                     "groupId": v["group_id"],
                     "hazard": v["hazard"],
                     "measure": v["measure"],
-                    "imageVerdict": v["image_verdict"],
                     "scoringExcluded": bool(v.get("scoring_excluded")),
-                    "scoringExcludedNotice": v.get("scoring_excluded_notice"),
+                    "scoringExcludedNotice": clean_user_text(v.get("scoring_excluded_notice")),
                 }
                 for v in s["validAnswers"]
             ]
@@ -76,9 +117,9 @@ def main() -> None:
                 "modelAnswer": dt.get("model_answer"),
                 "acceptedVariants": dt.get("accepted_variants") or [],
                 "requiredCount": dt.get("required_count", 1),
-                "scoringBasis": dt.get("scoring_basis"),
+                "scoringBasis": clean_user_text(dt.get("scoring_basis")),
             }
-            base["scoringBasis"] = s["scoringBasis"]
+            base["scoringBasis"] = clean_user_text(s["scoringBasis"])
             dest = os.path.join(ROOT, "public", "sanangi")
             os.makedirs(dest, exist_ok=True)
             shutil.copy(
@@ -93,12 +134,9 @@ def main() -> None:
     assert len(ids) == len(set(ids)), "문항 ID 중복"
     meta = {
         "examId": "sanangi",
-        "dataset": "service",
-        "rule": data["meta"]["rule"],
         "counts": data["meta"]["counts"],
-        "sourceSha256": data["meta"]["sourceSha256"],
-        "note": "dataset-service.json에서 게시 가능 문항만 추리고 내부 검증 상세를 제외한 서비스용 사본. 재생성: scripts/build-sanangi-data.py",
     }
+    assert_no_internal_text({"meta": meta, "questions": out})
     dest = os.path.join(ROOT, "lib", "sanangi", "questions.json")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f:

@@ -1,8 +1,6 @@
 {
  "meta": {
   "examId": "sanangi",
-  "dataset": "service",
-  "rule": "publishable=true(필요 검증 전부 PASS)만 포함",
   "counts": {
    "total": 206,
    "byFormat": {
@@ -17,9 +15,7 @@
     "4": 36,
     "5": 37
    }
-  },
-  "sourceSha256": "f1e653506fb9f19b64d04259c60715ff4edb3f1c648dd3934e7b414a07c57c42",
-  "note": "dataset-service.json에서 게시 가능 문항만 추리고 내부 검증 상세를 제외한 서비스용 사본. 재생성: scripts/build-sanangi-data.py"
+  }
  },
  "questions": [
   {
@@ -39,7 +35,6 @@
    "answer": 1,
    "explanation": "손실우연의 원칙은 같은 사고라도 손실의 종류와 크기가 우연히 결정된다는 원칙이다.",
    "format": "written-mcq",
-   "contentHash": "ace13508c8b9b1a7152b57cee7dd5bc567a62d3d89b0d28703f3618cbfb55048",
    "type": "개념",
    "optionsDetail": [
     {
@@ -86,7 +81,6 @@
    "answer": 0,
    "explanation": "내전압성은 전기 절연 성능을 뜻하므로 감전 위험 작업에 필요하다. 추락·낙하물은 내충격성·내관통성과 관련된다.",
    "format": "written-mcq",
-   "contentHash": "5898e36a399ae027420b3992d0260d16a08e31176a353ef805d8348152d89232",
    "type": "개념",
    "optionsDetail": [
     {
@@ -133,7 +127,6 @@
    "answer": 1,
    "explanation": "도수율은 빈도 지표(재해건수/총근로시간×1,000,000), 강도율은 강도 지표(근로손실일수/총근로시간×1,000)이다.",
    "format": "written-mcq",
-   "contentHash": "2795e96fd4f3699bec4bc39e458b763086ddd3a20fe1c181d70380834023c191",
    "type": "비교",
    "optionsDetail": [
     {
@@ -180,7 +173,6 @@
    "answer": 3,
    "explanation": "하인리히는 1:29:300, 버드는 1:10:30:600으로 물적 손실 단계를 추가했다.",
    "format": "written-mcq",
-   "contentHash": "617b71b2f6024bd39df77c44726042a942dd8a52534b9cd9d94ea4a3bb969335",
    "type": "비교",
    "optionsDetail": [
     {
@@ -227,7 +219,6 @@
    "answer": 0,
    "explanation": "공식: FSI = √(도수율 × 강도율). 변수: 도수율(무차원 지표), 강도율(무차원 지표). 대입: √(12.5×3.2)=√40≈6.32. 흔한 실수: 두 값을 더하거나(15.7) 산술평균하는 경우.",
    "format": "written-mcq",
-   "contentHash": "d0ef965930c43e4b0cc3864fce14c2ae1391a4fb8b17f8317788f28f76fa724c",
    "type": "계산",
    "optionsDetail": [
     {
@@ -274,7 +265,6 @@
    "answer": 1,
    "explanation": "공식: 도수율 = 연천인율 × 1,000,000/(1,000×2,400) = 연천인율×0.4167. 대입: 24×0.4167≈10.0. 흔한 실수: 연천인율을 그대로 도수율로 쓰거나 2,400을 곱하는 경우.",
    "format": "written-mcq",
-   "contentHash": "fe0ad726a5b503df953f77ae233b466b78f6b139f39f23a1aac8dacdc901d8f6",
    "type": "계산",
    "optionsDetail": [
     {
@@ -321,7 +311,6 @@
    "answer": 2,
    "explanation": "운동 양립성은 조작 방향과 반응 방향의 일치를 말한다. 공간 양립성은 위치의 일치, 개념 양립성은 의미·연상의 일치다.",
    "format": "written-mcq",
-   "contentHash": "c979f8367e7fa5dc1ece72c55f90348618f54a596ef0ae04c139aa60a8a621c4",
    "type": "개념",
    "optionsDetail": [
     {
@@ -368,7 +357,6 @@
    "answer": 3,
    "explanation": "공식: P = P(A)+P(B)-P(A)P(B). 대입: 0.10+0.20-0.02=0.28. 흔한 실수: 중복 부분 0.02를 빼지 않아 0.30으로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "a2f32bfb84a76e5fc214ea55bcfa73e01c47906d4ba4e1941d38797baa748ab9",
    "type": "계산",
    "optionsDetail": [
     {
@@ -415,7 +403,6 @@
    "answer": 0,
    "explanation": "고용노동부고시 제2026-73호 제12조는 ① 위험한 작업 폐지·변경, 유해위험물질 대체, 설계·계획 단계 제거·저감 ② 연동장치·환기장치 등 공학적 대책 ③ 작업절차서 정비 등 관리적 대책 ④ 개인용 보호구 사용 순으로 순차 고려하도록 한다. 보호구는 최후 수단이다.",
    "format": "written-mcq",
-   "contentHash": "35ce5351d05531466eb5de9a40ebf8f5323c0008b1a1d59bfc582cc9ef51ba9e",
    "type": "법령",
    "optionsDetail": [
     {
@@ -467,7 +454,6 @@
    "answer": 3,
    "explanation": "위험성 결정은 평가된 수준을 사업장이 정한 허용 가능한 기준과 비교하는 단계이며, 초과하면 감소대책을 수립·실행한다. 빈도만으로 폐지를 단정하거나 보호구만으로 종료할 수 없다.",
    "format": "written-mcq",
-   "contentHash": "be339aa053c0e2ada5ab12fb3e414adac211043aeda46dcd658133e463ff4a5e",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -519,7 +505,6 @@
    "answer": 0,
    "explanation": "공식: P(A∧B)=0.10×0.20=0.02. P = 0.02+0.05-0.02×0.05 = 0.069. 변수 단위는 모두 확률(무차원). 흔한 실수: OR 단계에서 중복 0.001을 빼지 않아 0.070으로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "3c98653f4165f0d546b4dda1d1fb810fd1ef859d2d7abefdd1c4ecdca36ac200",
    "type": "계산",
    "optionsDetail": [
     {
@@ -566,7 +551,6 @@
    "answer": 3,
    "explanation": "공식: 병렬 신뢰도 = 1-(1-0.90)² = 0.99. 직렬 결합: 0.99×0.80 = 0.792. 흔한 실수: 병렬 블록을 0.90으로 그대로 두어 0.72로 답하거나, 병렬 결과만 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "4dd8353aa563e261e2b2dfaef87063c4965b3ee745d00917b5152efaed890af2",
    "type": "계산",
    "optionsDetail": [
     {
@@ -613,7 +597,6 @@
    "answer": 2,
    "explanation": "과부하방지장치는 기계 파손 방지용이며 손의 진입을 막는 방호장치가 아니다. 나머지는 모두 신체 진입 방지 목적이다.",
    "format": "written-mcq",
-   "contentHash": "60ff582cb997725f50b8e3377b7c0aedd2d704f08108c3c14cda09ba8a936564",
    "type": "개념",
    "optionsDetail": [
     {
@@ -660,7 +643,6 @@
    "answer": 1,
    "explanation": "공식: D(m)=1.6(m/s)×T(s). 대입: 1.6×0.20=0.32m=320mm. 흔한 실수: m를 mm로 환산하지 않거나 접근속도를 1600mm/s로 바꿔놓고 다시 1000을 곱하는 경우.",
    "format": "written-mcq",
-   "contentHash": "32bdcb881d68f2375afe54c5a9d3467066e94e09258417b69bd5ac79285b9f10",
    "type": "계산",
    "optionsDetail": [
     {
@@ -707,7 +689,6 @@
    "answer": 2,
    "explanation": "과부하방지장치는 정격하중 초과 시, 권과방지장치는 훅이 정해진 상한을 넘게 감아올려질 때 동작한다. 임의 해제는 금지된다.",
    "format": "written-mcq",
-   "contentHash": "d9b86ce439f11d44da49569d1573a05efe9b90384d273161640e5e3eb8f35303",
    "type": "비교",
    "optionsDetail": [
     {
@@ -754,7 +735,6 @@
    "answer": 3,
    "explanation": "덮개는 위험 부위 자체를 감싸고, 울은 일정 거리에서 접근을 막는다. 덮개는 임의 탈착이 어렵게 고정하고, 울은 점검 시 절차에 따라 제거할 수 있다.",
    "format": "written-mcq",
-   "contentHash": "9bfaaaf8147c86ca8f243471cb70f49682bf14bb43250a3df2ee1597de4d0cff",
    "type": "비교",
    "optionsDetail": [
     {
@@ -801,7 +781,6 @@
    "answer": 0,
    "explanation": "공식: D=1.6×(반응시간+정지시간)=1.6×0.20=0.32m=320mm. 설치 거리 300mm는 최소 안전거리보다 짧아 부적정하다. 흔한 실수: 반응시간을 빼고 정지시간만으로 계산해 240mm로 판단하는 경우.",
    "format": "written-mcq",
-   "contentHash": "bc4ba99d97f60645c8b01f720657d9d1acc49deee1c770f98c86b0cceda1e754",
    "type": "계산",
    "optionsDetail": [
     {
@@ -848,7 +827,6 @@
    "answer": 1,
    "explanation": "공식: 가동률 = MTBF/(MTBF+MTTR). 대입: 190/(190+10)=0.95=95%. 흔한 실수: 분모를 MTBF만으로 두어 100%에 가깝게 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "aad0f90dc38ae741f2dcc350a6b9da9ef0074861275897752810cee1e2aacc7b",
    "type": "계산",
    "optionsDetail": [
     {
@@ -895,7 +873,6 @@
    "answer": 2,
    "explanation": "인화점은 외부 점화원이 있을 때, 발화점(착화점)은 점화원 없이 스스로 연소가 시작되는 최저 온도이며 일반적으로 발화점이 더 높다.",
    "format": "written-mcq",
-   "contentHash": "ee83d16d1906f21f6544605be1afee605e9c56c30180258cea79f9ecf30bf2ab",
    "type": "개념",
    "optionsDetail": [
     {
@@ -942,7 +919,6 @@
    "answer": 1,
    "explanation": "접지는 설비 외함 등의 전위를 대지 전위에 가깝게 유지하고 누전·정전하·낙뢰 전류를 대지로 방류해 감전·정전기·낙뢰 피해를 줄이는 것이 목적이다. 역률 개선은 전력용 콘덴서(진상 콘덴서)로 무효전력을 보상하는 역할이며 접지의 목적이 아니다. 암기 포인트: 접지=전위 유지와 전류 방류, 역률 개선=콘덴서.",
    "format": "written-mcq",
-   "contentHash": "6e82130d63fe797323677f8373fb8020435ad6c2560441e5dd2107f0ab398e12",
    "type": "개념",
    "optionsDetail": [
     {
@@ -989,7 +965,6 @@
    "answer": 1,
    "explanation": "누전차단기는 영상변류기로 지락전류를 감지하고, 배선용차단기는 과부하·단락 등 과전류를 차단한다. 정격감도전류는 누전차단기의 특성값이다. 다만 과전류 보호 기능을 겸하는 누전차단기도 있으므로, 장치 명칭만으로 기능을 단정하지 말고 정격 표시를 확인해야 한다.",
    "format": "written-mcq",
-   "contentHash": "4a0e61edaebd22a15188c9af8a175463a82e055769a230eb22fd8e8f2f7b5f43",
    "type": "비교",
    "optionsDetail": [
     {
@@ -1041,7 +1016,6 @@
    "answer": 0,
    "explanation": "정전기 대책은 도전성 재료, 본딩·접지로 전하를 대지로 흘리고, 유속을 제한해 발생량을 줄이는 것이다. 절연성 재료와 유속 증가는 축적을 키운다.",
    "format": "written-mcq",
-   "contentHash": "e5d0fe2db3cf5438ba03f43095b1c31acc023361d6343d8dda854e7249e3f713",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -1088,7 +1062,6 @@
    "answer": 0,
    "explanation": "공식: I=V/R=100/1,000=0.1A=100mA. 100mA급은 심실세동을 일으킬 수 있는 위험 수준이다. 흔한 실수: A를 mA로 환산하지 않아 0.1mA로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "d7720209ccdf402076aff6407bd75a02f95176e2df8f00a48920b06fe173b1a0",
    "type": "계산",
    "optionsDetail": [
     {
@@ -1135,7 +1108,6 @@
    "answer": 2,
    "explanation": "공식: 100/L = 50/5.0 + 50/2.5 = 10+20=30, L=100/30≈3.33vol%. 흔한 실수: 두 하한의 산술평균 3.75로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "fd953b031c8abc80c8c3d1a75192b78e2d60c5616c03f11334eed6d9c1f41d58",
    "type": "계산",
    "optionsDetail": [
     {
@@ -1182,7 +1154,6 @@
    "answer": 3,
    "explanation": "산업안전보건기준에 관한 규칙 제56조 제2호: 작업발판의 폭은 40센티미터 이상으로 하고 발판재료 간의 틈은 3센티미터 이하로 한다. 적용 대상은 달비계·달대비계·말비계를 제외한 비계로, 높이가 2미터 이상인 작업장소다. 예외: 외줄비계는 고용노동부장관이 별도로 정하는 기준을 따르고, 선박 및 보트 건조작업의 좁은 작업공간에서는 폭을 30센티미터 이상으로 할 수 있으며(제3호), 걸침비계에서 강관기둥 때문에 틈을 3센티미터 이하로 유지하기 곤란하면 틈을 5센티미터 이하로 할 수 있다. 암기 포인트: 일반 비계 발판 폭 40, 틈 3.",
    "format": "written-mcq",
-   "contentHash": "4167fa462a206a0a0e2968e3ae04eba6551c6c156ca7420412725056c9b6854f",
    "type": "개념",
    "optionsDetail": [
     {
@@ -1234,7 +1205,6 @@
    "answer": 0,
    "explanation": "안전난간은 상부·중간 난간대, 발끝막이판, 난간기둥으로 구성된다. 수평연결재는 동바리·비계 구조 부재이다.",
    "format": "written-mcq",
-   "contentHash": "3d4796baef55033f83da69ad03d0dc049c3c9aa4dc8cfa06b697103d66ce8bc2",
    "type": "개념",
    "optionsDetail": [
     {
@@ -1281,7 +1251,6 @@
    "answer": 3,
    "explanation": "2023년 11월 14일 전문개정된 제332조는 '동바리의 이음은 같은 품질의 재료를 사용할 것'으로 규정한다. 맞댄이음·장부이음은 개정 전 표현이다.",
    "format": "written-mcq",
-   "contentHash": "6bff89773d77da41dbb175f833de081e71ff02de14b85eebef5856d6022e16d3",
    "type": "법령",
    "optionsDetail": [
     {
@@ -1333,7 +1302,6 @@
    "answer": 3,
    "explanation": "제332조의2에 따라 파이프 서포트는 3개 이상 이어 사용하지 않고, 이을 때는 4개 이상의 볼트 또는 전용철물을 쓴다. 시스템 동바리는 겹침길이 3분의 1 이상, 가새재 견고 설치가 기준이다.",
    "format": "written-mcq",
-   "contentHash": "343d5d20f16de1c2decbf806bd43f101331a30376a735fcd6bc254360318c222",
    "type": "법령",
    "optionsDetail": [
     {
@@ -1385,7 +1353,6 @@
    "answer": 3,
    "explanation": "법정 의무: 높이 또는 깊이 2미터 이상의 추락할 위험이 있는 장소에서 하는 작업에는 안전대를 지급하고 착용하도록 해야 하며(제32조 제1항 제2호), 안전난간을 임시로 해체하고 추락방호망 설치가 곤란한 경우에는 안전대를 착용하도록 하는 등 추락위험 방지 조치가 필요하고(제43조 제2항), 추락할 위험이 있는 높이 2미터 이상의 장소에서 안전대를 착용시킨 경우 안전대를 안전하게 걸어 사용할 수 있는 부착설비를 설치해야 한다(제44조 제1항). 따라서 이 조건에서는 착용만으로 부족하고 부착설비에 체결해야 하며, 미체결은 불안전한 행동이다. 권장과의 구분: 안전난간이 온전히 설치되어 추락 위험이 없는 상태에서의 안전대 체결은 추가 안전을 위한 권장 조치로 볼 수 있으나, 이 문제처럼 난간이 해체되어 추락 위험이 남아 있는 조건에서는 법정 의무에 해당한다. '높이 2미터' 자체가 아니라 2미터 이상이면서 추락할 위험이 있는지가 판단 기준이다.",
    "format": "written-mcq",
-   "contentHash": "a5b57b6ccdbf8353db82447b76915427dfc2b520e169baf9f9944170a1191ceb",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -1437,7 +1404,6 @@
    "answer": 1,
    "explanation": "공식: 면하중 = 두께×단위중량 = 0.2×24 = 4.8kN/m². 부담면적 1.0m²이므로 동바리 1개 부담은 4.8kN. 흔한 실수: 두께를 곱하지 않고 단위중량을 그대로 쓰거나, 간격을 양방향으로 중복 계산하는 경우.",
    "format": "written-mcq",
-   "contentHash": "422c9bf143eab57958605ad4036fb43e1c792e22e68e13d6fa2647122882c995",
    "type": "계산",
    "optionsDetail": [
     {
@@ -1484,7 +1450,6 @@
    "answer": 1,
    "explanation": "주의의 특성은 선택성·방향성·변동성이다. '골라 집중'은 선택성, '향하는 방향'은 방향성, '옮겨 감'은 변동성으로 기억한다.",
    "format": "written-mcq",
-   "contentHash": "17858010a2295a92c5075befb5d17e43bf97901c30e35b0912d07a3291f185eb",
    "type": "개념",
    "optionsDetail": [
     {
@@ -1531,7 +1496,6 @@
    "answer": 1,
    "explanation": "정화통 색상은 유기화합물 갈색, 할로겐 회색, 암모니아 녹색, 아황산가스 노란색으로 짝지어 기억한다. 색상만 보고 고르지 말고 대상 가스를 함께 확인해야 한다.",
    "format": "written-mcq",
-   "contentHash": "b0b6588cdc25bd4f22618d1295eb76ef1e915b8deda97e4fdcddc51fbafa2d0f",
    "type": "개념",
    "optionsDetail": [
     {
@@ -1578,7 +1542,6 @@
    "answer": 0,
    "explanation": "바탕색 기준으로 금지표지는 흰 바탕에 빨간 기본모형, 경고표지는 노란 바탕, 지시표지는 파란 바탕에 흰색 그림, 안내표지는 녹색 바탕(또는 흰 바탕에 녹색 기본모형)이다. 안전모 착용은 보호구 착용을 지시하는 지시표지이므로 바탕색은 파란색이다.",
    "format": "written-mcq",
-   "contentHash": "29743fee57b999b359baef8019ef4bd4d4dc8e9b2bda551cafd876901b391e13",
    "type": "법령",
    "optionsDetail": [
     {
@@ -1630,7 +1593,6 @@
    "answer": 1,
    "explanation": "일반 기준 정기교육은 사무직 매반기 6시간 이상, 판매업무 직접 종사 근로자 매반기 6시간 이상, 그 밖의 근로자 매반기 12시간 이상, 관리감독자 연간 16시간 이상으로 대상별로 구분한다. 단, 시행규칙 제27조의 무재해 사업장 등 면제·감면이 적용되는 경우에는 실제 실시시간이 줄 수 있어 이 문항은 면제·감면이 없는 일반 기준을 묻는다.",
    "format": "written-mcq",
-   "contentHash": "19f9f50b342a02860b589c5194f98460560aec1b2ee577f29d54354ebb0993af",
    "type": "법령",
    "optionsDetail": [
     {
@@ -1682,7 +1644,6 @@
    "answer": 2,
    "explanation": "라인형은 소규모·명령 일원화, 스태프형은 전문가 조언 중심이나 지휘권 없음, 라인스태프형은 대규모에 적합한 결합형으로 구분한다. 혼동 포인트는 '전문가 유무'와 '지휘권 유무'를 따로 보는 것이다.",
    "format": "written-mcq",
-   "contentHash": "b8afc1dd4c08f99c6b9379497983b9cc116c8e1adc4436615fe9a1a6cae6bf8e",
    "type": "비교",
    "optionsDetail": [
     {
@@ -1729,7 +1690,6 @@
    "answer": 3,
    "explanation": "B(Behavior)는 P(Person)와 E(Environment)의 함수이다. 재해예방에서 개인 교육만으로 부족하고 작업환경 개선이 함께 필요한 근거로 기억한다.",
    "format": "written-mcq",
-   "contentHash": "d28c011f2c4b57864247cf575da51e0024ab685ee936b49c0fc0b3fcf5aabd25",
    "type": "개념",
    "optionsDetail": [
     {
@@ -1776,7 +1736,6 @@
    "answer": 3,
    "explanation": "신뢰도는 일관성, 타당도는 정확성(재려는 것을 재는 정도)이다. 신뢰도는 타당도의 필요조건이지만 충분조건은 아니라는 점이 핵심 혼동 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "e556607e9ae69ea27eac6edba6716bba64b7f073bc085a9d53008c5728e431d0",
    "type": "비교",
    "optionsDetail": [
     {
@@ -1823,7 +1782,6 @@
    "answer": 0,
    "explanation": "OJT는 현장·상사 지도·실무 중심, OFF-JT는 직무 이탈·전문 강사·표준화 용이로 구분한다. 명칭의 ON/OFF가 '직무 수행 중인가'를 뜻한다는 점으로 기억한다.",
    "format": "written-mcq",
-   "contentHash": "41cdf9d56957c66b23a780d8bf3d295af9b48daa7c455dfd10aee563970aebb3",
    "type": "비교",
    "optionsDetail": [
     {
@@ -1870,7 +1828,6 @@
    "answer": 3,
    "explanation": "사망 또는 3일 이상 휴업 재해는 1개월 이내 산업재해조사표 제출, 중대재해는 지체 없이 보고로 구분한다. '3일'과 '1개월', '지체 없이'의 짝을 혼동하지 않는 것이 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "4fc3afc439a2de78f5e304949a5cffab7d792bc0972489d1abd215c3da681746",
    "type": "법령",
    "optionsDetail": [
     {
@@ -1917,7 +1874,6 @@
    "answer": 0,
    "explanation": "적정공기는 산소농도 18% 이상 23.5% 미만이며 16%는 산소결핍 상태이다. 원칙은 환기로 적정공기를 유지하는 것이고, 환기 후에도 적정공기가 유지되지 않거나 환기가 불가능·매우 곤란한 경우 등에는 공기호흡기 또는 송기마스크를 지급·착용해야 한다. 방진·방독마스크는 여과식이라 산소를 공급하지 못하므로 등급을 높여도 산소결핍을 해결하지 못한다.",
    "format": "written-mcq",
-   "contentHash": "70e631d957fefdd809f927aa7eadf19608b0f08bb401e5a094085276f1efdce0",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -1969,7 +1925,6 @@
    "answer": 1,
    "explanation": "재해율 = 재해자수/근로자수×100 = 10/500×100 = 2.0%. 천인율은 ×1,000, 도수율은 연근로시간 기준 ×1,000,000이므로 분모와 배율을 함께 기억한다.",
    "format": "written-mcq",
-   "contentHash": "9972b58f6f74c4544a8e984534cabad8154f1a8d3338a267ff93242b254b4153",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2016,7 +1971,6 @@
    "answer": 0,
    "explanation": "재해예방 5단계는 조직-사실의 발견-분석·평가-시정책의 선정-시정책의 적용이다. 재해 '발생' 과정인 도미노이론과 예방 '절차'인 5단계를 구분하는 것이 핵심이다.",
    "format": "written-mcq",
-   "contentHash": "96c7c3821a9094ca0de1efbb9bc737a8914ace2fe02a3ca8c8af2cea68acf259",
    "type": "비교",
    "optionsDetail": [
     {
@@ -2063,7 +2017,6 @@
    "answer": 3,
    "explanation": "의식수준은 Phase 0 무의식, I 흐림, II 이완, III 정상·명료, IV 과긴장이다. 작업에 가장 적합한 것은 III이며, 긴장이 과한 IV도 오히려 판단이 저하된다는 점이 혼동 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "81b5ce7645d2a201de4a822d0a035b11e1b6d6aa12cd6fe2b4561435cc789bec",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2110,7 +2063,6 @@
    "answer": 3,
    "explanation": "정기교육 일반 기준은 사무직 매반기 6시간, 판매업무 직접 종사 근로자 매반기 6시간, 그 밖의 근로자 매반기 12시간, 관리감독자 연간 16시간이다. 이 문항의 30명은 판매업무 직접 종사자가 아닌 그 밖의 근로자이므로 매반기 12시간을 적용한다. 반기 기준을 연간으로 환산(×2)해 계산하면 20×6×2 + 30×12×2 + 5×16 = 240+720+80 = 1,040시간이다.",
    "format": "written-mcq",
-   "contentHash": "2debb7315f1b79aedba14fb100a14814295f045dc49bbb8e78921c5b43189314",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2162,7 +2114,6 @@
    "answer": 2,
    "explanation": "정량적 표시는 정확한 수치 판독, 정성적 표시는 경향·범위 파악, 상태 표시는 유무 표시이다. '숫자를 읽는가'가 구분 기준이다.",
    "format": "written-mcq",
-   "contentHash": "99e1fb4aa7fe8e1b244cc60fc729f4d9517ed4b54eb85843ec975b354737df60",
    "type": "개념",
    "optionsDetail": [
     {
@@ -2209,7 +2160,6 @@
    "answer": 3,
    "explanation": "근골격계 유해요인조사는 3년마다 정기 실시가 원칙이다. 매년 실시하는 위험성평가 정기평가와 혼동하지 않도록 구분한다.",
    "format": "written-mcq",
-   "contentHash": "55b839fd5ead59e0b5537ea0bb71fa7e0a6646b3c2bd33f7fab9e70dd5636731",
    "type": "법령",
    "optionsDetail": [
     {
@@ -2256,7 +2206,6 @@
    "answer": 1,
    "explanation": "WBGT는 옥외 0.7습구+0.2흑구+0.1건구, 옥내(태양광 없음) 0.7습구+0.3흑구이다. 습구온도 가중치가 가장 크다는 점이 기억 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "cedff2f83fdedb4f8d2f2846805bf2d6c0406544e8a0bdf7f82d173d47384799",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2303,7 +2252,6 @@
    "answer": 1,
    "explanation": "위험성 = 발생 가능성 × 중대성의 조합으로 결정한다. 비용은 대책 단계의 고려 사항이라는 구분이 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "d7dca2ff4f2770d31a3513677ab3c68f51ecb83afb9fc4a4d3aa67f724afb8ee",
    "type": "개념",
    "optionsDetail": [
     {
@@ -2350,7 +2298,6 @@
    "answer": 0,
    "explanation": "누락은 안 한 것, 실행 오류는 했으나 잘못한 것, 순서 오류는 순서가 바뀐 것, 시간 오류는 시점이 어긋난 것이다. '했는가, 했다면 무엇이 틀렸는가'로 구분한다.",
    "format": "written-mcq",
-   "contentHash": "e5a3e7560ec49266948d37adfe506c663f597dd8aba83a76a8e70e0103c355f4",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2397,7 +2344,6 @@
    "answer": 1,
    "explanation": "HAZOP 가이드워드는 MORE(증가), LESS(감소), REVERSE(역방향), AS WELL AS(추가), PART OF(일부 누락), OTHER THAN(완전 대체) 등으로 구분한다. 변수와 이탈 방향을 함께 보는 것이 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "4b41105b186bcc735b7934460ba7433a6713a06ed8579e4a88de17ba06dd5e33",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2449,7 +2395,6 @@
    "answer": 3,
    "explanation": "LI = 실제 중량/RWL = 21/15 = 1.4이다. LI가 1을 초과하면 근골격계 부담이 큰 작업으로 개선이 필요하다. 분자·분모를 바꾸면 0.71이 되어 판단까지 뒤집히는 것이 혼동 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "16e6cb56463ffcb971d9cf769ed9a8464e3bf9dc6f00f06232c26e22b741bdb5",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2496,7 +2441,6 @@
    "answer": 1,
    "explanation": "광속 lm, 광도 cd, 조도 lx(=lm/m²), 휘도 cd/m²이다. 조도는 '받는 빛', 휘도는 '보이는 밝기'로 구분하면 단위 혼동을 줄일 수 있다.",
    "format": "written-mcq",
-   "contentHash": "db0697c4d90e1935a484fbc04929de7b10a3693cda9bf1e1f7d3a0f32524b294",
    "type": "비교",
    "optionsDetail": [
     {
@@ -2543,7 +2487,6 @@
    "answer": 1,
    "explanation": "분진은 기계적 파쇄, 흄은 증기 응축, 미스트는 액체 방울, 증기는 기체 상태로 생성 원리에 따라 구분한다. 용접 흄이 대표 예이다.",
    "format": "written-mcq",
-   "contentHash": "cafaf0e7fd698f49b862ff425da925f5154f4b97270cdcf712dda90d427d291c",
    "type": "비교",
    "optionsDetail": [
     {
@@ -2590,7 +2533,6 @@
    "answer": 3,
    "explanation": "감소대책 실행 후에는 잔여위험성을 재결정해 허용 가능 여부를 확인하고, 허용할 수 없으면 추가 대책을 수립한다. '대책 실행 = 종료'가 아니라는 점이 핵심이다.",
    "format": "written-mcq",
-   "contentHash": "dcaea2f4161a0c34f879ce6663365378394d1c80f9f48621ae49b45ee649edf8",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2637,7 +2579,6 @@
    "answer": 1,
    "explanation": "RMR = (작업 시 대사량 - 안정 시 대사량)/기초대사량 = (300-100)/80 = 2.5이다. 분자는 '늘어난 양', 분모는 기초대사량이라는 구조로 기억한다.",
    "format": "written-mcq",
-   "contentHash": "fa022cae628056ab7e4fba4839c4e1cdbc0f1b022589e6f09091bd53d838a44c",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2684,7 +2625,6 @@
    "answer": 1,
    "explanation": "상가작용 물질의 혼합 노출지수는 각 물질의 (노출농도/노출기준)을 합산한다. 0.6+0.5=1.1로 1을 초과하므로 개별 물질이 기준 이내여도 혼합으로는 초과할 수 있다는 점이 핵심이다.",
    "format": "written-mcq",
-   "contentHash": "b08718d7b1d19d243552e46ea2bc7c9189eb01af4e3fab770443b266b628efd7",
    "type": "계산",
    "optionsDetail": [
     {
@@ -2731,7 +2671,6 @@
    "answer": 3,
    "explanation": "ALARP는 위험을 합리적으로 실행 가능한 한 낮추는 원칙으로, 무조건적인 0 위험 추구도, 비용만의 결정도 아니다. 'Reasonably Practicable'의 균형 개념이 혼동 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "e36f392088c70af54384be8fa5c1a8fb711cdd49bd32a6ac4a887c279988ef57",
    "type": "개념",
    "optionsDetail": [
     {
@@ -2778,7 +2717,6 @@
    "answer": 3,
    "explanation": "설계 원칙은 통과·여유 공간은 큰 사람(95백분위수), 도달 거리는 작은 사람(5백분위수), 개인차가 큰 설비는 조절식이다. 방향을 뒤집는 것이 대표적 혼동 포인트이다.",
    "format": "written-mcq",
-   "contentHash": "d011b9325035fa54ea48f46bd6df5b4b50214a97fa22d665230337295e5f7daf",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2825,7 +2763,6 @@
    "answer": 3,
    "explanation": "지게차 주행 시에는 화물 안정을 확인한 뒤 마스트를 충분히 뒤로 기울이고 포크를 바닥면으로부터 약 10~30cm 높이를 유지하되 가능한 한 낮게 주행한다. 30cm 이상 들어올리거나 마스트를 수직·앞으로 기울인 채 주행하면 무게중심 상승과 화물 쏠림으로 전도·낙하 위험이 커진다. 이는 KOSHA 기술지침의 작업방법 기준이며 법령상 단일 수치 의무와 구분한다.",
    "format": "written-mcq",
-   "contentHash": "1a527172ea215b66584292a5fc260424d1b53e1e87e8af1f20be5b251a7b1114",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -2877,7 +2814,6 @@
    "answer": 1,
    "explanation": "연삭기는 작업 시작 전 1분 이상, 숫돌을 교체한 후에는 3분 이상 시운전하여 숫돌의 균열·진동 등 이상 유무를 확인한다. 두 수치를 서로 바꿔 외우는 실수가 잦다.",
    "format": "written-mcq",
-   "contentHash": "818ff97d6514f1803fd6bf36cb8fdaf5b2379b42f4f169d0c90d4527440d3369",
    "type": "법령",
    "optionsDetail": [
     {
@@ -2924,7 +2860,6 @@
    "answer": 2,
    "explanation": "압력방출장치는 보일러 내부 압력이 최고사용압력을 초과할 때 증기를 자동으로 배출하여 파열을 방지하는 장치다. 수위 조절, 연소 감시, 열회수와는 기능이 다르다.",
    "format": "written-mcq",
-   "contentHash": "a23f8ea865b7dafb2848011fdc1fa8a533fe334dfe7df566b7689269d2617cc5",
    "type": "개념",
    "optionsDetail": [
     {
@@ -2971,7 +2906,6 @@
    "answer": 1,
    "explanation": "분할날은 톱날 뒤쪽에서 절단된 목재의 홈이 닫혀 톱날에 조여지는 것을 막아, 목재가 작업자 쪽으로 튀는 반발을 방지한다. 톱날 접촉 방지는 덮개가 담당한다.",
    "format": "written-mcq",
-   "contentHash": "275a4508a11d30750b9cf09c478957585b0eacc665b1ec85d70d8efcfb438855",
    "type": "개념",
    "optionsDetail": [
     {
@@ -3018,7 +2952,6 @@
    "answer": 1,
    "explanation": "컨베이어 끼임 방지의 핵심은 풀리·롤러 등 회전 부위의 덮개·울 설치와, 작업자가 즉시 조작할 수 있는 위치의 비상정지장치다. 이물질 제거는 정지·전원 차단 후 실시한다.",
    "format": "written-mcq",
-   "contentHash": "afa08a0e6cc2accd4ae021bb0a5d05fecb9d332215c69370e22c1c85ab1818f9",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -3065,7 +2998,6 @@
    "answer": 1,
    "explanation": "공식: 안전율 = 절단하중/최대사용하중. 대입: 60kN/10kN = 6(무차원). 흔한 실수: 분자·분모를 뒤집어 0.17로 답하거나, 비율을 차이(50)로 계산하는 경우.",
    "format": "written-mcq",
-   "contentHash": "cb40f51a318465db54ffc4b7d6e37c02c500ae5929d77d180b287d56b630e87b",
    "type": "계산",
    "optionsDetail": [
     {
@@ -3112,7 +3044,6 @@
    "answer": 2,
    "explanation": "롤러기 급정지장치는 작업자의 손·무릎 등이 조작부에 닿으면 롤러를 급정지시켜 말려듦을 막는다. 손쳐내기식(밀어냄), 양수조작식(양손 동시 조작)과 혼동하지 않아야 한다.",
    "format": "written-mcq",
-   "contentHash": "7d4c5f23909eceaf5af155ea95185a2e32952997464e1b95da1b8c87ef4c39fb",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3159,7 +3090,6 @@
    "answer": 2,
    "explanation": "압력방출장치는 설정압력에서 확실히 작동하도록 방출구를 막히지 않게 유지하고, 조정 후 봉인을 유지해 임의 변경을 막아야 한다. 방출 방향은 작업자에게 위험이 없는 쪽이어야 한다.",
    "format": "written-mcq",
-   "contentHash": "78f029297904b439d07ee14e27678554f8dd4b651ccb40826c9fbee84e8d1a3c",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -3206,7 +3136,6 @@
    "answer": 1,
    "explanation": "로봇 교시작업은 작업자가 가동범위에 들어가는 작업이므로 속도를 제한된 저속으로 유지하고, 비상정지장치를 즉시 조작할 수 있어야 하며, 다른 작업자의 출입을 통제한다. 자동운전 복귀 전 방호 조치를 복구한다.",
    "format": "written-mcq",
-   "contentHash": "413d99eda14fe9e1ebcaf226f10f7e7f7d36e7c9a3ffeaed631158c3ac84888e",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -3253,7 +3182,6 @@
    "answer": 1,
    "explanation": "금형 교체·조정 시에는 슬라이드를 정지시키고 전원을 차단한 뒤 안전블록을 슬라이드 아래에 설치해 자중 낙하를 물리적으로 방지해야 한다. 전원 차단만으로는 부족하다.",
    "format": "written-mcq",
-   "contentHash": "6c406880cd2f103d00d95d72aa2b2c0cee80c90f71445b9d5651186e767a7560",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -3300,7 +3228,6 @@
    "answer": 1,
    "explanation": "공식: 원주속도 v = πDN/60 (D: 지름 m, N: 회전수 rpm, 60은 분→초 환산). 대입: 3.1416×0.2×3,000/60 ≈ 31.4m/s. 흔한 실수: π 누락, 60 환산 누락.",
    "format": "written-mcq",
-   "contentHash": "0a3b0bb5b5f6383fdf6ac1cc5b8f8beb4286fb6189f78924ace73df64d5af142",
    "type": "계산",
    "optionsDetail": [
     {
@@ -3347,7 +3274,6 @@
    "answer": 0,
    "explanation": "회전축 이음부의 돌출된 볼트·너트 등은 옷자락·장갑을 감아 말려듦 재해를 일으키므로 덮개나 울을 설치해 접촉을 차단한다. 윤활이나 장갑 착용은 방호를 대신하지 못한다.",
    "format": "written-mcq",
-   "contentHash": "e2153c77a5cb6970ec935597635d02cbb995ebd431808c89465cc64a43e11fc6",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3394,7 +3320,6 @@
    "answer": 3,
    "explanation": "공식: 슬링 1줄 장력 T = W/(n·cosθ) (W: 하중 kN, n: 줄 수, θ: 수직선과의 각도). 대입: 20/(2×cos30°)=20/(2×0.866)≈11.5kN. 각도가 커질수록 장력이 급증하므로 각도 관리가 중요하다. 흔한 실수: 각도 무시, sin·cos 혼동.",
    "format": "written-mcq",
-   "contentHash": "7787b7933e014472c15942dacfab4e1b06f3a759a001406851d759f06e0374b2",
    "type": "계산",
    "optionsDetail": [
     {
@@ -3441,7 +3366,6 @@
    "answer": 2,
    "explanation": "공식: 허용하중 × 하중중심 = 정격하중 × 기준 하중중심(모멘트 일정). 대입: 3,000×500/750 = 2,000kg. 하중중심이 멀어질수록 들 수 있는 하중은 줄어든다. 흔한 실수: 비율을 거꾸로 곱해 허용하중이 늘어나는 값으로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "847a61d8e5210966ee0cb827a5026a0dd361aee4793f2b787004024a489cb184",
    "type": "계산",
    "optionsDetail": [
     {
@@ -3488,7 +3412,6 @@
    "answer": 1,
    "explanation": "제319조제2항 순서는 ① 전기기기등에 공급되는 모든 전원을 도면·배선도 등으로 확인 ② 전원을 차단한 후 각 단로기 등을 개방하고 확인 ③ 차단장치나 단로기 등에 잠금장치 및 꼬리표 부착 ④ 유도전압·축적 전기에너지 위험이 있는 기기는 접촉 전 잔류전하를 완전히 방전 ⑤ 검전기로 충전 여부 확인 ⑥ 다른 노출 충전부와의 접촉·유도·역송전 등으로 전압이 발생할 우려가 있는 경우 단락 접지기구로 접지이다. 잠금장치·꼬리표는 검전 뒤가 아니라 전원 차단 직후에 부착하고, 단락접지는 전압 발생 우려가 있는 경우의 조건부 조치이다.",
    "format": "written-mcq",
-   "contentHash": "6ef6bf426a77c2e44bd8e70b9d8856163a7341c2dc87e936f831965df875372b",
    "type": "법령",
    "optionsDetail": [
     {
@@ -3540,7 +3463,6 @@
    "answer": 1,
    "explanation": "산소농도 18% 미만을 산소결핍으로 판단하며, 적정공기는 산소농도 18% 이상 23.5% 미만이다. 대기 농도 21%나 상한 23.5%와 혼동하지 않아야 한다.",
    "format": "written-mcq",
-   "contentHash": "5eeccdb98490234baca7b669aadf38796ab45ee3ddf4556c73ad62e4a6e66683",
    "type": "법령",
    "optionsDetail": [
     {
@@ -3587,7 +3509,6 @@
    "answer": 0,
    "explanation": "MSDS는 화학물질의 유해성·위험성, 취급·저장 방법, 응급조치 등을 담은 자료로, 취급 근로자가 쉽게 볼 수 있는 장소에 게시·비치하고 교육을 실시해야 한다.",
    "format": "written-mcq",
-   "contentHash": "170905c4673e0918af54f55a506231f9ae59e24a03434c91cd97bbb570e031d6",
    "type": "개념",
    "optionsDetail": [
     {
@@ -3634,7 +3555,6 @@
    "answer": 3,
    "explanation": "접촉 우려가 있는 충전부는 제301조에 따라 방호망·절연덮개 설치 등 방법으로 방호하여 직접 접촉을 방지한다(사용 목적상 노출이 불가피한 충전부분 제외). 경고 표지만으로는 물리적 접촉을 막지 못한다. 다만 충전전로를 취급하거나 그 인근에서 작업하는 경우에는 제321조에 따라 방호·차폐·절연 조치와 함께 작업에 적합한 절연용 보호구를 착용하는 조건부 작업이 가능하므로, '보호구 착용 자체가 항상 무의미하다'는 뜻이 아니라 보호구만으로 충전부를 노출한 채 방호를 대신할 수 없다는 뜻이다.",
    "format": "written-mcq",
-   "contentHash": "0ee19e9384e0c813874591f4bd15b5867e411349cdfa34faed1a2fae46753664",
    "type": "개념",
    "optionsDetail": [
     {
@@ -3686,7 +3606,6 @@
    "answer": 2,
    "explanation": "자동전격방지기는 용접할 때에만 주회로를 형성하고 그 외 무부하 상태에서는 출력측 무부하전압을 25V 이하로 낮추어 용접봉 홀더 등에 접촉했을 때의 감전 위험을 줄이는 장치이다. 설치 의무는 모든 교류아크용접기가 아니라 산업안전보건기준에 관한 규칙 제306조제2항의 특정 장소(도전체에 둘러싸인 장소, 추락 위험이 있는 높이 2m 이상 장소로서 도전성 물체에 접촉할 우려가 있는 장소, 습윤 상태 작업 장소 등)에서 자동 작동식이 아닌 교류아크용접기를 사용하는 경우로 한정된다.",
    "format": "written-mcq",
-   "contentHash": "ff9f3977323d25e862513e19322c07d59ddf9730394c6da91061157eb2c62cb9",
    "type": "법령",
    "optionsDetail": [
     {
@@ -3738,7 +3657,6 @@
    "answer": 1,
    "explanation": "폭발범위는 온도가 높아지면 하한이 낮아지고 상한이 높아져 넓어지며, 압력이 높아져도 넓어지는 경향이 있다. 불활성 가스 혼합은 산소를 희석해 범위를 좁힌다.",
    "format": "written-mcq",
-   "contentHash": "20ca8157ae1ef6ec39abcc74bc92d3a1088d6aaee5ce4e9a59eab1d81faed61c",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3785,7 +3703,6 @@
    "answer": 3,
    "explanation": "TWA는 1일 8시간 시간가중평균, STEL은 15분 시간가중평균, Ceiling은 어느 순간에도 초과해서는 안 되는 최고 노출기준이다. 평균 시간과 순간 상한을 혼동하지 않아야 한다.",
    "format": "written-mcq",
-   "contentHash": "b9141fc09e7c9cff758a3401812d1118c5ddcdd3722db9e4331be7be70f51f90",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3832,7 +3749,6 @@
    "answer": 3,
    "explanation": "분진폭발은 가연성 분진이 공기 중에 부유해 폭발범위 농도를 이루고 점화원이 있을 때 발생한다. 입자가 작을수록 비표면적이 커져 위험이 커지는 경향이 있으며, 퇴적 상태에서는 폭발성 혼합기가 되지 않는다. 습도가 높으면 일반적으로 분진이 응집하고 부유·대전이 줄어 위험이 낮아지는 방향이므로 '습도가 높을수록 위험이 커진다'는 오답이다.",
    "format": "written-mcq",
-   "contentHash": "3a10bef16b49e14641ed01ca443199fd65f54afd101142e0f5e035724af38ac0",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3879,7 +3795,6 @@
    "answer": 0,
    "explanation": "국소배기장치는 후드를 유해물질 발생원에 가깝게 설치해 발생 즉시 포집하고, 작업자 호흡영역을 거치지 않게 외부로 배출한다. 전체환기가 항상 보조 수단인 것은 아니며 저독성 물질의 희석 등에서는 전체환기가 주 수단이 될 수도 있으나, 발생원에서 고농도로 발산되는 유해물질은 국소배기로 포집하는 것이 원칙이다.",
    "format": "written-mcq",
-   "contentHash": "acc969aa0620e057f112137aae38e0195bba23a8287f5098a732529cd406243a",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -3931,7 +3846,6 @@
    "answer": 0,
    "explanation": "이중절연은 기초절연에 부가절연을 더한 구조로, 한 겹이 손상되어도 다른 겹이 감전을 방지하므로 접지 없이 사용할 수 있다. 외함 접지 방식이나 절연변압기와는 보호 원리가 다르다.",
    "format": "written-mcq",
-   "contentHash": "3d9e21efe89fb7d9673babf360fb5247b25a2d01fab7d2680e1d0ac12f00f1bb",
    "type": "비교",
    "optionsDetail": [
     {
@@ -3978,7 +3892,6 @@
    "answer": 1,
    "explanation": "공식: 접지저항 상한 R = 허용접촉전압/감도전류. 대입: 50V/0.03A ≈ 1,667Ω. 감도전류 30mA를 0.03A로 환산하는 과정이 핵심이며, 환산을 누락하면 1.67Ω이라는 전혀 다른 값이 된다. 단, 이 값은 인체저항 등을 고려하지 않은 주어진 단순 모델의 상한일 뿐 실제 접지저항의 법정 기준이 아니며, 실제 기준은 설비 종류·접지 방식·적용 규정에 따라 따로 확인해야 한다.",
    "format": "written-mcq",
-   "contentHash": "481d7cdd6fdcb610a31ef09addb00de46fb9fc2b7564396c65938d5d72fcd9ab",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4025,7 +3938,6 @@
    "answer": 1,
    "explanation": "안전증방폭구조는 정상 운전 시 불꽃·아크·고온이 발생하지 않도록 안전도를 높인 구조다. 내압방폭(내부 폭발 압력 견딤), 유입방폭(절연유 침지), 본질안전방폭(에너지 제한)과 원리를 구분해야 한다.",
    "format": "written-mcq",
-   "contentHash": "2387796c3b365eb3c36202b6549729e870b5e580f6516514c9b5818362f7c2b7",
    "type": "비교",
    "optionsDetail": [
     {
@@ -4077,7 +3989,6 @@
    "answer": 2,
    "explanation": "공식: 희석환기량 Q = 발생량/(허용농도-배경농도). 대입: 120L/min/((200-50)/1,000,000) = 800,000L/min = 800m³/min. 배경농도 차감, ppm 환산, L→m³ 환산을 모두 거쳐야 한다.",
    "format": "written-mcq",
-   "contentHash": "6ad5cc660fda2105a472e158428c2bf58864dcc895cab2e4ea18cdeb0e312390",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4124,7 +4035,6 @@
    "answer": 3,
    "explanation": "공식: I(mA) = 165/√t. 대입: 165/√1.21 = 165/1.1 = 150mA. 통전시간이 길어질수록 심실세동 전류는 작아진다. 흔한 실수: 제곱근 누락, 지수 방향 혼동. 상수 165는 체중·확률 등 적용 조건에 따라 달라질 수 있으나 이 문항은 본문에 주어진 식을 그대로 적용한다.",
    "format": "written-mcq",
-   "contentHash": "37191164c70b8fc40d506bb32e11ef3af1f1cb06e4a3169368a3f5cc794a23fb",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4171,7 +4081,6 @@
    "answer": 0,
    "explanation": "상부 난간대는 바닥면·발판 또는 경사로 표면으로부터 90cm 이상 지점에 설치하는 것이 법정 최소 기준이다. 상부 난간대를 120cm 이하에 설치하면 중간 난간대는 상부 난간대와 바닥면등의 중간에 설치하고, 120cm 이상 지점에 설치하면 중간 난간대를 2단 이상으로 균등하게 설치하며 난간 상하 간격은 60cm 이하로 한다. 따라서 120cm 이상·150cm 이상 설치 자체가 곧바로 위법이라는 뜻은 아니지만 법정 최소 높이를 묻는 이 문항의 정답은 아니다.",
    "format": "written-mcq",
-   "contentHash": "f6417ad9a125b242e9716562dc6ddee9449f1ebc9a846bf28b9bd40de2a16c86",
    "type": "법령",
    "optionsDetail": [
     {
@@ -4223,7 +4132,6 @@
    "answer": 0,
    "explanation": "산업안전보건기준에 관한 규칙 제24조제1항제9호는 사다리식 통로의 기울기를 75도 이하로 정한다. 다만 고정식 사다리식 통로는 기울기 90도 이하가 허용되고 높이가 7미터 이상인 경우에는 등받이울 설치 등 별도 조치가 필요하다. 이동식 사다리는 제42조제4항에서 버팀대·높이 등 별도로 규율되므로 75도 기준의 법정 대상을 이동식 사다리로 표현하면 안 된다.",
    "format": "written-mcq",
-   "contentHash": "b856c2a2c05342f60562934e1e3ce3deba8ea43bd47bf10bc359d05ac5c4715c",
    "type": "법령",
    "optionsDetail": [
     {
@@ -4275,7 +4183,6 @@
    "answer": 2,
    "explanation": "바닥 개구부는 견고한 덮개를 설치해 이탈하지 않게 고정하고 개구부임을 표시하거나, 안전난간을 설치해 추락을 방지한다. 표지만으로는 방호가 되지 않는다.",
    "format": "written-mcq",
-   "contentHash": "994e6796cacec44bdce62b94b31bc1c223d2f80023497a4e5a1a6948ac3bfa87",
    "type": "개념",
    "optionsDetail": [
     {
@@ -4322,7 +4229,6 @@
    "answer": 1,
    "explanation": "거푸집은 콘크리트가 자중과 시공 하중을 견딜 수 있는 소요 강도에 도달한 것을 확인한 뒤 해체한다. 조기 해체는 처짐·균열·붕괴의 원인이 된다.",
    "format": "written-mcq",
-   "contentHash": "33c64bd1acd54f23e6516efb48ff4742beaafcd89d4d390987bb6e29f2d95367",
    "type": "개념",
    "optionsDetail": [
     {
@@ -4369,7 +4275,6 @@
    "answer": 2,
    "explanation": "추락방호망은 작업자가 떨어졌을 때 망이 처지면서 충격을 흡수해 지면 충돌을 막는 설비다. 추락 자체의 방지는 안전난간·안전대가, 낙하물 방지는 방호선반이 담당한다.",
    "format": "written-mcq",
-   "contentHash": "ff6af352b461b7c451590c35a8ddcb3865d3c1151c71626c0a8845472b04b644",
    "type": "개념",
    "optionsDetail": [
     {
@@ -4416,7 +4321,6 @@
    "answer": 3,
    "explanation": "흙막이 지보공을 설치한 경우 정기적으로 ① 부재의 손상·변형·부식·변위 및 탈락의 유무와 상태 ② 버팀대의 긴압 정도 ③ 부재의 접속부·부착부 및 교차부의 상태 ④ 침하의 정도를 점검하고 이상을 발견하면 즉시 보수해야 한다(제347조제1항). 배수 상태 확인이 현장 관리상 중요할 수 있으나 제347조의 법정 점검항목 자체는 아니므로 법정 항목과 구분한다.",
    "format": "written-mcq",
-   "contentHash": "47b36be1980e1a72a1b45fd3a83373e6f0d14f55bdd6801f7225b355a89f15ab",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -4468,7 +4372,6 @@
    "answer": 2,
    "explanation": "벽이음은 비계를 건물 등 견고한 구조물에 연결해 비계의 전도와 흔들림을 방지한다. 수직재(하중 전달), 가새(대각선 보강)와 역할을 구분해야 한다.",
    "format": "written-mcq",
-   "contentHash": "8557d1c7a41df66f9742a90d41d2bd425205c36910e371405b2b9bd8e5928104",
    "type": "비교",
    "optionsDetail": [
     {
@@ -4515,7 +4418,6 @@
    "answer": 1,
    "explanation": "건설기계 작업에서는 작업 구역 출입을 통제하고 유도자를 배치해 운전자가 신호를 확인하며 작업하게 해야 한다. 선회·작업 범위 안에 작업자가 들어가는 상황을 만들지 않는 것이 핵심이다.",
    "format": "written-mcq",
-   "contentHash": "6e5685e06efafb8940df1b9f5aba999dda894e3775282a02f489d6f1eebaa6e4",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -4562,7 +4464,6 @@
    "answer": 3,
    "explanation": "콘크리트 측압은 타설 속도가 빠를수록, 온도가 낮아 응결이 늦을수록, 슬럼프가 커 유동성이 높을수록, 타설 높이가 높을수록 커진다. 거푸집 설계·시공 시 이 방향을 정확히 알아야 한다.",
    "format": "written-mcq",
-   "contentHash": "f64c139b5cc8fcd20566b9a5cf21b4da1261d7a49aa1714696cd22bc17e4be79",
    "type": "비교",
    "optionsDetail": [
     {
@@ -4609,7 +4510,6 @@
    "answer": 2,
    "explanation": "해체공사는 사전 조사 후 해체 순서·방법, 사용 기계, 작업 구역 출입 통제, 낙하물·분진 방지, 폐기물 처리 등을 담은 작업계획을 수립하고 그에 따라 실시해야 한다.",
    "format": "written-mcq",
-   "contentHash": "1e7c1a3c90db434e106902e3fee49cc8c48b47680049580832514a763b3fc5d3",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -4656,7 +4556,6 @@
    "answer": 1,
    "explanation": "가설통로의 경사는 30° 이하로 하고, 경사가 15°를 초과하는 경우에는 미끄럼 방지 조치를 해야 한다. 추락 우려가 있는 쪽에는 안전난간을 설치한다.",
    "format": "written-mcq",
-   "contentHash": "51f7aaaa3aa5b597dee1b0c1c6da77ff3412aed823fb24984a916dfbb6ac4bde",
    "type": "법령",
    "optionsDetail": [
     {
@@ -4703,7 +4602,6 @@
    "answer": 3,
    "explanation": "공식: 흐트러진 토량 = 자연상태 토량 × L. 대입: 80×1.3 = 104m³. 굴착으로 토량이 늘어나므로 L은 1보다 크고 곱셈으로 적용한다. 흔한 실수: 나누어 토량이 줄어드는 값으로 답하는 경우.",
    "format": "written-mcq",
-   "contentHash": "3a91d79d7f5cfb32ed80e5bb138e1707016827814489ef67613423fbda56006b",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4750,7 +4648,6 @@
    "answer": 1,
    "explanation": "공식: 상단 폭 = 저면 폭 + 2×(깊이×경사 수평비). 대입: 6+2×(4×1.5)=18m. 경사가 양쪽에 생기는 점과 수직:수평 비율의 적용 방향이 핵심이다.",
    "format": "written-mcq",
-   "contentHash": "02030859ecdd1eaccaf9692b7a22f83949dda9d9601afd3db27f0a832adfeac4",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4797,7 +4694,6 @@
    "answer": 0,
    "explanation": "공식: 위치에너지 E = mgh, 낙하 속도 v = √(2gh). 대입: E = 2×9.8×10 = 196J, v = √(2×9.8×10) = 14m/s. 작은 공구라도 높은 곳에서 떨어지면 큰 충격 에너지를 가지므로 낙하물 방지가 중요하다.",
    "format": "written-mcq",
-   "contentHash": "e9c85c737c258376c7eeb5ef3727405045980c109151f5bd3fbb02c633d2002d",
    "type": "계산",
    "optionsDetail": [
     {
@@ -4844,7 +4740,6 @@
    "answer": 3,
    "explanation": "법 제67조제1항은 계획단계 기본, 설계단계 설계, 시공단계 공사안전보건대장을 구분한다. 설계대장은 기본대장을 설계자에게 제공해 작성하게 하고, 공사대장은 설계대장을 최초 수급인에게 제공해 반영하게 한다.",
    "format": "written-mcq",
-   "contentHash": "d1f7b2c164eb08359a8dc334b4158680f18d152923ff4db08062a9a0b62e81fa",
    "type": "법령",
    "optionsDetail": [
     {
@@ -4896,7 +4791,6 @@
    "answer": 1,
    "explanation": "법 제68조제1항은 2개 이상의 건설공사를 도급한 발주자가 그 공사가 같은 장소에서 행해지는 경우 작업 혼재로 인한 재해를 예방하기 위해 안전보건조정자를 두도록 한다. 금액 등 세부 기준은 대통령령으로 정한다.",
    "format": "written-mcq",
-   "contentHash": "e71ba65db36bd5aeedb3da67a7926d5d63e016f15a93e058036c1cc53247e213",
    "type": "법령",
    "optionsDetail": [
     {
@@ -4948,7 +4842,6 @@
    "answer": 2,
    "explanation": "법 제69조는 설계도서 등에 따라 산정된 공사기간 단축을 금지하고, 공사비를 줄이기 위해 위험성이 있는 공법을 사용하거나 정당한 사유 없이 정해진 공법을 변경하는 것도 금지한다.",
    "format": "written-mcq",
-   "contentHash": "777fede5ed7b139481ba39be95e01f3e61356e6e047cc8db91b0a555ca2bbf54",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -5000,7 +4893,6 @@
    "answer": 0,
    "explanation": "시행령 제59조제1항 대상은 공사금액 1억원 이상 120억원 미만(토목 150억원 미만)인 공사 또는 건축허가 대상 공사이며, 공사기간 1개월 미만 공사는 제외된다. 90억원·6개월 공사만 두 조건을 모두 만족한다.",
    "format": "written-mcq",
-   "contentHash": "16f9bd988ec542e7c779bdc7832a363fc58c5a60a991689776f320357e87325d",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5052,7 +4944,6 @@
    "answer": 0,
    "explanation": "법 제2조제10호 발주자는 시공을 주도하여 총괄·관리하지 않는 도급자이며 다시 도급하는 자는 제외된다. 건설공사도급인은 최초 수급인 또는 시공을 주도해 총괄·관리하는 자를 말한다.",
    "format": "written-mcq",
-   "contentHash": "7250072eb9ccb5501b32192a83dd86d2dc453a95e31a695b124e549c8f748c9b",
    "type": "비교",
    "optionsDetail": [
     {
@@ -5104,7 +4995,6 @@
    "answer": 3,
    "explanation": "시행령 제42조제3항은 깊이 10미터 이상 굴착공사, 지상높이 31미터 이상 건축물, 최대 지간길이 50미터 이상 다리 등을 대상으로 한다.",
    "format": "written-mcq",
-   "contentHash": "0acbe0811da197e5afab142628fba9c5974575df550d1cd5c5850dc77d42a5a6",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5156,7 +5046,6 @@
    "answer": 2,
    "explanation": "시행규칙 제42조제3항은 건설공사 계획서를 착공 전날까지 제출하도록 한다. 작업 시작 15일 전은 제조업 등 제1호·제2호 대상의 기준이라 혼동하기 쉽다.",
    "format": "written-mcq",
-   "contentHash": "19ff169a7cabc7e11c3986560eff035c53229fc71866d50cccbf05f33d572254",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5208,7 +5097,6 @@
    "answer": 2,
    "explanation": "기준은 높이 31m 이상, 연면적 3만㎡ 이상, 지간 50m 이상, 굴착 깊이 10m 이상이다. 표에서는 A만 기준에 도달하고 나머지는 모두 기준 바로 아래 값이다.",
    "format": "written-mcq",
-   "contentHash": "08b0cc9133ed9a5065ab85c6e7dd9cdebe0e17f291590b0b71c6024c11b87353",
    "type": "도표",
    "optionsDetail": [
     {
@@ -5260,7 +5148,6 @@
    "answer": 2,
    "explanation": "시행규칙 제37조제2항(2026-05-29 전문개정)은 최초평가를 최초로 작업을 시작하기 전까지, 정기평가를 다음 연도부터 매년 1회 이상, 수시평가를 추가 유해·위험요인 발생 우려나 중대산업사고·산업재해 발생 시 관련 작업 시작 전까지로 정한다.",
    "format": "written-mcq",
-   "contentHash": "37e414a0e131465b35001d0640b13cc1faccef95c531672535c81fb6dff45864",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5312,7 +5199,6 @@
    "answer": 3,
    "explanation": "시행규칙 제37조제2항제3호 수시평가는 기존 평가에서 파악되지 않은 추가 유해·위험요인이 발생할 우려가 있거나 산업재해가 발생한 경우 관련 작업을 시작하기 전까지 실시한다. 새 공법 도입은 추가 위험요인 사유에 해당한다.",
    "format": "written-mcq",
-   "contentHash": "e474bee734883d95c4958e449543a385ac45b4f18949bc46c94a2fe2d56adb80",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -5364,7 +5250,6 @@
    "answer": 2,
    "explanation": "고시 제3조 적용 대상은 총공사금액 2천만원 이상 건설공사이고, 제2조 대상액은 직접·간접재료비와 직접노무비 합계이며, 분명하지 않으면 총공사금액의 10분의 7로 본다.",
    "format": "written-mcq",
-   "contentHash": "de32240222b1b161f74cc6870a5f19bd48c77f0bf0cd4c089dbb3815c8ace1cd",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5416,7 +5301,6 @@
    "answer": 2,
    "explanation": "공식: 계상액 = 대상액 × 요율(5억원 미만 구간은 기초액 없음). 대입: 400,000,000원 × 0.0311 = 12,440,000원. 흔한 실수는 5억~50억 구간 요율 2.28%를 쓰는 것이다.",
    "format": "written-mcq",
-   "contentHash": "3da6e59646ccc30bf78aea13ef2d5bf0866053e7f07487a2d0014a3753bc1de8",
    "type": "계산",
    "optionsDetail": [
     {
@@ -5468,7 +5352,6 @@
    "answer": 3,
    "explanation": "공식: 계상액 = 대상액 × 요율 + 기초액(5억~50억 구간). 대입: 1,000,000,000 × 0.0253 + 3,300,000 = 28,600,000원. 기초액 누락이 대표적 실수다.",
    "format": "written-mcq",
-   "contentHash": "9017bd11d8648d37db422ef4d35f76e78a97b0320ef4003e6fabdc1b10c82ee1",
    "type": "계산",
    "optionsDetail": [
     {
@@ -5520,7 +5403,6 @@
    "answer": 1,
    "explanation": "공정률 80%는 70% 이상 90% 미만 구간이라 사용기준은 계상액의 70% 이상이다. 고시 제7조제3항과 별표 3이 진척에 따른 사용 속도를 정한다.",
    "format": "written-mcq",
-   "contentHash": "faa356e16c4eb0b9a5cd1beeaad1028158552848934dff569d3e612c1e07c175",
    "type": "도표",
    "optionsDetail": [
     {
@@ -5572,7 +5454,6 @@
    "answer": 0,
    "explanation": "시행령 제44조제1항은 공정안전자료, 공정위험성 평가서, 안전운전계획, 비상조치계획 등을 공정안전보고서 내용으로 정한다.",
    "format": "written-mcq",
-   "contentHash": "8128e407c954b719923e1b638da16c3f86e68aef89cecfd9671b1a99e3a99ecd",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5624,7 +5505,6 @@
    "answer": 2,
    "explanation": "시행규칙 제51조는 착공일 30일 전까지 공정안전보고서 2부를 공단에 제출하도록 한다. 착공 전날은 건설공사 유해위험방지계획서, 15일 전은 제조업 유해위험방지계획서 기준이다.",
    "format": "written-mcq",
-   "contentHash": "231701bdca5f862e7febee76530244d3e51a00b139375ab8641fb810810be75c",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5676,7 +5556,6 @@
    "answer": 2,
    "explanation": "특수화학설비는 이상 상태 시 원재료 공급 긴급차단, 제품 방출, 불활성가스 주입·냉각수 공급 장치를 갖추어야 하며(규칙 제275조), 누출 시에는 점화원 제거와 대피가 우선이다.",
    "format": "written-mcq",
-   "contentHash": "e5b4fc49ca65521c40bc2daccec413a23b4a5e4b87e5ceb4264e438420713fd6",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -5728,7 +5607,6 @@
    "answer": 2,
    "explanation": "시행령 제43조제1항은 원유 정제처리업 등 7개 사업의 보유설비를 대상으로 하고, 제2항은 도매·소매시설, 난방용 연료 설비, LPG 충전·저장시설 등을 대상에서 제외한다.",
    "format": "written-mcq",
-   "contentHash": "bd8f99b80fb7fd6475c1cc6d96b4e64425535da951a865d1c6b5e11c077c07f7",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5780,7 +5658,6 @@
    "answer": 0,
    "explanation": "규칙 제273조는 특수화학설비에 온도계·유량계·압력계 등의 계측장치를 설치하도록 한다. 나머지는 작업환경·전기 측정 기기이다.",
    "format": "written-mcq",
-   "contentHash": "6dd59dcaceb8844a1fe102b3805df9c20d30a60eec1410e5ad0c2550ef7013af",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5832,7 +5709,6 @@
    "answer": 1,
    "explanation": "규칙 제274조는 자동경보장치 설치가 곤란한 경우 감시인을 두고 운전 중 설비를 감시하는 등의 조치를 하도록 한다.",
    "format": "written-mcq",
-   "contentHash": "24386eac37442cf92bf5b5b79efea0f0310cda3392a72aaa16b3de856e0978bc",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5884,7 +5760,6 @@
    "answer": 3,
    "explanation": "규칙 제277조제1항은 처음 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우 사용 전 점검을 요구한다.",
    "format": "written-mcq",
-   "contentHash": "643685520c88a653e3f05338a69bc164e9240a4f3ef972a7d031df93552d2f87",
    "type": "법령",
    "optionsDetail": [
     {
@@ -5936,7 +5811,6 @@
    "answer": 1,
    "explanation": "규칙 제277조제2항은 용도 변경(원재료 종류 변경 포함) 시 내부 폭발·화재 우려 물질, 방호장치 기능, 냉각·가열·교반·압축·계측·제어장치 기능을 점검하도록 한다.",
    "format": "written-mcq",
-   "contentHash": "4db7afef1c93db2d711fc683af65be552e865d5646df049b2e91e543152da386",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -5988,7 +5862,6 @@
    "answer": 1,
    "explanation": "규칙 제275조제2항은 긴급차단장치 등이 안전하고 정확하게 조작될 수 있도록 보수·유지되어야 한다고 정한다. 불량 상태 운전은 허용되지 않는다.",
    "format": "written-mcq",
-   "contentHash": "1f14fbbd099992050c9e80eaf13dd65f21ea7b1c729e5ddc19c1800afb511be9",
    "type": "도표",
    "optionsDetail": [
     {
@@ -6040,7 +5913,6 @@
    "answer": 2,
    "explanation": "공식: 도수율 = 재해건수 ÷ 총근로시간 × 1,000,000. 대입: 6 ÷ 500,000 × 1,000,000 = 12.0. 단위 환산 배수를 빠뜨리거나 자릿수를 틀리는 실수가 잦다.",
    "format": "written-mcq",
-   "contentHash": "8108626edea9454d53108f1022ddc5ad8541a7c8a44564c236679918a2a64ab1",
    "type": "계산",
    "optionsDetail": [
     {
@@ -6087,7 +5959,6 @@
    "answer": 2,
    "explanation": "공식: 강도율 = 근로손실일수 ÷ 총근로시간 × 1,000. 대입: 900 ÷ 600,000 × 1,000 = 1.5. 도수율의 100만 배수와 혼동하는 실수가 잦다.",
    "format": "written-mcq",
-   "contentHash": "6a9de54a0ca1ac816ad102c3f4ad435ec474587ce3a9770150ec0fee5de924a5",
    "type": "계산",
    "optionsDetail": [
     {
@@ -6134,7 +6005,6 @@
    "answer": 1,
    "explanation": "도수율은 시간당 재해건수로 빈도를, 강도율은 시간당 근로손실일수로 심각도를 본다. 연천인율은 근로자 1,000명당 연간 재해자수이다.",
    "format": "written-mcq",
-   "contentHash": "f53bfc9c6d6f33116a37db889de3a779c4316ca29eb2b69f9b4b861877c0b104",
    "type": "비교",
    "optionsDetail": [
     {
@@ -6181,7 +6051,6 @@
    "answer": 3,
    "explanation": "A 도수율 4÷400,000×10⁶=10, B 6÷600,000×10⁶=10으로 같다. 강도율은 A 800÷400,000×1,000=2.0, B 600÷600,000×1,000=1.0이라 A가 높다.",
    "format": "written-mcq",
-   "contentHash": "36e90418843ee52ee80128330699dd8f84965922939f75c72c728328db98c246",
    "type": "도표",
    "optionsDetail": [
     {
@@ -6228,7 +6097,6 @@
    "answer": 1,
    "explanation": "재해조사는 원인 규명과 재발방지가 목적이며, 직접원인 뒤의 관리·기술적 간접원인까지 분석해야 한다. 아차사고 분석도 예방 자료가 된다.",
    "format": "written-mcq",
-   "contentHash": "8a2cf2dbe97d5c7441acdb6a01bac305022b71c8902adf8cda1e422840d5fbbb",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6275,7 +6143,6 @@
    "answer": 2,
    "explanation": "규칙 제38조제1항은 타워크레인 설치·조립·해체, 차량계 건설기계 사용, 굴착면 높이 2미터 이상 굴착, 터널굴착, 건물 해체 등에서 사전조사와 작업계획서를 요구한다.",
    "format": "written-mcq",
-   "contentHash": "3238ec0f993f496a2d09efbebca61efd573d1c94b3c1cf94c945854532fca45b",
    "type": "법령",
    "optionsDetail": [
     {
@@ -6327,7 +6194,6 @@
    "answer": 0,
    "explanation": "규칙 제38조는 사전조사 결과 기록·보존, 조사결과를 고려한 작업계획서 작성, 계획에 따른 작업, 계획 내용의 근로자 주지를 요구한다.",
    "format": "written-mcq",
-   "contentHash": "89da568daf6aab6b447b5a01f73de9c91ba579d18c24cd82b37c96a89432e8d6",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6379,7 +6245,6 @@
    "answer": 2,
    "explanation": "규칙 제38조제1항제8호 교량은 높이 5미터 이상이거나 최대 지간길이 30미터 이상인 경우로 한정된다. 터널굴착, 건물 해체, 굴착면 2미터 이상 굴착은 대상이다.",
    "format": "written-mcq",
-   "contentHash": "b9040f4828261cff59cac420173d46faedf0333286dbc108ad077cd673e0f2ff",
    "type": "비교",
    "optionsDetail": [
     {
@@ -6431,7 +6296,6 @@
    "answer": 1,
    "explanation": "자분탐상은 강자성체에만 적용되며 표면·표면근처 결함을 누설자속과 자분 집적으로 검출한다. 나머지는 방사선투과, 침투탐상, 초음파탐상의 설명이다.",
    "format": "written-mcq",
-   "contentHash": "53b1c0e7f51fbc06870f9394a6a6c79ee7c9f479de3ddd8998f4933acb53b87e",
    "type": "비교",
    "optionsDetail": [
     {
@@ -6478,7 +6342,6 @@
    "answer": 3,
    "explanation": "침투탐상은 표면 개구 결함, 초음파탐상은 반사로 내부 결함 위치·깊이를 본다. 자분탐상은 강자성체 전용이고 방사선투과는 차폐가 필요하다.",
    "format": "written-mcq",
-   "contentHash": "ae88477f4530306e761ea90845de33f8da3aabb0d933b79b1ad251dc67d6d64d",
    "type": "비교",
    "optionsDetail": [
     {
@@ -6525,7 +6388,6 @@
    "answer": 1,
    "explanation": "알루미늄은 비자성이라 자분탐상이 불가능하고, 침투·육안은 표면 결함만 본다. 초음파 반사 시간으로 내부 결함의 깊이와 위치를 확인할 수 있다.",
    "format": "written-mcq",
-   "contentHash": "4cbaed17586b075a2d2262885065c2d014cdbdf69e065988a4d96dc7a593264c",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6572,7 +6434,6 @@
    "answer": 1,
    "explanation": "규칙 제304조제5항제1호는 30mA 이하·0.03초 이내를 원칙으로 하고, 정격전부하전류 50A 이상인 경우 오작동 방지를 위해 200mA 이하·0.1초 이내로 할 수 있게 한다.",
    "format": "written-mcq",
-   "contentHash": "5a7610b1fbca27d8340a5f2e18db59e70ba9af7ca494aa2b5c0c4aa1d5de05ea",
    "type": "법령",
    "optionsDetail": [
     {
@@ -6624,7 +6485,6 @@
    "answer": 3,
    "explanation": "규칙 제305조는 과전류를 정격전류 초과 전류로 단락·지락사고전류를 포함해 정의하고, 차단장치를 접지선이 아닌 전로에 직렬 연결하며 최대 과전류를 충분히 차단할 성능을 요구한다.",
    "format": "written-mcq",
-   "contentHash": "9a6047836c22b1e24c5b96f0535024e868ce7a6b36bd4b382076956e9e287e0a",
    "type": "법령",
    "optionsDetail": [
     {
@@ -6676,7 +6536,6 @@
    "answer": 0,
    "explanation": "규칙 제304조제5항제4호는 지락보호 전용 누전차단기를 과전류 차단 퓨즈·차단기와 조합 접속하도록 한다. 과부하 지속 시 열축적으로 절연이 열화되므로 과전류 보호와 원인 제거가 필요하다.",
    "format": "written-mcq",
-   "contentHash": "7b568fc65d7b2b54e126d62b646ec8371cfa6e092d5ca1f5d4bad6417fea9e22",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6728,7 +6587,6 @@
    "answer": 2,
    "explanation": "규칙 제325조제2항은 인체 대전 위험 시 대전방지용 안전화, 제전복, 제전용구, 바닥 도전성 확보 등을 요구한다. 절연 강화는 전하 축적을 키운다.",
    "format": "written-mcq",
-   "contentHash": "f87495a28b9cf668a8b6a9a67da9b6fa863eae3996f9fb1c39872a9098331c26",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6780,7 +6638,6 @@
    "answer": 0,
    "explanation": "규칙 제325조제1항은 설비에 접지·도전성 재료·가습·제전장치를, 제2항은 인체에 대전방지용 안전화·제전복·제전용구·바닥 도전성을 구분해 정한다.",
    "format": "written-mcq",
-   "contentHash": "2aed6c33b7a09ad0a82f4cecd4c8293b723a509d305386a8391649762a83dcfa",
    "type": "비교",
    "optionsDetail": [
     {
@@ -6832,7 +6689,6 @@
    "answer": 2,
    "explanation": "규칙 제230조는 한국산업표준 기준 설정과 구분도 작성·관리를, 제311조는 적합한 방폭성능 기기 선정과 성능 유지·관리를 요구한다.",
    "format": "written-mcq",
-   "contentHash": "b33ff3a41364d759198c40d4bb75166c3c715be1261dc2d0128f1911a2eb94d7",
    "type": "법령",
    "optionsDetail": [
     {
@@ -6884,7 +6740,6 @@
    "answer": 1,
    "explanation": "가스폭발 위험장소는 폭발성 분위기의 존재 빈도와 지속 시간으로 0종·1종·2종을 구분한다. 0종이 가장 엄격한 방폭 성능을 요구한다.",
    "format": "written-mcq",
-   "contentHash": "95ada1c75d67a5e73250ae60643230139749b61132b0d62f8c6a8dbd98707bd5",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6931,7 +6786,6 @@
    "answer": 0,
    "explanation": "규칙 제38조는 굴착면 높이 2미터 이상 굴착에서 사전조사·기록·보존, 작업계획서 작성과 근로자 주지를 요구한다.",
    "format": "written-mcq",
-   "contentHash": "17ba4c116fc40df6ed9010beb6e2b08b951f8022b2c1318a29967b94484184ef",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -6983,7 +6837,6 @@
    "answer": 2,
    "explanation": "규칙 제38조제1항은 타워크레인 설치·조립·해체, 높이 5미터 이상 교량 설치, 건물 해체를 대상으로 하고 굴착은 굴착면 2미터 이상일 때 대상이다.",
    "format": "written-mcq",
-   "contentHash": "c5dcc35289461b6299c183abde56009efa4fa566841bf4422b2eba474c0046e3",
    "type": "법령",
    "optionsDetail": [
     {
@@ -7035,7 +6888,6 @@
    "answer": 0,
    "explanation": "차량계 건설기계 작업은 사전조사·작업계획 대상이며, 기계 작업반경과 근로자 동선을 분리하고 출입을 통제하는 것이 접촉 재해 방지의 기본이다.",
    "format": "written-mcq",
-   "contentHash": "b8896972b05a06d9d1d4681555f826da1f41be571e757d77e912b95886c98ddf",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -7087,7 +6939,6 @@
    "answer": 3,
    "explanation": "합리화는 실패나 잘못에 그럴듯한 이유를 붙여 정당화하는 방어기제이다. 승화는 욕구를 사회적으로 가치 있는 활동으로 돌리는 것, 투사는 자기 결점을 남의 탓으로 돌리는 것, 보상은 결함을 다른 장점으로 메우는 것이다.",
    "format": "written-mcq",
-   "contentHash": "51cd4af2f5295753001a0b79cdaf890e866b5dac2ea41c15dd806369dd14b1df",
    "type": "상황판단",
    "optionsDetail": [
     {
@@ -7134,7 +6985,6 @@
    "answer": 2,
    "explanation": "도피기제는 고립·퇴행·억압·백일몽처럼 욕구불만 상황에서 물러나는 기제이고, 합리화·승화·보상은 방어기제로 분류된다.",
    "format": "written-mcq",
-   "contentHash": "49863c936de3b7b819b27e0542e967d80556583ed9d85a2a5d8862fa1b8b2d55",
    "type": "개념",
    "optionsDetail": [
     {
@@ -7181,7 +7031,6 @@
    "answer": 1,
    "explanation": "매슬로 위계는 생리적 욕구, 안전의 욕구, 소속과 사랑의 욕구, 존경의 욕구, 자아실현의 욕구 순이다.",
    "format": "written-mcq",
-   "contentHash": "9cb986221432de2b3b6b3955dd886ffa3ffb64fcb66e68cb7273e9c70b7f24ef",
    "type": "개념",
    "optionsDetail": [
     {
@@ -7228,7 +7077,6 @@
    "answer": 1,
    "explanation": "시행규칙 제29조제1항은 선임 후 3개월 이내 신규교육과 매 2년이 되는 날 기준 전후 6개월 사이 보수교육을 정한다. 전후 3개월은 개정 전 기준이다.",
    "format": "written-mcq",
-   "contentHash": "b6bbd192add0cd98e33ab9add9abd557b0fd106a1a8840247807b2de73406783",
    "type": "법령",
    "optionsDetail": [
     {
@@ -7280,7 +7128,6 @@
    "answer": 2,
    "explanation": "RULA는 목·몸통·상지 중심, REBA는 전신으로 확장한 도구, OWAS는 등·팔·다리 자세와 하중 코드를 조합한다. 들기 전용은 NIOSH 들기공식이다.",
    "format": "written-mcq",
-   "contentHash": "180d9d1f6954722631d44f9698669d2b69bfa0201f62002113f84c616c9d022c",
    "type": "비교",
    "optionsDetail": [
     {
@@ -7327,7 +7174,6 @@
    "answer": 0,
    "explanation": "유해요인조사는 정기조사 외에 질환자 발생, 새 작업·설비 도입, 작업환경 변경 시 수시로 실시한다.",
    "format": "written-mcq",
-   "contentHash": "12c8248bee7db88f4c720bc789d74ffd58d5c3326578390b671b28423f471115",
    "type": "개념",
    "optionsDetail": [
     {
@@ -7374,7 +7220,6 @@
    "answer": 0,
    "explanation": "미스트는 액체 미세 방울, 증기는 기체 상태, 흄은 금속 증기가 응축된 미세 고체 입자, 분진은 고체 입자이다.",
    "format": "written-mcq",
-   "contentHash": "ceedb081c7b39c937f0ab671fcb58cad1a8129248fa5f843299a719017a8e813",
    "type": "비교",
    "optionsDetail": [
     {
@@ -7421,7 +7266,6 @@
    "answer": 0,
    "explanation": "공식: 풍량 Q = 개구면적 A × 평균풍속 V. 대입: 0.5m² × 0.5m/s = 0.25m³/s = 15m³/min. 초 단위를 분 단위로 바꾸지 않는 실수가 잦다.",
    "format": "written-mcq",
-   "contentHash": "7e19ab6289d69d1f77c26b35006f12bc3c960ffb2a32e497c532308897485d1c",
    "type": "계산",
    "optionsDetail": [
     {
@@ -7461,9 +7305,8 @@
    "question": "위험성평가 개선대책을 수립할 때 순차적으로 고려해야 하는 사항을 순서대로 4가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "① 위험한 작업의 폐지·변경, 유해위험물질 대체, 설계·계획 단계에서 위험요인 제거·저감 ② 연동장치·환기장치 등 공학적 대책 ③ 작업절차서 정비 등 관리적 대책 ④ 개인용 보호구 사용",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "4f8f3f5938b439c59e3116e812153c34f84b7356d963784eadef04011e727bb2",
    "answerMode": "all_required",
    "requiredCount": 4,
    "modelAnswer": "① 위험한 작업의 폐지·변경, 유해위험물질 대체, 설계·계획 단계에서 위험요인 제거·저감 ② 연동장치·환기장치 등 공학적 대책 ③ 작업절차서 정비 등 관리적 대책 ④ 개인용 보호구 사용",
@@ -7481,7 +7324,6 @@
    "insufficientExamples": [
     "안전교육 실시만 작성한 경우(관리적 대책의 일부일 뿐 전체 순서를 답하지 못함)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 순서와 핵심 요소 포함 여부를 기준으로 한다.",
    "source": {
     "name": "고용노동부고시 제2026-73호 제12조",
@@ -7498,9 +7340,8 @@
    "question": "연평균 근로자 200명, 연간 총근로시간 400,000시간, 재해건수 4건일 때 도수율을 구하시오. (공식과 결과를 함께 쓸 것)",
    "options": [],
    "answer": null,
-   "explanation": "도수율 = 재해건수/총근로시간 × 1,000,000 = 4/400,000 × 1,000,000 = 10",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "a578f6c26a24573120ff2ecc1d2d0e1e983ceb6078b8da7a60bdd9f4e6f08ee7",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "도수율 = 재해건수/총근로시간 × 1,000,000 = 4/400,000 × 1,000,000 = 10",
@@ -7516,10 +7357,6 @@
    "insufficientExamples": [
     "결과 10만 쓰고 공식을 쓰지 않은 경우(문제에서 공식 제시를 요구함)"
    ],
-   "tolerance": {
-    "unit": "무차원 지표로 단위 표기 없음",
-    "value": "결과 10 ± 0.1"
-   },
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": null
   },
@@ -7533,9 +7370,8 @@
    "question": "FTA에서 AND 게이트와 OR 게이트의 차이를 발생 조건을 중심으로 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "AND 게이트는 입력 사상이 모두 발생할 때 상위사상이 발생하고, OR 게이트는 입력 사상 중 어느 하나라도 발생하면 상위사상이 발생한다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "7414ee7d48fbfa758afb854d8137a50bcd8c24864e3ccdad0e3988b8b43d84cf",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "AND 게이트는 입력 사상이 모두 발생할 때 상위사상이 발생하고, OR 게이트는 입력 사상 중 어느 하나라도 발생하면 상위사상이 발생한다.",
@@ -7550,7 +7386,6 @@
    "insufficientExamples": [
     "AND는 곱하고 OR는 더한다는 계산 방법만 쓴 경우(발생 조건 설명 부족)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": null
   },
@@ -7564,9 +7399,8 @@
    "question": "프레스 광전자식 방호장치의 안전거리 공식을 쓰고, D와 계수 1,600(1.6), Tc와 Ts의 의미를 각각 설명하시오.",
    "options": [],
    "answer": null,
-   "explanation": "D = 1,600 × (Tc + Ts). D는 광전자식 방호장치와 위험한계 사이의 안전거리(mm), 1,600은 손의 접근속도 1.6m/s를 mm/s로 환산한 값(mm/s), Tc는 손이 광선을 차단했을 때부터 급정지기구가 작동을 개시할 때까지의 시간(초), Ts는 급정지기구가 작동을 개시했을 때부터 슬라이드 등이 정지할 때까지의 시간(초)이다. 미터 단위로는 D(m) = 1.6 × T(T = Tc + Ts, 초)로 쓸 수 있다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "e1f790e05eedf170d739be89c647a247c2a81c6785e17fe6c42e29e20ec47bf9",
    "answerMode": "all_required",
    "requiredCount": 5,
    "modelAnswer": "D = 1,600 × (Tc + Ts). D는 광전자식 방호장치와 위험한계 사이의 안전거리(mm), 1,600은 손의 접근속도 1.6m/s를 mm/s로 환산한 값(mm/s), Tc는 손이 광선을 차단했을 때부터 급정지기구가 작동을 개시할 때까지의 시간(초), Ts는 급정지기구가 작동을 개시했을 때부터 슬라이드 등이 정지할 때까지의 시간(초)이다. 미터 단위로는 D(m) = 1.6 × T(T = Tc + Ts, 초)로 쓸 수 있다.",
@@ -7586,7 +7420,6 @@
     "공식만 쓰고 D·계수·Tc·Ts의 의미를 쓰지 않은 경우",
     "Tc의 의미만 쓰고 Ts의 의미를 쓰지 않은 경우(필수 요소 5개 중 1개 누락으로 부분 정답)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 공식·D·계수·Tc·Ts의 필수 요소 5개를 각각 채점하며, Tc와 Ts는 별도 요소로 하나만 쓰면 부분 정답이다.",
    "source": {
     "article": "별표 1 프레스등 제작 및 안전기준 70. 광전자식 방호장치 설치 안전거리",
@@ -7604,9 +7437,8 @@
    "question": "지락보호 전용 누전차단기(과전류 보호 겸용형은 제외한다)와 배선용차단기가 각각 감지·차단하는 전류의 종류를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "지락보호 전용 누전차단기는 지락전류(누전전류)를 감지해 차단하고, 배선용차단기는 과부하·단락 등 과전류를 차단한다. 과전류 보호 겸용 누전차단기는 과전류도 차단할 수 있어 이 구분의 전제에서 제외한다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "33ee44e9dfc153576741cffbf872c0d18ef4d14e6c7e30b38499b571a9d12f3a",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "지락보호 전용 누전차단기는 지락전류(누전전류)를 감지해 차단하고, 배선용차단기는 과부하·단락 등 과전류를 차단한다. 과전류 보호 겸용 누전차단기는 과전류도 차단할 수 있어 이 구분의 전제에서 제외한다.",
@@ -7622,7 +7454,6 @@
    "insufficientExamples": [
     "둘 다 전류를 차단한다고만 쓴 경우(구분 없음)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 문제 본문의 지락보호 전용 전제를 기준으로 채점하고, 겸용형이 과전류도 차단한다는 기술적으로 정확한 부연은 오답으로 처리하지 않는다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제304조·제305조; KS C IEC 60898-1(국가기술표준원)",
@@ -7640,9 +7471,8 @@
    "question": "인화성 액체 취급 시 정전기 대책을 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 도전성 재료 사용, 접지 실시, 가습)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "1a6d42d0a2f200c60822d320906c4106036826be5aa1ff8d467ad3bbf948f365",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 도전성 재료 사용, 접지 실시, 가습)",
@@ -7662,8 +7492,7 @@
    "insufficientExamples": [
     "접지를 3가지로 반복해 쓴 경우(서로 다른 대책이 아님)"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다.",
    "source": {
     "article": "제325조제1항, 제325조제2항",
     "name": "산업안전보건기준에 관한 규칙",
@@ -7680,9 +7509,8 @@
    "question": "현행 산업안전보건기준에 관한 규칙상 동바리 이음 기준과, 파이프 서포트를 이어 사용할 때의 기준을 각각 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "동바리의 이음은 같은 품질의 재료를 사용한다. 파이프 서포트는 3개 이상 이어서 사용하지 않으며, 이을 때는 4개 이상의 볼트 또는 전용철물을 사용한다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "37382de9909858f84c56290e0a4e72aa59563ed453f247ff9a336d2bc1df2dee",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "동바리의 이음은 같은 품질의 재료를 사용한다. 파이프 서포트는 3개 이상 이어서 사용하지 않으며, 이을 때는 4개 이상의 볼트 또는 전용철물을 사용한다.",
@@ -7698,7 +7526,6 @@
    "insufficientExamples": [
     "맞댄이음·장부이음이라고 쓴 경우(개정 전 기준)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제332조·제332조의2",
@@ -7715,9 +7542,8 @@
    "question": "하인리히 법칙과 버드 법칙의 재해 구성 비율을 각 단계의 명칭과 함께 순서대로 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "하인리히: 중상해 1, 경상해 29, 무상해 사고 300. 버드: 중상 1, 경상 10, 물적 손실 30, 무상해·무손실 600.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "b6b09c03ae513ad2baeb5c2cd2bd92d3793fb064ce59d5932650249b15802c64",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "하인리히: 중상해 1, 경상해 29, 무상해 사고 300. 버드: 중상 1, 경상 10, 물적 손실 30, 무상해·무손실 600.",
@@ -7733,7 +7559,6 @@
     "비율 숫자만 나열하고 각 단계 명칭을 쓰지 않은 경우",
     "단계 명칭만 쓰고 비율을 쓰지 않은 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": null
   },
@@ -7747,9 +7572,8 @@
    "question": "안전난간의 구성 요소를 4가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "상부 난간대, 중간 난간대, 발끝막이판, 난간기둥",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "ff3c7945342da7e037b14ed716fc704f86bf8494b348464fb7812c087d14689b",
    "answerMode": "all_required",
    "requiredCount": 4,
    "modelAnswer": "상부 난간대, 중간 난간대, 발끝막이판, 난간기둥",
@@ -7766,7 +7590,6 @@
    "insufficientExamples": [
     "난간대라고만 쓴 경우(상부·중간 구분 없음)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": null
   },
@@ -7780,9 +7603,8 @@
    "question": "신뢰도 0.90인 부품 2개를 병렬로 연결했을 때의 신뢰도를 구하시오. (공식과 결과를 함께 쓸 것. 단, 두 부품의 고장은 서로 독립이고, 1개만 작동해도 기능을 유지하는 병렬 구조이다)",
    "options": [],
    "answer": null,
-   "explanation": "병렬 신뢰도 = 1-(1-0.90)² = 1-0.01 = 0.99 (99%)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "da48e051e2f69c79e7a1a1c030e36438249379a226160a3c2b4017686652b34a",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "병렬 신뢰도 = 1-(1-0.90)² = 1-0.01 = 0.99 (99%)",
@@ -7799,10 +7621,6 @@
    "insufficientExamples": [
     "결과만 쓰고 공식을 쓰지 않은 경우"
    ],
-   "tolerance": {
-    "unit": "무차원(확률)",
-    "value": "허용 오차 없음. 결과는 정확히 0.99이며, 99%·0.99·0.990은 수학적으로 동일한 값이므로 정규화해 인정한다. 0.98이나 1.00 등 다른 값은 인정하지 않는다."
-   },
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다.",
    "source": null
   },
@@ -7816,9 +7634,8 @@
    "question": "안전보건표지에 사용하는 빨간색, 노란색, 파란색, 녹색이 각각 나타내는 의미를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "빨간색은 금지와 화학물질 취급장소에서의 유해·위험 경고, 노란색은 화학물질 취급장소에서의 유해·위험 경고 이외의 위험 경고, 파란색은 지시, 녹색은 안내를 나타낸다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "d0af434d09c4a73ff41534d93368f1892605330e85d09cede6ca2bef8ee62fee",
    "answerMode": "all_required",
    "requiredCount": 4,
    "modelAnswer": "빨간색은 금지와 화학물질 취급장소에서의 유해·위험 경고, 노란색은 화학물질 취급장소에서의 유해·위험 경고 이외의 위험 경고, 파란색은 지시, 녹색은 안내를 나타낸다.",
@@ -7837,7 +7654,6 @@
     "색상 이름만 나열하고 의미를 쓰지 않은 경우",
     "빨간색을 금지로만 쓰거나 경고로만 쓴 경우(두 용도 중 하나 누락으로 부분 정답)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 4개를 모두 포함해야 정답이며, 빨간색은 금지와 화학물질 경고 두 용도를 모두 써야 해당 요소가 충족되고 하나만 쓰면 부분 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 노란색은 '경고'라고만 축약해 써도, 빨간색 화학물질 경고를 구분해 쓴 경우 인정한다. 빨간색과 노란색을 구분 없이 모두 '경고'로만 쓰면 노란색 요소는 인정하지 않는다.",
    "source": {
     "article": "제38조제3항 및 별표 8",
@@ -7855,9 +7671,8 @@
    "question": "아차사고의 정의와, 아차사고를 수집·분석하는 목적을 각각 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "아차사고는 사고로 이어질 뻔했으나 인명·재산 피해가 발생하지 않은 사건이다. 이를 수집·분석하면 실제 재해가 발생하기 전에 원인을 찾아 제거·개선할 수 있다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "a8cf2b7f72d8340decd299d11c6b3ac7aecabbac7adda87976ac28c985a17c44",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "아차사고는 사고로 이어질 뻔했으나 인명·재산 피해가 발생하지 않은 사건이다. 이를 수집·분석하면 실제 재해가 발생하기 전에 원인을 찾아 제거·개선할 수 있다.",
@@ -7872,7 +7687,6 @@
    "insufficientExamples": [
     "위험한 일이 있었다고만 쓰고 피해 발생 여부와 활용 목적을 밝히지 않은 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 2개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
@@ -7886,9 +7700,8 @@
    "question": "Fail-safe와 Fool-proof의 차이를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "Fail-safe는 부품·설비가 고장 나더라도 안전한 상태로 전환되도록 하는 설계이고, Fool-proof는 작업자가 실수하더라도 사고가 발생하지 않도록 하는 구조·장치이다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "cf0e5885b1a6aff1f1df13e121801026def801f708e9143e421935c3b347dbef",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "Fail-safe는 부품·설비가 고장 나더라도 안전한 상태로 전환되도록 하는 설계이고, Fool-proof는 작업자가 실수하더라도 사고가 발생하지 않도록 하는 구조·장치이다.",
@@ -7903,7 +7716,6 @@
    "insufficientExamples": [
     "둘 다 안전을 위한 설계라고만 쓴 경우(구분 기준이 없음)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 2개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
@@ -7917,9 +7729,8 @@
    "question": "HAZOP과 FMEA의 분석 초점 차이를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "HAZOP은 공정 변수가 설계 의도에서 벗어나는 이탈을 안내어를 이용해 분석하고, FMEA는 부품·공정의 고장 모드와 그 영향을 분석한다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "9cc4b9c5ed4f46f33f61471d634640dad194fca79a6745ce6c9d1a3b5fe685cf",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "HAZOP은 공정 변수가 설계 의도에서 벗어나는 이탈을 안내어를 이용해 분석하고, FMEA는 부품·공정의 고장 모드와 그 영향을 분석한다.",
@@ -7934,7 +7745,6 @@
    "insufficientExamples": [
     "둘 다 위험성평가 기법이라고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 2개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
@@ -7948,9 +7758,8 @@
    "question": "같은 위치에서 측정한 80dB인 서로 다른 음원 2개가 동시에 발생할 때 합성 소음레벨을 구하시오. (두 음원은 서로 간섭 없이 음향 에너지가 합산되는 것으로 가정한다. 공식과 결과를 함께 쓰고, 결과는 소수 첫째 자리까지 구할 것)",
    "options": [],
    "answer": null,
-   "explanation": "합성 소음레벨 = 10log10(10^(80/10) + 10^(80/10)) = 83.0dB",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "22d0d154daae6460559ffe7886220cba67396c196ae0fe0c5b1d466b0d834c3e",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "합성 소음레벨 = 10log10(10^(80/10) + 10^(80/10)) = 83.0dB",
@@ -7966,10 +7775,6 @@
    "insufficientExamples": [
     "공식 없이 결과만 쓴 경우"
    ],
-   "tolerance": {
-    "unit": "dB(단위 표기 필요)",
-    "value": "결과 83.0 ± 0.1dB (로그 계산의 반올림 허용)"
-   },
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 단위 dB 표기를 포함해 채점한다.",
    "source": null
   },
@@ -7983,9 +7788,8 @@
    "question": "근골격계질환 예방을 위한 작업 개선 조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 작업대 높이 조절, 중량물 취급의 기계화·보조도구 사용, 반복 작업의 작업순환)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "178a4c75a1231d8589f4f86739bf0cb884890ea36178a4154fee7ddc4ce66592",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 작업대 높이 조절, 중량물 취급의 기계화·보조도구 사용, 반복 작업의 작업순환)",
@@ -8006,8 +7810,7 @@
     "운동을 열심히 한다처럼 구체적 프로그램·조치 없이 막연하게 쓴 경우(구체적인 스트레칭·예방관리 프로그램을 명시하면 풀 밖 타당 답안으로 판단)",
     "작업대 높이 조절을 표현만 바꿔 3가지로 반복한 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준). 풀의 개별 조치는 법령에 열거된 법정 의무가 아니라 규칙 제659조 작업환경 개선의 실행 예시(기술적 권장)이며, 피드백에서 법정 의무와 구분해 안내한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 예시의 개별 조치는 법령에 열거된 법정 의무가 아니라 규칙 제659조 작업환경 개선의 실행 예시(기술적 권장)이며, 피드백에서 법정 의무와 구분해 안내한다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제656조·제659조·제664조·제665조·제667조",
     "article": "제659조",
@@ -8024,9 +7827,8 @@
    "question": "연삭기 작업 시 안전조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 방호덮개 설치, 사용 전 숫돌 결함 확인, 보안경 착용)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "25ec43b8743b97cc9dde4adbb70b63c5ff1c370520d8e96b8103c8ed8f02426a",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 방호덮개 설치, 사용 전 숫돌 결함 확인, 보안경 착용)",
@@ -8045,8 +7847,7 @@
    "insufficientExamples": [
     "조심해서 작업한다처럼 구체적 조치가 아닌 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준). 시험운전(작업 시작 전 1분 이상, 숫돌 교체 후 3분 이상)은 하나의 조치로 세며, 1분과 3분을 나눠 2개로 세지 않는다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 시험운전(작업 시작 전 1분 이상, 숫돌 교체 후 3분 이상)은 하나의 조치로 세며, 1분과 3분을 나눠 2개로 세지 않는다.",
    "source": {
     "article": "제122조, 제32조제1항제4호",
     "name": "산업안전보건기준에 관한 규칙",
@@ -8063,9 +7864,8 @@
    "question": "파단하중이 60kN인 와이어로프에 안전율 6을 적용할 때 허용하중을 구하시오. (공식과 결과를 함께 쓸 것)",
    "options": [],
    "answer": null,
-   "explanation": "허용하중 = 파단하중 / 안전율 = 60kN / 6 = 10kN",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "484a4fa811093117abfac32d477fca44e83c92e6189115f10209416a8217254d",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "허용하중 = 파단하중 / 안전율 = 60kN / 6 = 10kN",
@@ -8081,7 +7881,6 @@
    "insufficientExamples": [
     "공식과 대입 없이 결과만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 정확히 계산 가능한 값이므로 별도의 허용 오차를 부여하지 않으며, 수학적으로 동일한 값과 단위 환산 표기는 정규화해 인정한다.",
    "source": null
   },
@@ -8095,9 +7894,8 @@
    "question": "220V 전원에 인체저항 1,000Ω인 사람이 접촉했을 때 인체에 흐르는 전류를 구하시오. (인체저항은 접촉 중 1,000Ω으로 일정하다고 가정한다. 공식과 결과를 함께 쓸 것)",
    "options": [],
    "answer": null,
-   "explanation": "전류 = 전압 / 저항 = 220V / 1,000Ω = 0.22A",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "b7d9daa5cd994e32b0be6d9fc17e5d9a7aaf5a91e161cabe3b20cef63abcd3e2",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "전류 = 전압 / 저항 = 220V / 1,000Ω = 0.22A",
@@ -8113,7 +7911,6 @@
    "insufficientExamples": [
     "공식과 대입 없이 결과만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 정확히 계산 가능한 값이므로 별도의 허용 오차를 부여하지 않으며, 수학적으로 동일한 값과 단위 환산 표기는 정규화해 인정한다.",
    "source": null
   },
@@ -8127,9 +7924,8 @@
    "question": "전기설비 정비 전 정전작업의 전로 차단 절차를 순서대로 6가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "① 전기기기등에 공급되는 모든 전원을 관련 도면·배선도 등으로 확인 ② 전원 차단 후 각 단로기 등을 개방하고 확인 ③ 차단장치·단로기 등에 잠금장치 및 꼬리표 부착 ④ 유도전압·축적 전기에너지로 위험할 수 있는 전기기기등은 접촉 전 잔류전하 완전 방전 ⑤ 검전기로 작업 대상 기기의 충전 여부 확인 ⑥ 다른 노출 충전부 접촉·유도·역송전 등으로 전압 발생 우려가 있는 경우 단락 접지기구로 접지",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "7679eca97a8167dbe32c3b56a68c6c1d7522096a44fa750b518887ecabdca318",
    "answerMode": "all_required",
    "requiredCount": 6,
    "modelAnswer": "① 전기기기등에 공급되는 모든 전원을 관련 도면·배선도 등으로 확인 ② 전원 차단 후 각 단로기 등을 개방하고 확인 ③ 차단장치·단로기 등에 잠금장치 및 꼬리표 부착 ④ 유도전압·축적 전기에너지로 위험할 수 있는 전기기기등은 접촉 전 잔류전하 완전 방전 ⑤ 검전기로 작업 대상 기기의 충전 여부 확인 ⑥ 다른 노출 충전부 접촉·유도·역송전 등으로 전압 발생 우려가 있는 경우 단락 접지기구로 접지",
@@ -8150,7 +7946,6 @@
     "전원을 끈다고만 쓰고 전원 확인·잠금·꼬리표·잔류전하 방전·검전·조건부 단락접지를 쓰지 않은 경우",
     "단락접지를 조건 없이 무조건 단계로만 쓰고 전압 발생 우려 조건을 밝히지 않은 경우(부분 정답)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 6개를 순서대로 모두 포함해야 정답이다. 잔류전하 방전과 단락접지는 법령상 조건부 단계이므로 조건을 함께 밝혀야 해당 요소가 충족된다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": {
     "article": "제319조제2항",
@@ -8168,9 +7963,8 @@
    "question": "인화점, 연소점, 발화점의 차이를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "인화점은 점화원이 있을 때 인화할 수 있는 최저 온도, 연소점은 점화 후 연소가 지속되는 최저 온도, 발화점은 점화원 없이 스스로 발화하는 최저 온도이다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "48702e719da5be8e73dd53c5115ac64016cc0c848003b43ab4aab1c733352bed",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "인화점은 점화원이 있을 때 인화할 수 있는 최저 온도, 연소점은 점화 후 연소가 지속되는 최저 온도, 발화점은 점화원 없이 스스로 발화하는 최저 온도이다.",
@@ -8186,7 +7980,6 @@
    "insufficientExamples": [
     "셋 다 불이 붙는 온도라고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
@@ -8200,9 +7993,8 @@
    "question": "폭발하한계가 2vol%인 가스 A 50vol%와 폭발하한계가 4vol%인 가스 B 50vol%로 이루어진 혼합가스의 폭발하한계를 르샤틀리에 식으로 구하시오. (가스 조성과 폭발하한계는 모두 부피% 기준이다. 공식과 결과를 함께 쓰고, 결과는 소수 둘째 자리까지 구할 것)",
    "options": [],
    "answer": null,
-   "explanation": "혼합가스 폭발하한계 = 1 / (0.5/2 + 0.5/4) = 1 / 0.375 = 2.67%",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "8f9c80e738c2efb5c978d506d865f41ebeaa50b68bf93d3c364787f66914f454",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "혼합가스 폭발하한계 = 1 / (0.5/2 + 0.5/4) = 1 / 0.375 = 2.67%",
@@ -8218,10 +8010,6 @@
    "insufficientExamples": [
     "공식과 대입 없이 결과만 쓴 경우"
    ],
-   "tolerance": {
-    "unit": "%(부피%, 단위 표기 필요)",
-    "value": "결과 2.67 ± 0.01%포인트 (반올림 허용, 반올림 전 2.666...% 표기 인정)"
-   },
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 단위 % 표기를 포함해 채점한다.",
    "source": null
   },
@@ -8235,9 +8023,8 @@
    "question": "분진폭발 방지 대책을 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 퇴적 분진 청소, 집진·환기로 분진 농도 관리, 점화원 제거·관리)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "60322adc96c2ff36832abc7b8cc645a5710b55775676818c6f948f6880f34551",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 퇴적 분진 청소, 집진·환기로 분진 농도 관리, 점화원 제거·관리)",
@@ -8257,8 +8044,7 @@
     "분진을 조심한다처럼 구체적 대책이 아닌 경우",
     "청소를 표현만 바꿔 3가지로 반복한 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": {
     "article": "제232조제1항",
     "name": "산업안전보건기준에 관한 규칙",
@@ -8275,9 +8061,8 @@
    "question": "물질안전보건자료(MSDS)에서 작업 전에 확인해야 할 항목을 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 유해성·위험성, 취급 및 저장방법, 노출방지 및 개인보호구)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "33a5ed254cdb97dbebf96a3bd8fb3f6a035634f12b0788f48856e8fb5da3a230",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 유해성·위험성, 취급 및 저장방법, 노출방지 및 개인보호구)",
@@ -8296,8 +8081,7 @@
    "insufficientExamples": [
     "MSDS를 읽는다고만 쓰고 확인 항목을 쓰지 않은 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
   {
@@ -8310,9 +8094,8 @@
    "question": "화재를 A급, B급, C급, D급으로 구분할 때 각 등급에 해당하는 화재 종류를 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "A급은 일반화재, B급은 유류화재, C급은 전기화재, D급은 금속화재이다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "1b25a72d60fcbbe57bd7b303b09f4d983681c56ab29c6de281872690e1b82aff",
    "answerMode": "all_required",
    "requiredCount": 4,
    "modelAnswer": "A급은 일반화재, B급은 유류화재, C급은 전기화재, D급은 금속화재이다.",
@@ -8329,7 +8112,6 @@
    "insufficientExamples": [
     "등급만 나열하고 화재 종류를 쓰지 않은 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 4개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
@@ -8343,9 +8125,8 @@
    "question": "굴착작업에서 토사등의 붕괴 또는 낙하 위험을 방지하기 위한 조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 흙막이 지보공 설치, 굴착면 기울기 기준 유지, 빗물 침투 방지 조치)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "2bb8b7f5f3e63ea6fbb5c583e6deafdb82f590818e00bb6bfa2f715230911cc8",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 흙막이 지보공 설치, 굴착면 기울기 기준 유지, 빗물 침투 방지 조치)",
@@ -8365,8 +8146,7 @@
    "insufficientExamples": [
     "조심해서 판다처럼 구체적 조치가 아닌 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": {
     "article": "제338조, 제339조, 제340조",
     "name": "산업안전보건기준에 관한 규칙",
@@ -8383,9 +8163,8 @@
    "question": "타워크레인으로 자재를 인양할 때 안전조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 신호수 배치와 신호 통일, 인양물 하부 출입 통제, 적재하중 초과 금지)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "94d9f918e9611c68deb2d61696da500cd59dcc1aeff9a69f082af307769abdfd",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 신호수 배치와 신호 통일, 인양물 하부 출입 통제, 적재하중 초과 금지)",
@@ -8404,8 +8183,7 @@
    "insufficientExamples": [
     "천천히 든다처럼 구체적 조치가 아닌 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": {
     "article": "제37조제2항, 제40조제1항, 제135조, 제146조",
     "name": "산업안전보건기준에 관한 규칙",
@@ -8422,9 +8200,8 @@
    "question": "근로자 건강진단의 종류를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 일반건강진단, 특수건강진단, 배치전건강진단)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "9987378c757ad8f06855b39bd6035194ab683fab99554b843e3abf676aace3a2",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 일반건강진단, 특수건강진단, 배치전건강진단)",
@@ -8442,8 +8219,7 @@
    "insufficientExamples": [
     "건강검진이라고만 쓰고 종류를 구분하지 않은 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 유효 답안 풀은 예시이며, 풀에 없어도 문항 범주에 맞고 기술적·법적으로 타당하며 중복되지 않는 구체적 답안은 서로 다른 유효 답안으로 인정한다(out_of_pool_recognition 기준).",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 3가지를 작성하면 정답이며, 특정 항목을 필수로 요구하지 않는다. 같은 대책의 표현만 바꾼 중복은 1개로 센다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다.",
    "source": null
   },
   {
@@ -8456,9 +8232,8 @@
    "question": "태양복사가 없는 실내 작업장의 자연습구온도가 28°C, 흑구온도가 35°C일 때 습구흑구온도지수(WBGT)를 구하시오. (공식과 결과를 함께 쓸 것)",
    "options": [],
    "answer": null,
-   "explanation": "실내 WBGT = 0.7 × 자연습구온도 + 0.3 × 흑구온도 = 0.7 × 28 + 0.3 × 35 = 30.1°C",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "a3d8de8540c1769065205abbc1102a8a9e1aad6e2cf4cc16d8e86c12f11fa90a",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "실내 WBGT = 0.7 × 자연습구온도 + 0.3 × 흑구온도 = 0.7 × 28 + 0.3 × 35 = 30.1°C",
@@ -8474,7 +8249,6 @@
    "insufficientExamples": [
     "공식과 대입 없이 결과만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소 3개를 모두 포함해야 정답이다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 정확히 계산 가능한 값이므로 별도의 허용 오차를 부여하지 않으며, 수학적으로 동일한 값과 단위 환산 표기는 정규화해 인정한다. 단위 °C 표기를 포함해 채점한다.",
    "source": null
   },
@@ -8488,9 +8262,8 @@
    "question": "폭발위험장소에서 전기설비로 인한 화재·폭발을 방지하기 위한 조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 폭발위험장소 구분도 작성·관리, 적합한 방폭성능의 전기기계·기구 선정, 방폭성능 유지·관리)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "12e1e1978d14592440d13b8145c10f84be81adf2dd0c526ea2940ef9607fe2e3",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 폭발위험장소 구분도 작성·관리, 적합한 방폭성능의 전기기계·기구 선정, 방폭성능 유지·관리)",
@@ -8510,8 +8283,7 @@
    "insufficientExamples": [
     "주의해서 작업한다라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제230조, 제232조, 제311조, 제312조",
     "article": "제230조, 제232조, 제311조, 제312조",
@@ -8528,9 +8300,8 @@
    "question": "가스폭발 위험장소 0종·1종·2종의 구분 기준을 폭발성 분위기의 존재 양상을 중심으로 각각 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "0종: 폭발성 가스 분위기가 지속적 또는 장기간 빈번하게 존재하는 장소. 1종: 정상 작동 중 가끔 발생할 가능성이 있는 장소. 2종: 정상 작동 중 발생할 가능성은 없지만 발생하더라도 단기간만 존재하는 장소.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "e9f614725f31c2a0028432cd47e405a18ba92f2589d9c597a43d0ce7585935ff",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "0종: 폭발성 가스 분위기가 지속적 또는 장기간 빈번하게 존재하는 장소. 1종: 정상 작동 중 가끔 발생할 가능성이 있는 장소. 2종: 정상 작동 중 발생할 가능성은 없지만 발생하더라도 단기간만 존재하는 장소.",
@@ -8546,7 +8317,6 @@
    "insufficientExamples": [
     "0종이 가장 위험하다고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
    "source": null
   },
@@ -8560,9 +8330,8 @@
    "question": "화학설비 및 그 부속설비를 사용하기 전에 안전검사내용을 점검해야 하는 경우를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (처음으로 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "0ca1b43335214b962c71d1122f16037ccb84099f660e8925086a96b5210c5ba3",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (처음으로 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우)",
@@ -8580,8 +8349,7 @@
    "insufficientExamples": [
     "점검해야 할 때 점검한다라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제277조제1항",
     "article": "제277조제1항",
@@ -8598,9 +8366,8 @@
    "question": "특수화학설비의 이상 상태 발생 시 폭발·화재·위험물 누출을 방지하기 위한 긴급차단장치 등의 조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 원재료 공급의 긴급차단, 제품 등의 방출, 불활성가스 주입)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "d977e6f3f8fd11eee5e849b7289b0d5ec0ee23bd28675c246dc591848c837636",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 원재료 공급의 긴급차단, 제품 등의 방출, 불활성가스 주입)",
@@ -8618,8 +8385,7 @@
    "insufficientExamples": [
     "비상시에 조치한다라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제275조제1항",
     "article": "제275조제1항",
@@ -8636,9 +8402,8 @@
    "question": "건설공사 계획·설계·시공 단계에서 작성하는 안전보건대장의 명칭을 단계 순서대로 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "633a2c1f7cca56cce25c22f066292f895b67d02182cb152ecd8f548b79dfd8ec",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장",
@@ -8654,7 +8419,6 @@
    "insufficientExamples": [
     "안전보건대장을 작성한다라고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
    "source": {
     "name": "산업안전보건법 제67조제1항",
@@ -8672,9 +8436,8 @@
    "question": "건설재해예방전문지도기관 기술지도계약 체결 대상 공사의 기준을 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "공사금액 1억원 이상 120억원 미만인 공사(토목공사업은 150억원 미만), 건축법 제11조에 따른 건축허가 대상 공사, 단 공사기간 1개월 미만인 공사는 제외된다.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "9e31272d0c84d1f11973ab0bdb9e600ea149d1eae25b2158b2f1b4f57fbdb38e",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "공사금액 1억원 이상 120억원 미만인 공사(토목공사업은 150억원 미만), 건축법 제11조에 따른 건축허가 대상 공사, 단 공사기간 1개월 미만인 공사는 제외된다.",
@@ -8690,7 +8453,6 @@
    "insufficientExamples": [
     "일정 규모 이상 공사라고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
    "source": {
     "name": "산업안전보건법 시행령 제59조제1항",
@@ -8708,9 +8470,8 @@
    "question": "위험성평가의 실시 순서를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "① 유해·위험 요인 파악 ② 위험성 크기가 허용 가능한 수준인지 결정 ③ 허용 불가능한 경우 위험성을 허용 가능한 수준으로 줄이기 위한 개선대책 수립·이행",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "d2ef19688f4134643eccbe7cdc621452fccb355d675d4417def434df23250419",
    "answerMode": "all_required",
    "requiredCount": 3,
    "modelAnswer": "① 유해·위험 요인 파악 ② 위험성 크기가 허용 가능한 수준인지 결정 ③ 허용 불가능한 경우 위험성을 허용 가능한 수준으로 줄이기 위한 개선대책 수립·이행",
@@ -8726,7 +8487,6 @@
    "insufficientExamples": [
     "위험성을 평가하고 대책을 세운다라고만 쓴 경우(결정 단계 누락)"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
    "source": {
     "name": "산업안전보건법 시행규칙 제37조제1항",
@@ -8744,9 +8504,8 @@
    "question": "호흡용 보호구를 선정하기 전에 확인해야 할 사항을 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 유해물질의 종류, 공기 중 농도, 산소농도·적정공기 여부)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "54d9ad5ebf723232a71bfa2e410daba802d0d33bec56bbb3585320fd75569fc3",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 유해물질의 종류, 공기 중 농도, 산소농도·적정공기 여부)",
@@ -8765,8 +8524,7 @@
    "insufficientExamples": [
     "좋은 마스크를 고른다라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": null
   },
   {
@@ -8779,9 +8537,8 @@
    "question": "정전기 대책을 설비에 대한 조치와 인체 대전에 대한 조치로 나누어 각각 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "설비: 확실한 접지, 도전성 재료 사용, 가습, 점화원 우려 없는 제전장치 사용 중 조치. 인체: 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보 중 조치.",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "3445b425faad59aa84473daedd80852a99d200a1f42d85131730e7ab2768ee95",
    "answerMode": "all_required",
    "requiredCount": 2,
    "modelAnswer": "설비: 확실한 접지, 도전성 재료 사용, 가습, 점화원 우려 없는 제전장치 사용 중 조치. 인체: 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보 중 조치.",
@@ -8796,7 +8553,6 @@
    "insufficientExamples": [
     "정전기를 없앤다라고만 쓴 경우"
    ],
-   "tolerance": null,
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제325조제1항, 제325조제2항",
@@ -8814,9 +8570,8 @@
    "question": "건설공사 유해위험방지계획서 제출 대상 공사를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 지상높이 31미터 이상 건축물 건설공사, 터널 건설공사, 깊이 10미터 이상 굴착공사)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "50911de36e952aaf1010168bddf6f04a3a0d4305a3dcbed7ab46f6071111e97f",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 지상높이 31미터 이상 건축물 건설공사, 터널 건설공사, 깊이 10미터 이상 굴착공사)",
@@ -8836,8 +8591,7 @@
    "insufficientExamples": [
     "큰 공사라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": {
     "name": "산업안전보건법 시행령 제42조제3항",
     "article": "제42조제3항",
@@ -8854,9 +8608,8 @@
    "question": "기계의 원동기·회전축·기어·풀리 등 위험 부위의 방호 조치를 3가지 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "유효 답안 중 서로 다른 3가지 (예: 덮개 설치, 울 설치, 슬리브 설치)",
+   "explanation": "",
    "format": "practical-written",
-   "contentHash": "e57f1b7e511f053c86ca20bdba79e44f2a943e4ad2bd3e4a328f9bd71bdcd1ed",
    "answerMode": "choose_n",
    "requiredCount": 3,
    "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 덮개 설치, 울 설치, 슬리브 설치)",
@@ -8876,8 +8629,7 @@
    "insufficientExamples": [
     "조심해서 작업한다라고만 쓴 경우"
    ],
-   "tolerance": null,
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 예시에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다.",
    "source": {
     "name": "산업안전보건기준에 관한 규칙 제87조제1항, 제87조제2항, 제87조제3항, 제87조제4항",
     "article": "제87조제1항, 제87조제2항, 제87조제3항, 제87조제4항",
@@ -8894,9 +8646,8 @@
    "question": "사다리 작업 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(사다리 미끄럼 방지·고정·보조자 배치)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "74b596872ea226ef4ef1678a9f3203cc10ea87194613759dec58cd07e6cf3f2c",
    "requiredCount": 2,
    "publicSituation": "천장 배관 점검 작업을 위해 이동식 사다리를 사용하는 현장이다.",
    "imageFile": "/sanangi/pt-1.webp",
@@ -8905,7 +8656,6 @@
      "groupId": "pt-1-g1",
      "hazard": "사다리 최상단 발판 사용으로 균형 상실",
      "measure": "최상단 발판 사용 금지, 안전한 작업발판 사용",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -8913,15 +8663,13 @@
      "groupId": "pt-1-g2",
      "hazard": "사다리 하부 미끄럼·전도",
      "measure": "미끄럼 방지 조치와 사다리 고정, 보조자 배치",
-     "imageVerdict": "AMBIGUOUS",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "이미지에서 미끄럼 방지 조치 유무를 단정하기 어려워(AMBIGUOUS) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     },
     {
      "groupId": "pt-1-g3",
      "hazard": "공구를 손으로 건네받다 추락",
      "measure": "공구 주머니·인양줄 사용, 양손으로 사다리 파지",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -8934,7 +8682,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(사다리 미끄럼 방지·고정·보조자 배치)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다."
   },
   {
    "id": "pt-2",
@@ -8946,9 +8694,8 @@
    "question": "지게차 운반 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 이미지 제작 후 일치를 별도 검증한다. 채점 제외 항목(운전자 안전벨트 착용)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "ccba626603487d916633e25dcf5950c9c54b513d32f7859a6f1a6882eeff0287",
    "requiredCount": 2,
    "publicSituation": "지게차로 화물을 운반하는 물류 창고 내부이다.",
    "imageFile": "/sanangi/pt-2.webp",
@@ -8957,7 +8704,6 @@
      "groupId": "pt-2-g1",
      "hazard": "포크를 높이 올린 채 이동해 전도·화물 낙하 위험",
      "measure": "포크를 낮추고 마스트를 뒤로 기울여 이동",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -8965,7 +8711,6 @@
      "groupId": "pt-2-g2",
      "hazard": "보행자 통로와 지게차 이동 경로 미분리",
      "measure": "보행자 통로 구분, 유도자 배치",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -8973,9 +8718,8 @@
      "groupId": "pt-2-g3",
      "hazard": "운전자 안전벨트 미착용으로 전도 시 압착 위험",
      "measure": "안전벨트 착용",
-     "imageVerdict": "NOT_VISIBLE",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "안전벨트 착용 여부가 차체에 가려 이미지에서 확인되지 않아(NOT_VISIBLE) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     }
    ],
    "disasterType": {
@@ -8984,7 +8728,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 이미지 제작 후 일치를 별도 검증한다. 채점 제외 항목(운전자 안전벨트 착용)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다."
   },
   {
    "id": "pt-3",
@@ -8996,9 +8740,8 @@
    "question": "프레스 가공 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 정지 이미지로 확인할 수 없는 슬라이드 하강 동작은 정답으로 요구하지 않으며, 하강 상태를 묻려면 별도 작업 조건으로 제공한다. 이미지 제작 후 일치를 별도 검증한다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "9c476203ac0914ba8ffa5d918c8a7ace07fd7fbb0a66dc8154de6554a6551409",
    "requiredCount": 2,
    "publicSituation": "프레스로 금속 부품을 가공하는 작업장이다.",
    "imageFile": "/sanangi/pt-3.webp",
@@ -9007,7 +8750,6 @@
      "groupId": "pt-3-g1",
      "hazard": "방호장치 무력화·임의 해제 상태로 작업(광선 가림 포함)",
      "measure": "방호장치 정상 작동 확인·복구 후 작업, 임의 해제 금지",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9015,7 +8757,6 @@
      "groupId": "pt-3-g2",
      "hazard": "소재 투입 도구를 사용하지 않고 금형 사이에 손을 넣어 소재를 투입",
      "measure": "소재 투입 도구 사용, 양수조작식 등 방호장치 정상 사용, 작업 전 점검",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9026,7 +8767,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 정지 이미지로 확인할 수 없는 슬라이드 하강 동작은 정답으로 요구하지 않으며, 하강 상태를 묻려면 별도 작업 조건으로 제공한다. 이미지 제작 후 일치를 별도 검증한다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 정지 이미지로 확인할 수 없는 슬라이드 하강 동작은 정답으로 요구하지 않으며, 하강 상태를 묻려면 별도 작업 조건으로 제공한다."
   },
   {
    "id": "pt-4",
@@ -9038,9 +8779,8 @@
    "question": "작업 시작 전에 확인·조치해야 할 사항을 위험요인과 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 산소농도 17.2%에서 단순 보호구 착용만으로 진입하는 답안은 인정하지 않으며, 방진·방독마스크로 산소결핍에 대응할 수 있다는 답안은 오답이다. 법령 원문 대조는 완료했으나 이미지 검증 전에는 게시하지 않는다. 채점 제외 항목(밀폐공간 외부 감시인 배치)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "aef499287a82831cdc75e301add54e4f31b2d82ca7f494c38e94d371ad8ced72",
    "requiredCount": 2,
    "publicSituation": "탱크 내부 청소 작업을 준비하는 현장이다. 작업 전 측정값: 산소농도 17.2% (계측기 표시). 환기는 아직 실시되지 않았다.",
    "imageFile": "/sanangi/pt-4.webp",
@@ -9049,7 +8789,6 @@
      "groupId": "pt-4-g1",
      "hazard": "산소농도 17.2%로 산소결핍 상태(18% 미만)이며 적정공기가 확보되지 않음",
      "measure": "진입하지 말고 환기한 뒤 재측정해 적정공기(산소 18% 이상 23.5% 미만 등) 유지를 확인한 후 진입",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9057,15 +8796,13 @@
      "groupId": "pt-4-g2",
      "hazard": "감시인 부재로 비상시 구조 요청·연락 지연",
      "measure": "밀폐공간 외부에 감시인을 지정·배치하고 작업장과 감시인 간 상시 연락 설비 확보",
-     "imageVerdict": "AMBIGUOUS",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "감시인이 화면에 없으나 화면 밖 존재 가능성을 배제할 수 없어(AMBIGUOUS) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     },
     {
      "groupId": "pt-4-g3",
      "hazard": "방진마스크만 착용하고 산소결핍 공간에 진입하려는 상태",
      "measure": "방진·방독마스크는 산소를 공급하지 못하므로 진입 금지. 환기로 적정공기를 확보·재측정한 뒤 진입하고, 환기가 불가능하거나 매우 곤란한 예외 조건에서만 공기호흡기 또는 송기마스크를 착용하고 진입",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9076,7 +8813,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 산소농도 17.2%에서 단순 보호구 착용만으로 진입하는 답안은 인정하지 않으며, 방진·방독마스크로 산소결핍에 대응할 수 있다는 답안은 오답이다. 법령 원문 대조는 완료했으나 이미지 검증 전에는 게시하지 않는다. 채점 제외 항목(밀폐공간 외부 감시인 배치)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 산소농도 17.2%에서 단순 보호구 착용만으로 진입하는 답안은 인정하지 않으며, 방진·방독마스크로 산소결핍에 대응할 수 있다는 답안은 오답이다."
   },
   {
    "id": "pt-5",
@@ -9088,9 +8825,8 @@
    "question": "비계 외벽 보수 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 이미지 제작 후 일치를 별도 검증한다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "c606b5f6309437e1271c27a43586a50ac8f57177c9776deedfc1bfef8e215d14",
    "requiredCount": 2,
    "publicSituation": "비계 위에서 외벽 보수 작업을 하는 건설 현장이다.",
    "imageFile": "/sanangi/pt-5.webp",
@@ -9099,7 +8835,6 @@
      "groupId": "pt-5-g1",
      "hazard": "안전대 미체결 상태로 작업해 추락 위험",
      "measure": "부착설비에 안전대 체결",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9107,7 +8842,6 @@
      "groupId": "pt-5-g2",
      "hazard": "작업발판 끝 안전난간 미설치로 추락 위험",
      "measure": "안전난간 설치",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9115,7 +8849,6 @@
      "groupId": "pt-5-g3",
      "hazard": "자재 낙하로 하부 작업자 부상 위험",
      "measure": "낙하물 방지망 설치와 하부 출입 통제",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9123,7 +8856,6 @@
      "groupId": "pt-5-g4",
      "hazard": "안전모 턱끈 미체결로 안전모 이탈 가능",
      "measure": "턱끈 체결",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9134,7 +8866,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다. 이미지 제작 후 일치를 별도 검증한다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 대응되게 작성해야 정답이다. 중복 표현은 인정하지 않는다."
   },
   {
    "id": "ppt-01",
@@ -9146,9 +8878,8 @@
    "question": "용접 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(국소배기장치 가동 등 환기)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "ed8a64e38f54815d74758bb058727415aaa52fd8966c1755bfc3b60904f254dd",
    "requiredCount": 2,
    "publicSituation": "금속 구조물을 아크용접으로 접합하는 작업 현장이다.",
    "imageFile": "/sanangi/ppt-01.webp",
@@ -9157,7 +8888,6 @@
      "groupId": "ppt-01-g1",
      "hazard": "차광면 미착용으로 아크광에 눈·피부 노출",
      "measure": "차광면 등 용접용 보호구 착용",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9165,7 +8895,6 @@
      "groupId": "ppt-01-g2",
      "hazard": "가연물이 용접 지점 가까이 방치되어 화재 위험",
      "measure": "가연물 제거 또는 방화포 등으로 격리",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9173,15 +8902,13 @@
      "groupId": "ppt-01-g3",
      "hazard": "국소배기장치 미가동으로 용접흄 흡입",
      "measure": "국소배기장치 가동 등 환기 실시",
-     "imageVerdict": "NOT_VISIBLE",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "이미지에서 국소배기장치 가동 여부를 확인할 수 없어(NOT_VISIBLE) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     },
     {
      "groupId": "ppt-01-g4",
      "hazard": "용접 케이블 피복 손상으로 도체 노출",
      "measure": "손상 케이블 교체·절연 복구 후 사용",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9192,7 +8919,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(국소배기장치 가동 등 환기)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다."
   },
   {
    "id": "ppt-02",
@@ -9204,9 +8931,8 @@
    "question": "컨베이어 점검·청소 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(헐렁한 소매 말림 방지 복장)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "621a5e8660e4c8b23435437364d5c715cd446a887d7d0b8920103c90e60adff3",
    "requiredCount": 2,
    "publicSituation": "컨베이어로 자재를 이송하는 설비의 점검·청소 작업 현장이다.",
    "imageFile": "/sanangi/ppt-02.webp",
@@ -9215,7 +8941,6 @@
      "groupId": "ppt-02-g1",
      "hazard": "방호덮개 분리로 회전축·벨트 맞물림 부위 노출",
      "measure": "방호덮개 설치 후 작업, 임의 분리 금지",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9223,7 +8948,6 @@
      "groupId": "ppt-02-g2",
      "hazard": "전원을 차단하지 않은 상태로 노출 부위에 손 접근",
      "measure": "전원 차단과 잠금·표지 후 작업",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9231,9 +8955,8 @@
      "groupId": "ppt-02-g3",
      "hazard": "헐렁한 소매가 회전 부위에 말려들 위험",
      "measure": "소매를 조이는 등 말림 없는 복장 착용",
-     "imageVerdict": "AMBIGUOUS",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "이미지에서 소매가 걷혀 있어 말림 위험을 단정하기 어려워(AMBIGUOUS) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     }
    ],
    "disasterType": {
@@ -9245,7 +8968,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 문제에서 요구하지 않은 재해 유형을 누락했다는 이유로 감점하지 않는다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(헐렁한 소매 말림 방지 복장)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다."
   },
   {
    "id": "ppt-03",
@@ -9257,9 +8980,8 @@
    "question": "화학물질 취급 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "4c5909a38e70b47850284a17eac58399f3674e460fcca10f822b1888f3aac9e5",
    "requiredCount": 2,
    "publicSituation": "화학물질을 소형 용기에 옮겨 담는 작업 현장이다.",
    "imageFile": "/sanangi/ppt-03.webp",
@@ -9268,7 +8990,6 @@
      "groupId": "ppt-03-g1",
      "hazard": "소형 용기에 내용물 표시가 없어 오인 사용 위험",
      "measure": "물질명·유해성 등 표시 라벨 부착",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9276,7 +8997,6 @@
      "groupId": "ppt-03-g2",
      "hazard": "보안경·보호장갑 미착용으로 피부·눈 접촉 위험",
      "measure": "물질에 적합한 보안경·보호장갑 착용",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9284,7 +9004,6 @@
      "groupId": "ppt-03-g3",
      "hazard": "누출된 액체가 바닥에 고인 채 방치되어 접촉·미끄럼 위험",
      "measure": "누출 차단과 흡착재 등으로 제거·청소",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9295,7 +9014,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다."
   },
   {
    "id": "ppt-04",
@@ -9307,9 +9026,8 @@
    "question": "배전반 점검 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "78b99192dfd96442835bb0974293992758ce78880a8c6f8f125dacf9c3517fe8",
    "requiredCount": 2,
    "publicSituation": "배전반 내부 전기설비를 점검하는 작업 현장이다.",
    "imageFile": "/sanangi/ppt-04.webp",
@@ -9318,7 +9036,6 @@
      "groupId": "ppt-04-g1",
      "hazard": "충전부가 노출된 상태로 점검해 접촉 위험",
      "measure": "충전부 방호덮개·절연 덮개 설치, 전원 차단 후 점검",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9326,7 +9043,6 @@
      "groupId": "ppt-04-g2",
      "hazard": "절연장갑 미착용 상태로 충전부 가까이 작업",
      "measure": "절연장갑 등 절연용 보호구 착용",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9334,7 +9050,6 @@
      "groupId": "ppt-04-g3",
      "hazard": "젖은 바닥에 절연매트 없이 서 있어 감전 위험 증가",
      "measure": "절연매트 설치와 바닥 건조 상태 유지",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9347,7 +9062,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 문제에서 요구하지 않은 재해 유형을 누락했다는 이유로 감점하지 않는다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다."
   },
   {
    "id": "ppt-05",
@@ -9359,9 +9074,8 @@
    "question": "굴착기 작업의 위험요인과 안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(운전자 안전벨트 착용)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice).",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "3dcc7dead6ab1348ae679b3313bd562710522416fce2fb12093c673ba2557eeb",
    "requiredCount": 2,
    "publicSituation": "굴착기로 토사를 굴착·상차하는 건설 현장이다.",
    "imageFile": "/sanangi/ppt-05.webp",
@@ -9370,7 +9084,6 @@
      "groupId": "ppt-05-g1",
      "hazard": "들어 올려진 버킷 아래에 작업자가 위치해 낙하·협착 위험",
      "measure": "버킷 하부 출입 금지, 작업자 대피 후 작업",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9378,7 +9091,6 @@
      "groupId": "ppt-05-g2",
      "hazard": "회전 반경 내 작업자 출입으로 충돌 위험",
      "measure": "작업반경 내 출입 통제와 신호수 배치",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9386,9 +9098,8 @@
      "groupId": "ppt-05-g3",
      "hazard": "운전자 안전벨트 미착용으로 전도 시 이탈 위험",
      "measure": "운전석 안전벨트 착용",
-     "imageVerdict": "NOT_VISIBLE",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "이미지에서 안전벨트 착용 여부를 단정할 수 없어(NOT_VISIBLE) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     }
    ],
    "disasterType": {
@@ -9397,7 +9108,7 @@
     "requiredCount": 1,
     "scoringBasis": null
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(운전자 안전벨트 착용)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다."
   },
   {
    "id": "bpt-01",
@@ -9409,9 +9120,8 @@
    "question": "바닥 개구부가 있는 건축물 내부 작업 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "753c3df9c5065944ef518a49eb6f51af6b3e918ef618e412efbc2f8fa6ed6095",
    "requiredCount": 2,
    "publicSituation": "건축물 내부에서 자재를 운반하는 건설 현장이다. (AI 생성 이미지)",
    "imageFile": "/sanangi/bpt-01.webp",
@@ -9420,7 +9130,6 @@
      "groupId": "bpt-01-g1",
      "hazard": "개구부에 덮개·안전난간이 없어 추락할 위험",
      "measure": "개구부에 덮개를 설치하거나 안전난간을 설치하고 출입을 통제한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9428,7 +9137,6 @@
      "groupId": "bpt-01-g2",
      "hazard": "작업자가 안전모를 착용하지 않아 낙하물·충돌 시 머리 부상 위험",
      "measure": "안전모를 착용하고 턱끈을 조인다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9436,7 +9144,6 @@
      "groupId": "bpt-01-g3",
      "hazard": "바닥 케이블·공구에 걸려 넘어질 위험",
      "measure": "통로와 작업구역의 케이블·공구를 정리·고정한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9449,7 +9156,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
   },
   {
    "id": "bpt-02",
@@ -9461,9 +9168,8 @@
    "question": "지반 굴착 트렌치 작업 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "d6edf7dfb5dbdc42d3dc3f8f3d5420686b6af4e50384ef9058192a1cde8e9d80",
    "requiredCount": 2,
    "publicSituation": "지하 매설물을 설치하기 위해 지반을 굴착한 건설 현장이다. (AI 생성 이미지)",
    "imageFile": "/sanangi/bpt-02.webp",
@@ -9472,7 +9178,6 @@
      "groupId": "bpt-02-g1",
      "hazard": "흙막이 지보공 없이 수직으로 굴착해 토사가 붕괴할 위험",
      "measure": "흙막이 지보공을 설치하거나 굴착면 기울기 기준을 유지한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9480,7 +9185,6 @@
      "groupId": "bpt-02-g2",
      "hazard": "굴착 토사가 굴착 상단 가장자리에 쌓여 낙하·붕괴를 유발할 위험",
      "measure": "토사를 굴착 가장자리에서 떨어진 곳에 적치하고 낙하 방지 조치를 한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9488,7 +9192,6 @@
      "groupId": "bpt-02-g3",
      "hazard": "작업자가 안전모를 착용하지 않아 낙하 토사·물체에 머리 부상 위험",
      "measure": "안전모를 착용하고 턱끈을 조인다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9496,9 +9199,8 @@
      "groupId": "bpt-02-g4",
      "hazard": "트렌치 출입용 사다리가 없어 비상 대피가 어려울 위험",
      "measure": "안전한 출입용 사다리·통로를 설치한다",
-     "imageVerdict": "AMBIGUOUS",
      "scoringExcluded": true,
-     "scoringExcludedNotice": "이미지에서 해당 위험요인을 단정하기 어려워(AMBIGUOUS) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+     "scoringExcludedNotice": "조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
     }
    ],
    "disasterType": {
@@ -9510,7 +9212,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
   },
   {
    "id": "bpt-03",
@@ -9522,9 +9224,8 @@
    "question": "회전축과 벨트·풀리가 있는 기계 가공 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "5d24b2fe44f1bb1e1287f4374be1edf7a86171faeb99873e2befdcbb77ff4563",
    "requiredCount": 2,
    "publicSituation": "기계 설비로 금속 부품을 가공하는 작업장이다. (AI 생성 이미지)",
    "imageFile": "/sanangi/bpt-03.webp",
@@ -9533,7 +9234,6 @@
      "groupId": "bpt-03-g1",
      "hazard": "벨트·풀리에 덮개·울이 없어 신체·의복이 감길 위험",
      "measure": "벨트·풀리 등 위험 부위에 덮개 또는 울을 설치한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9541,7 +9241,6 @@
      "groupId": "bpt-03-g2",
      "hazard": "길게 돌출된 회전축에 덮개·슬리브가 없어 감길 위험",
      "measure": "회전축에 덮개 또는 슬리브를 설치한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9549,7 +9248,6 @@
      "groupId": "bpt-03-g3",
      "hazard": "천 장갑을 낀 손을 회전 부위 가까이에 대어 감길 위험",
      "measure": "회전 부위 작업 시 장갑을 벗고 손을 위험 부위에 접근시키지 않는다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9563,7 +9261,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
   },
   {
    "id": "bpt-04",
@@ -9575,9 +9273,8 @@
    "question": "탁상 연삭기 가공 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
    "options": [],
    "answer": null,
-   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "explanation": "",
    "format": "practical-task",
-   "contentHash": "a31a04508e5a5b3e5110dc2d7f70b1ff2e633050615bd994ab564fae4c2d479b",
    "requiredCount": 2,
    "publicSituation": "작업장에서 금속재를 연삭 가공하는 현장이다. (AI 생성 이미지)",
    "imageFile": "/sanangi/bpt-04.webp",
@@ -9586,7 +9283,6 @@
      "groupId": "bpt-04-g1",
      "hazard": "숫돌에 보호덮개가 없어 파손 시 파편이 비산할 위험",
      "measure": "숫돌에 보호덮개를 설치하고 노출 범위를 기준 이내로 유지한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9594,7 +9290,6 @@
      "groupId": "bpt-04-g2",
      "hazard": "작업자가 보안경·안면보호구를 착용하지 않아 비산 입자에 눈 부상 위험",
      "measure": "보안경 또는 안면보호구를 착용한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     },
@@ -9602,7 +9297,6 @@
      "groupId": "bpt-04-g3",
      "hazard": "금속재를 숫돌 측면부에 대어 숫돌 파손 위험",
      "measure": "숫돌 측면 사용을 금지하고 정면부로 작업한다",
-     "imageVerdict": "CONFIRMED",
      "scoringExcluded": false,
      "scoringExcludedNotice": null
     }
@@ -9616,7 +9310,7 @@
     "requiredCount": 1,
     "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
    },
-   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
   }
  ]
 }
