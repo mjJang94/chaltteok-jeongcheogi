@@ -80,6 +80,44 @@ const MENU2 = [
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
 
+// 산안기 메뉴. 계정·요금제·정책은 종목 공통, 문제·기록은 종목별 분리.
+const MENU_SANANGI_HOME = [{ href: "/sanangi", label: "홈", icon: ICONS.home }];
+const MENU_SANANGI_WRITTEN = [
+  { href: "/sanangi/mock", label: "필기 모의고사", icon: ICONS.mock },
+];
+const MENU_SANANGI_PRACTICAL = [
+  { href: "/sanangi/practical-written", label: "실기 필답형", icon: ICONS.clipboard },
+  { href: "/sanangi/practical-task", label: "실기 작업형", icon: ICONS.monitor },
+];
+const MENU_SANANGI_COMMON = [
+  { href: "/hub?exam=hub", label: "종목 선택", icon: ICONS.layers },
+  { href: "/?exam=jeongcheogi", label: "정보처리기사", icon: ICONS.past },
+  { href: "/pricing", label: "요금제", icon: ICONS.tag },
+];
+const MENU_HUB = [
+  { href: "/hub", label: "종목 선택", icon: ICONS.layers },
+  { href: "/?exam=jeongcheogi", label: "정보처리기사", icon: ICONS.past },
+  { href: "/sanangi?exam=sanangi", label: "산업안전기사", icon: ICONS.clipboard },
+  { href: "/pricing", label: "요금제", icon: ICONS.tag },
+];
+// 정처기 화면 공통 메뉴 하단의 종목 전환
+const MENU_EXAM_SWITCH = [
+  { href: "/hub?exam=hub", label: "종목 선택", icon: ICONS.layers },
+  { href: "/sanangi?exam=sanangi", label: "산업안전기사", icon: ICONS.clipboard },
+];
+
+type Section = "jeongcheogi" | "sanangi" | "hub";
+function sectionOf(pathname: string): Section {
+  if (pathname === "/sanangi" || pathname.startsWith("/sanangi/")) return "sanangi";
+  if (pathname === "/hub") return "hub";
+  return "jeongcheogi";
+}
+const BRAND: Record<Section, { suffix: string; home: string }> = {
+  jeongcheogi: { suffix: "정처기", home: "/" },
+  sanangi: { suffix: "산안기", home: "/sanangi" },
+  hub: { suffix: "", home: "/hub" },
+};
+
 function Item({
   href,
   label,
@@ -97,9 +135,9 @@ function Item({
   const display = label;
   const pathname = usePathname();
   const active =
-    href === "/" || href === "/mock"
+    href === "/" || href === "/mock" || href === "/sanangi" || href === "/hub"
       ? pathname === href
-      : pathname.startsWith(href);
+      : pathname.startsWith(href.split("?")[0]);
   return (
     <Link
       href={href}
@@ -150,15 +188,50 @@ function ExamToggle() {
 }
 
 export default function Sidebar() {
+  const pathname = usePathname();
+  const section = sectionOf(pathname);
+  const brand = BRAND[section];
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
-        <Link href="/" className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
+        <Link href={brand.home} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
           <Mochi size={36} />
-          찰떡<span className="text-gold">정처기</span>
+          찰떡<span className="text-gold">{brand.suffix}</span>
         </Link>
 
         <div className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
+        {section === "sanangi" ? (
+          <nav className="flex flex-col gap-1 pb-2">
+            {MENU_SANANGI_HOME.map((m) => (
+              <Item key={m.href} {...m} />
+            ))}
+            <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+              필기
+            </p>
+            {MENU_SANANGI_WRITTEN.map((m) => (
+              <Item key={m.href} {...m} />
+            ))}
+            <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+              실기
+            </p>
+            {MENU_SANANGI_PRACTICAL.map((m) => (
+              <Item key={m.href} {...m} />
+            ))}
+            <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+              공통
+            </p>
+            {MENU_SANANGI_COMMON.map((m) => (
+              <Item key={m.href} {...m} />
+            ))}
+          </nav>
+        ) : section === "hub" ? (
+          <nav className="flex flex-col gap-1 pb-2">
+            {MENU_HUB.map((m) => (
+              <Item key={m.href} {...m} />
+            ))}
+          </nav>
+        ) : (
+        <>
         <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
             <Item key={m.href} {...m} />
@@ -198,7 +271,15 @@ export default function Sidebar() {
           {MENU2.map((m) => (
             <Item key={m.href} {...m} />
           ))}
+          <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
+            종목
+          </p>
+          {MENU_EXAM_SWITCH.map((m) => (
+            <Item key={m.href} {...m} />
+          ))}
         </nav>
+        </>
+        )}
         </div>
         <div className="shrink-0 border-t border-line pt-4">
           <Suspense
@@ -236,9 +317,9 @@ export default function Sidebar() {
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
         <Mochi size={32} />
-        <span className="text-lg font-extrabold tracking-tight">
-          찰떡<span className="text-gold">정처기</span>
-        </span>
+        <Link href={brand.home} className="text-lg font-extrabold tracking-tight">
+          찰떡<span className="text-gold">{brand.suffix}</span>
+        </Link>
         <div className="flex-1" />
         <Suspense
             fallback={
@@ -277,15 +358,38 @@ export default function Sidebar() {
 }
 
 const MOBILE_MAIN = ["/", "/mock", "/past", "/weak", "/my"];
+const MOBILE_MAIN_SANANGI = [
+  "/sanangi",
+  "/sanangi/mock",
+  "/sanangi/practical-written",
+  "/sanangi/practical-task",
+];
 
 function MobileNav() {
   const [examType] = useExamType();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const all = [...MENU, ...MENU2];
-  const main = MOBILE_MAIN.map((href) => all.find((m) => m.href === href)!);
-  const rest = all.filter((m) => !MOBILE_MAIN.includes(m.href));
-  const restActive = rest.some((m) => pathname.startsWith(m.href));
+  const section = sectionOf(pathname);
+  const all =
+    section === "sanangi"
+      ? [
+          ...MENU_SANANGI_HOME,
+          ...MENU_SANANGI_WRITTEN,
+          ...MENU_SANANGI_PRACTICAL,
+          ...MENU_SANANGI_COMMON,
+        ]
+      : section === "hub"
+        ? MENU_HUB
+        : [...MENU, ...MENU2, ...MENU_EXAM_SWITCH];
+  const mainHrefs =
+    section === "sanangi"
+      ? MOBILE_MAIN_SANANGI
+      : section === "hub"
+        ? MENU_HUB.map((m) => m.href)
+        : MOBILE_MAIN;
+  const main = mainHrefs.map((href) => all.find((m) => m.href === href)!);
+  const rest = all.filter((m) => !mainHrefs.includes(m.href));
+  const restActive = rest.some((m) => pathname.startsWith(m.href.split("?")[0]));
   const itemCls = (active: boolean) =>
     `flex flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold ${
       active ? "bg-goldsoft text-gold" : "text-muted"
@@ -305,7 +409,7 @@ function MobileNav() {
 
             <div className="grid grid-cols-3 gap-2">
               {rest.map((m) => {
-                const active = pathname.startsWith(m.href);
+                const active = pathname.startsWith(m.href.split("?")[0]);
                 return (
                   <Link
                     key={m.href}
@@ -327,7 +431,9 @@ function MobileNav() {
       <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-bg2 px-2 py-2 md:hidden">
         {main.map((m) => {
           const active =
-            m.href === "/" ? pathname === "/" : pathname.startsWith(m.href);
+            m.href === "/" || m.href === "/sanangi" || m.href === "/hub"
+              ? pathname === m.href
+              : pathname.startsWith(m.href.split("?")[0]);
           return (
             <Link
               key={m.href}

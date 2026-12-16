@@ -49,7 +49,7 @@ export default function RootLayout({
             <footer className="site-footer border-t border-line">
               <div className="mx-auto max-w-6xl px-4 py-8 text-[13px] text-faint sm:px-5">
                 <p>
-                  찰떡정처기 · 문제와 해설, 이론 정리는 출제 경향 분석 기반
+                  찰떡 · 문제와 해설, 이론 정리는 출제 경향 분석 기반
                   자체 제작 콘텐츠입니다. 무단 복제와 배포를 금지합니다.
                 </p>
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
