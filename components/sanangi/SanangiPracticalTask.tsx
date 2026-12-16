@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_PRACTICAL_TASK } from "@/lib/sanangi/data";
+import { toUserText } from "@/lib/sanangi/displayText";
 
 // 산안기 실기 작업형: AI 생성 현장 이미지 + 상황 설명을 보고
 // 재해 유형과 위험요인·안전조치 쌍을 쓰는 문제. 채점 기준은 자체 학습용 기준 표시.
@@ -122,7 +123,7 @@ export default function SanangiPracticalTask() {
                 </p>
                 {question.disasterType.scoringBasis && (
                   <p className="mt-1.5 text-sm text-muted">
-                    {question.disasterType.scoringBasis}
+                    {toUserText(question.disasterType.scoringBasis)}
                   </p>
                 )}
               </div>
@@ -143,10 +144,10 @@ export default function SanangiPracticalTask() {
               </div>
               {excluded.map((v) => (
                 <p key={v.groupId} className="mt-3 text-sm text-muted">
-                  채점 제외: {v.hazard} · {v.measure}
+                  참고: {v.hazard} · {v.measure}
                   {v.scoringExcludedNotice && (
                     <span className="mt-0.5 block text-faint">
-                      {v.scoringExcludedNotice}
+                      {toUserText(v.scoringExcludedNotice)}
                     </span>
                   )}
                 </p>
@@ -154,7 +155,7 @@ export default function SanangiPracticalTask() {
             </div>
 
             <p className="rounded-2xl bg-goldsoft px-4 py-3 text-sm font-bold text-gold">
-              {question.scoringBasis}
+              {toUserText(question.scoringBasis)}
             </p>
           </div>
         )}

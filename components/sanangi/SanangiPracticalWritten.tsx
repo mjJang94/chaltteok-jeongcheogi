@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_PRACTICAL_WRITTEN } from "@/lib/sanangi/data";
+import { toUserText } from "@/lib/sanangi/displayText";
 
 // 산안기 실기 필답형: 서술 답안 입력 후 모범답안·채점 요소를 보여주고
 // 스스로 체크하는 자체 채점 방식. 채점 기준은 서비스 자체 학습용 기준임을 표시한다.
@@ -127,7 +128,7 @@ export default function SanangiPracticalWritten() {
             </div>
 
             <p className="rounded-2xl bg-goldsoft px-4 py-3 text-sm font-bold text-gold">
-              {question.scoringBasis}
+              {toUserText(question.scoringBasis)}
             </p>
           </div>
         )}
