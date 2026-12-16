@@ -90,9 +90,13 @@ const MENU_SANANGI_PRACTICAL = [
   { href: "/sanangi/practical-task", label: "실기 작업형", icon: ICONS.monitor },
 ];
 const MENU_SANANGI_COMMON = [
-  { href: "/hub?exam=hub", label: "종목 선택", icon: ICONS.layers },
-  { href: "/?exam=jeongcheogi", label: "정보처리기사", icon: ICONS.past },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
+  {
+    href: "https://chaltteok-exam.vercel.app/hub?exam=hub",
+    label: "찰떡 시리즈",
+    icon: ICONS.layers,
+    mochi: true,
+  },
 ];
 const MENU_HUB = [
   { href: "/hub", label: "종목 선택", icon: ICONS.layers },
@@ -100,10 +104,14 @@ const MENU_HUB = [
   { href: "/sanangi?exam=sanangi", label: "산업안전기사", icon: ICONS.clipboard },
   { href: "/pricing", label: "요금제", icon: ICONS.tag },
 ];
-// 정처기 화면 공통 메뉴 하단의 종목 전환
+// 정처기 화면 공통 메뉴 하단의 찰떡 시리즈(허브) 링크
 const MENU_EXAM_SWITCH = [
-  { href: "/hub?exam=hub", label: "종목 선택", icon: ICONS.layers },
-  { href: "/sanangi?exam=sanangi", label: "산업안전기사", icon: ICONS.clipboard },
+  {
+    href: "https://chaltteok-exam.vercel.app/hub?exam=hub",
+    label: "찰떡 시리즈",
+    icon: ICONS.layers,
+    mochi: true,
+  },
 ];
 
 type Section = "jeongcheogi" | "sanangi" | "hub";
@@ -145,6 +153,7 @@ function Item({
   exam,
   premium,
   active,
+  mochi,
 }: {
   href: string;
   label: string;
@@ -152,6 +161,7 @@ function Item({
   exam?: boolean;
   premium?: boolean;
   active?: boolean;
+  mochi?: boolean;
 }) {
   const [examType] = useExamType();
   void examType;
@@ -166,8 +176,8 @@ function Item({
         active ? "bg-goldsoft text-gold" : "text-muted hover:bg-card hover:text-ink"
       }`}
     >
-      <span className="shrink-0">
-        <Icon d={icon} />
+      <span className="flex shrink-0 items-center justify-center" style={{ width: 21, height: 21 }}>
+        {mochi ? <Mochi size={21} /> : <Icon d={icon} />}
       </span>
       <span className="min-w-0 flex-1 truncate whitespace-nowrap">{label}</span>
       {premium && (
@@ -315,9 +325,6 @@ export default function Sidebar() {
           {MENU2.map((m) => (
             <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
-          <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
-            종목
-          </p>
           {MENU_EXAM_SWITCH.map((m) => (
             <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
@@ -467,7 +474,7 @@ function MobileNav() {
                       active ? "bg-goldsoft text-gold" : "bg-card text-muted"
                     }`}
                   >
-                    <Icon d={m.icon} />
+                    {"mochi" in m && m.mochi ? <Mochi size={21} /> : <Icon d={m.icon} />}
 {m.label}
                   </Link>
                 );
@@ -486,7 +493,7 @@ function MobileNav() {
               onClick={() => setOpen(false)}
               className={itemCls(active)}
             >
-              <Icon d={m.icon} />
+              {"mochi" in m && m.mochi ? <Mochi size={21} /> : <Icon d={m.icon} />}
               {m.label}
             </Link>
           );
