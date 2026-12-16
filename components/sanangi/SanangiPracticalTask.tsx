@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_PRACTICAL_TASK } from "@/lib/sanangi/data";
 import { toUserText } from "@/lib/sanangi/displayText";
@@ -12,6 +12,8 @@ export default function SanangiPracticalTask() {
   const [disaster, setDisaster] = useState("");
   const [pairs, setPairs] = useState<{ hazard: string; measure: string }[]>([]);
   const [revealed, setRevealed] = useState(false);
+  // 현재 문제 이미지가 다 불러와졌는지. 문제 전환 시 이전 이미지 잔상을 막는다.
+  const [loadedId, setLoadedId] = useState<string | null>(null);
 
   const question = SANANGI_PRACTICAL_TASK[index];
   const rows =
@@ -19,11 +21,24 @@ export default function SanangiPracticalTask() {
       ? pairs
       : Array.from({ length: question.requiredCount }, (_, i) => pairs[i] ?? { hazard: "", measure: "" });
 
+  // 다음 문제 이미지를 미리 불러와 전환 시 빈 화면 시간을 줄인다.
+  useEffect(() => {
+    const nextQuestion = SANANGI_PRACTICAL_TASK[index + 1];
+    if (nextQuestion) {
+      const preload = new window.Image();
+      preload.src = nextQuestion.imageFile;
+    }
+  }, [index]);
+
   const move = (next: number) => {
+    if (next === index) return;
     setIndex(next);
     setDisaster("");
     setPairs([]);
     setRevealed(false);
+    setLoadedId(null);
+    // 새 문제의 이미지가 화면 밖에 남지 않도록 맨 위로 이동한다.
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   };
 
   const scored = question.validAnswers.filter((v) => !v.scoringExcluded);
@@ -43,13 +58,36 @@ export default function SanangiPracticalTask() {
       <article className="mt-4 rounded-3xl border border-line bg-card p-5 sm:p-7">
         <figure>
           {/* 작업형 이미지는 AI 생성 이미지임을 항상 표시한다 */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={question.imageFile}
-            alt={`작업형 문제 현장 이미지: ${question.publicSituation}`}
-            className="w-full rounded-2xl border border-line object-cover"
-            loading="lazy"
-          />
+          <div className="relative">
+            {loadedId !== question.id && (
+              <div
+                aria-live="polite"
+                className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-line bg-card2 text-sm font-bold text-muted"
+              >
+                이미지를 불러오는 중이에요
+              </div>
+            )}
+            {/* key를 문제마다 바꿔 이전 문제 이미지가 남지 않게 한다 */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={question.id}
+              src={question.imageFile}
+              alt={`작업형 문제 현장 이미지: ${question.publicSituation}`}
+              onLoad={() => setLoadedId(question.id)}
+              onError={() => setLoadedId(question.id)}
+              ref={(img) => {
+                // 이미 다 불러온 뒤 화면이 붙은 경우에도 로딩 표시가 남지 않게 한다
+                if (img?.complete && loadedId !== question.id) {
+                  setLoadedId(question.id);
+                }
+              }}
+              className={
+                loadedId === question.id
+                  ? "w-full rounded-2xl border border-line object-cover"
+                  : "absolute inset-0 h-full w-full rounded-2xl border border-line object-cover opacity-0"
+              }
+            />
+          </div>
           <figcaption className="mt-2 text-sm font-bold text-faint">
             AI로 생성한 이미지예요. 실제 시험 사진과 다를 수 있어요.
           </figcaption>

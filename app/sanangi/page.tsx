@@ -15,12 +15,17 @@ export const metadata: Metadata = {
     "산업안전기사 필기 5과목 모의고사와 실기 필답형·작업형 연습. 자체 제작·검증 문제로 합격에 찰싹 붙어요.",
 };
 
+// 실제 문제은행 기준 과목별 문항 수 범위 (고정 숫자로 적지 않는다)
+const WRITTEN_PER_SUBJECT = SANANGI.subjects
+  .filter((s) => s.kind === "written")
+  .map((s) => SANANGI_WRITTEN.filter((q) => q.subjectId === s.id).length);
+
 const CARDS = [
   {
     href: "/sanangi/mock",
     group: "필기",
     title: "필기 모의고사",
-    desc: `과목별 ${SANANGI.mock.writtenPerSubject}문항, 객관식 4지선다`,
+    desc: `5과목 객관식 4지선다 · 과목별 ${Math.min(...WRITTEN_PER_SUBJECT)}~${Math.max(...WRITTEN_PER_SUBJECT)}문제`,
     count: SANANGI_WRITTEN.length,
     icon: "◉",
   },

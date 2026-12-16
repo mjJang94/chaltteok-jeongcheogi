@@ -10,14 +10,25 @@ import ExamList from "@/components/ExamList";
 import { QUESTIONS } from "@/lib/questions";
 import { useExamType, sangiDifficulty } from "@/lib/exam";
 
-const CATEGORIES = [
-  { name: "전체", desc: "모든 이론 문제" },
-  { name: "DB", desc: "정규화·트랜잭션·SQL 개념" },
-  { name: "네트워크/OS", desc: "프로토콜·운영체제" },
-  { name: "SW 개발", desc: "테스트·개발 방법론" },
-  { name: "SW 설계", desc: "디자인 패턴·UML·SOLID" },
-  { name: "보안/신기술", desc: "암호화·신기술 용어" },
-] as const;
+// 카테고리마다 포함하는 단원 목록. 코드 없는 SQL 개념 문제는 DB로 묶어
+// 전체 문항 수와 카테고리 합계가 어긋나지 않게 한다.
+const CATEGORIES: {
+  name: string;
+  desc: string;
+  units: readonly string[] | null;
+}[] = [
+  { name: "전체", desc: "모든 이론 문제", units: null },
+  { name: "DB", desc: "정규화·트랜잭션·SQL 개념", units: ["DB", "SQL"] },
+  { name: "네트워크/OS", desc: "프로토콜·운영체제", units: ["네트워크/OS"] },
+  { name: "SW 개발", desc: "테스트·개발 방법론", units: ["SW 개발"] },
+  { name: "SW 설계", desc: "디자인 패턴·UML·SOLID", units: ["SW 설계"] },
+  { name: "보안/신기술", desc: "암호화·신기술 용어", units: ["보안/신기술"] },
+];
+
+function inCategory(unit: string, categoryName: string) {
+  const category = CATEGORIES.find((c) => c.name === categoryName);
+  return !category?.units || category.units.includes(unit);
+}
 
 export default function TheoryPage() {
   const [examType] = useExamType();
@@ -27,7 +38,7 @@ export default function TheoryPage() {
       q.kind === "practical" &&
       !q.code &&
       (examType !== "sangi" || sangiDifficulty(q.difficulty)) &&
-      (cat === "전체" || q.unit === cat)
+      inCategory(q.unit, cat)
   );
 
   return (
@@ -43,7 +54,7 @@ export default function TheoryPage() {
             (q) =>
               q.kind === "practical" &&
               !q.code &&
-              (c.name === "전체" || q.unit === c.name)
+              inCategory(q.unit, c.name)
           ).length;
           const active = cat === c.name;
           return (

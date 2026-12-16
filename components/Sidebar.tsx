@@ -118,37 +118,60 @@ const BRAND: Record<Section, { suffix: string; home: string }> = {
   hub: { suffix: "", home: "/hub" },
 };
 
+// 현재 경로와 맞는 메뉴 중 가장 구체적인(긴) 경로 하나만 활성으로 본다.
+// 종목 전환 링크(/?exam=... 등)가 항상 함께 켜지거나, 상위 메뉴와 하위
+// 메뉴가 동시에 켜지는 것을 막는다.
+function activeHrefOf(pathname: string, hrefs: string[]): string | null {
+  let best: string | null = null;
+  let bestLength = -1;
+  for (const href of hrefs) {
+    const base = href.split("?")[0];
+    const matches =
+      base === "/"
+        ? pathname === "/"
+        : pathname === base || pathname.startsWith(`${base}/`);
+    if (matches && base.length > bestLength) {
+      best = href;
+      bestLength = base.length;
+    }
+  }
+  return best;
+}
+
 function Item({
   href,
   label,
   icon,
   exam,
   premium,
+  active,
 }: {
   href: string;
   label: string;
   icon: string;
   exam?: boolean;
   premium?: boolean;
+  active?: boolean;
 }) {
   const [examType] = useExamType();
-  const display = label;
-  const pathname = usePathname();
-  const active =
-    href === "/" || href === "/mock" || href === "/sanangi" || href === "/hub"
-      ? pathname === href
-      : pathname.startsWith(href.split("?")[0]);
+  void examType;
+  void exam;
   return (
     <Link
       href={href}
-      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-bold transition ${
+      title={label}
+      className={`flex items-center gap-2.5 rounded-2xl px-4 py-3 font-bold transition ${
+        premium ? "text-sm" : "text-[15px]"
+      } ${
         active ? "bg-goldsoft text-gold" : "text-muted hover:bg-card hover:text-ink"
       }`}
     >
-      <Icon d={icon} />
-      {display}
+      <span className="shrink-0">
+        <Icon d={icon} />
+      </span>
+      <span className="min-w-0 flex-1 truncate whitespace-nowrap">{label}</span>
       {premium && (
-        <span className="ml-auto inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-2 py-1 text-[10px] font-extrabold leading-none text-[#ffffff]">
+        <span className="ml-auto inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-1.5 py-1 text-[10px] font-extrabold leading-none text-[#ffffff]">
           Premium
         </span>
       )}
@@ -187,10 +210,29 @@ function ExamToggle() {
   );
 }
 
+const SUMMARY_HREFS = ["/summary/coding", "/summary/theory"];
+
 export default function Sidebar() {
   const pathname = usePathname();
   const section = sectionOf(pathname);
   const brand = BRAND[section];
+  const sectionHrefs =
+    section === "sanangi"
+      ? [
+          ...MENU_SANANGI_HOME,
+          ...MENU_SANANGI_WRITTEN,
+          ...MENU_SANANGI_PRACTICAL,
+          ...MENU_SANANGI_COMMON,
+        ].map((m) => m.href)
+      : section === "hub"
+        ? MENU_HUB.map((m) => m.href)
+        : [
+            ...MENU.map((m) => m.href),
+            ...SUMMARY_HREFS,
+            ...MENU2.map((m) => m.href),
+            ...MENU_EXAM_SWITCH.map((m) => m.href),
+          ];
+  const activeHref = activeHrefOf(pathname, sectionHrefs);
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
@@ -203,50 +245,50 @@ export default function Sidebar() {
         {section === "sanangi" ? (
           <nav className="flex flex-col gap-1 pb-2">
             {MENU_SANANGI_HOME.map((m) => (
-              <Item key={m.href} {...m} />
+              <Item key={m.href} {...m} active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               필기
             </p>
             {MENU_SANANGI_WRITTEN.map((m) => (
-              <Item key={m.href} {...m} />
+              <Item key={m.href} {...m} active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               실기
             </p>
             {MENU_SANANGI_PRACTICAL.map((m) => (
-              <Item key={m.href} {...m} />
+              <Item key={m.href} {...m} active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               공통
             </p>
             {MENU_SANANGI_COMMON.map((m) => (
-              <Item key={m.href} {...m} />
+              <Item key={m.href} {...m} active={activeHref === m.href} />
             ))}
           </nav>
         ) : section === "hub" ? (
           <nav className="flex flex-col gap-1 pb-2">
             {MENU_HUB.map((m) => (
-              <Item key={m.href} {...m} />
+              <Item key={m.href} {...m} active={activeHref === m.href} />
             ))}
           </nav>
         ) : (
         <>
         <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
-            <Item key={m.href} {...m} />
+            <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             필기
           </p>
           {MENU_WRITTEN.map((m) => (
-            <Item key={m.href} {...m} />
+            <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             실기
           </p>
           {MENU_PRACTICAL.map((m) => (
-            <Item key={m.href} {...m} />
+            <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             암기 요약
@@ -256,12 +298,14 @@ export default function Sidebar() {
             label="코딩 요약본 PDF"
             icon={ICONS.fileCode}
             premium
+            active={activeHref === "/summary/coding"}
           />
           <Item
             href="/summary/theory"
             label="이론 요약본 PDF"
             icon={ICONS.fileText}
             premium
+            active={activeHref === "/summary/theory"}
           />
         </nav>
         <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
@@ -269,13 +313,13 @@ export default function Sidebar() {
         </p>
         <nav className="mt-1 flex flex-col gap-1 pb-2">
           {MENU2.map((m) => (
-            <Item key={m.href} {...m} />
+            <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             종목
           </p>
           {MENU_EXAM_SWITCH.map((m) => (
-            <Item key={m.href} {...m} />
+            <Item key={m.href} {...m} active={activeHref === m.href} />
           ))}
         </nav>
         </>
@@ -389,7 +433,11 @@ function MobileNav() {
         : MOBILE_MAIN;
   const main = mainHrefs.map((href) => all.find((m) => m.href === href)!);
   const rest = all.filter((m) => !mainHrefs.includes(m.href));
-  const restActive = rest.some((m) => pathname.startsWith(m.href.split("?")[0]));
+  const activeHref = activeHrefOf(
+    pathname,
+    all.map((m) => m.href)
+  );
+  const restActive = rest.some((m) => m.href === activeHref);
   const itemCls = (active: boolean) =>
     `flex flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-bold ${
       active ? "bg-goldsoft text-gold" : "text-muted"
@@ -409,7 +457,7 @@ function MobileNav() {
 
             <div className="grid grid-cols-3 gap-2">
               {rest.map((m) => {
-                const active = pathname.startsWith(m.href.split("?")[0]);
+                const active = m.href === activeHref;
                 return (
                   <Link
                     key={m.href}
@@ -430,10 +478,7 @@ function MobileNav() {
       )}
       <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-bg2 px-2 py-2 md:hidden">
         {main.map((m) => {
-          const active =
-            m.href === "/" || m.href === "/sanangi" || m.href === "/hub"
-              ? pathname === m.href
-              : pathname.startsWith(m.href.split("?")[0]);
+          const active = m.href === activeHref;
           return (
             <Link
               key={m.href}
