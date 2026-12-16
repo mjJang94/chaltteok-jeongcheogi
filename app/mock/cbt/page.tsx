@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { QUESTIONS } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import ExamList from "@/components/ExamList";
@@ -17,6 +17,11 @@ export default function CbtPage() {
   const [subject, setSubject] = useState("all");
   const [round, setRound] = useState(0);
   const [seen, setSeen] = useState<string[]>([]);
+  // 업데이트 목록에서 특정 문제를 눌러 들어온 경우(?q=문제ID) 그 문제를 세트에 포함한다.
+  const [targetId, setTargetId] = useState<string | null>(null);
+  useEffect(() => {
+    setTargetId(new URLSearchParams(window.location.search).get("q"));
+  }, []);
 
   const pool = useMemo(() => {
     const base = sangi
@@ -33,14 +38,23 @@ export default function CbtPage() {
   const set = useMemo(() => {
     const unseen = pool.filter((q) => !seen.includes(q.id));
     const source = unseen.length >= SET_SIZE ? unseen : pool;
-    return [...source]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, SET_SIZE);
+    const shuffled = [...source].sort(() => Math.random() - 0.5);
+    const target =
+      round === 0 && targetId
+        ? WRITTEN.find((q) => q.id === targetId)
+        : undefined;
+    if (!target) return shuffled.slice(0, SET_SIZE);
+    const rest = shuffled.filter((q) => q.id !== target.id);
+    const picked = rest.slice(0, SET_SIZE - 1);
+    // 대상 문제가 맨 앞에 고정되지 않도록 세트 안 무작위 위치에 넣는다.
+    picked.splice(Math.floor(Math.random() * SET_SIZE), 0, target);
+    return picked;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pool, round]);
+  }, [pool, round, targetId]);
 
   function nextSet() {
     setSeen((prev) => Array.from(new Set([...prev, ...set.map((q) => q.id)])));
+    setTargetId(null);
     setRound(round + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }

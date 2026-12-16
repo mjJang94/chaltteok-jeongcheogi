@@ -30,7 +30,13 @@ export default function UpdatesPage() {
             {g.questions.map((q) => (
               <Link
                 key={q.id}
-                href={q.kind === "written" ? "/mock" : "/past/set"}
+                href={
+                  q.kind === "written"
+                    ? `/mock/cbt?q=${q.id}#q-${q.id}`
+                    : q.round
+                      ? `/past/set?round=${encodeURIComponent(q.round)}#q-${q.id}`
+                      : `/past/set#q-${q.id}`
+                }
                 className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card px-5 py-4 transition hover:border-gold"
               >
                 <span className="rounded-full bg-goldsoft px-2.5 py-1 text-xs font-bold text-gold">

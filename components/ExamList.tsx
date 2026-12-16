@@ -37,7 +37,32 @@ export default function ExamList({
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [timeUp, setTimeUp] = useState(false);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
   const restored = useRef(false);
+  const scrolledTo = useRef("");
+
+  // 앵커(#q-문제ID)로 들어오면 해당 문제 위치로 스크롤하고 잠시 강조한다.
+  // 문제 목록이 뒤늦게 바뀌는 화면(CBT 등)에서도 대상이 나타나면 스크롤한다.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash.startsWith("#q-")) return;
+    const targetId = decodeURIComponent(hash.slice(3));
+    if (!questions.some((q) => q.id === targetId)) return;
+    const key = `${hash}:${questions.map((q) => q.id).join(",")}`;
+    if (scrolledTo.current === key) return;
+    scrolledTo.current = key;
+    const t = setTimeout(() => {
+      document
+        .getElementById(`q-${targetId}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setHighlightId(targetId);
+    }, 80);
+    const clear = setTimeout(() => setHighlightId(null), 2800);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(clear);
+    };
+  }, [questions]);
   const progressKey =
     typeof window !== "undefined"
       ? `exam-progress:${window.location.pathname}:${questions.map((q) => q.id).join(",")}`
@@ -387,12 +412,15 @@ export default function ExamList({
               return (
                 <article
                   key={q.id}
-                  className={`min-w-0 rounded-3xl border bg-card p-4 sm:p-6 ${
-                    !isAnswered
-                      ? "border-line"
-                      : isCorrect
-                        ? "border-leaf/50"
-                        : "border-coral/50"
+                  id={`q-${q.id}`}
+                  className={`min-w-0 scroll-mt-40 rounded-3xl border bg-card p-4 transition-shadow sm:p-6 md:scroll-mt-32 ${
+                    highlightId === q.id
+                      ? "border-gold shadow-[0_0_0_3px_var(--color-goldsoft)]"
+                      : !isAnswered
+                        ? "border-line"
+                        : isCorrect
+                          ? "border-leaf/50"
+                          : "border-coral/50"
                   }`}
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-2">
