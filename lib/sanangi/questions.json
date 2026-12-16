@@ -4,21 +4,21 @@
   "dataset": "service",
   "rule": "publishable=true(필요 검증 전부 PASS)만 포함",
   "counts": {
-   "total": 139,
+   "total": 206,
    "byFormat": {
-    "written-mcq": 100,
-    "practical-written": 29,
-    "practical-task": 10
+    "written-mcq": 152,
+    "practical-written": 40,
+    "practical-task": 14
    },
    "writtenBySubject": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20
+    "1": 24,
+    "2": 24,
+    "3": 31,
+    "4": 36,
+    "5": 37
    }
   },
-  "sourceSha256": "904969024a20bf6f3f2af55e349bb74309922c1485b2cb3c908595aa56824101",
+  "sourceSha256": "f1e653506fb9f19b64d04259c60715ff4edb3f1c648dd3934e7b414a07c57c42",
   "note": "dataset-service.json에서 게시 가능 문항만 추리고 내부 검증 상세를 제외한 서비스용 사본. 재생성: scripts/build-sanangi-data.py"
  },
  "questions": [
@@ -4828,6 +4828,2630 @@
    "answerOptionId": "p5-14-b"
   },
   {
+   "id": "b5-01",
+   "subjectId": "san-construction",
+   "unit": "건설공사 특성분석",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "대통령령으로 정하는 건설공사의 발주자가 계획·설계·시공 단계에서 작성·제공하는 안전보건대장의 연결로 옳은 것은?",
+   "options": [
+    "계획단계 공사안전보건대장, 설계단계 기본안전보건대장, 시공단계 설계안전보건대장",
+    "계획·설계·시공 전 단계에서 기본안전보건대장 하나로 갈음한다",
+    "계획단계 설계안전보건대장, 설계단계 공사안전보건대장, 시공단계 기본안전보건대장",
+    "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장"
+   ],
+   "answer": 3,
+   "explanation": "법 제67조제1항은 계획단계 기본, 설계단계 설계, 시공단계 공사안전보건대장을 구분한다. 설계대장은 기본대장을 설계자에게 제공해 작성하게 하고, 공사대장은 설계대장을 최초 수급인에게 제공해 반영하게 한다.",
+   "format": "written-mcq",
+   "contentHash": "d1f7b2c164eb08359a8dc334b4158680f18d152923ff4db08062a9a0b62e81fa",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-01-c",
+     "text": "계획단계 공사안전보건대장, 설계단계 기본안전보건대장, 시공단계 설계안전보건대장",
+     "explanation": "공사대장은 시공단계의 대장이며 계획단계 대장이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-01-d",
+     "text": "계획·설계·시공 전 단계에서 기본안전보건대장 하나로 갈음한다",
+     "explanation": "단계마다 대장이 구분되며 하나로 갈음할 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-01-b",
+     "text": "계획단계 설계안전보건대장, 설계단계 공사안전보건대장, 시공단계 기본안전보건대장",
+     "explanation": "기본대장은 설계가 아닌 계획단계에서 작성한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-01-a",
+     "text": "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장",
+     "explanation": "정답. 단계별 대장 명칭과 순서가 법 제67조제1항과 일치한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-01-a",
+   "source": {
+    "name": "산업안전보건법 제67조제1항",
+    "article": "제67조제1항",
+    "url": "https://www.law.go.kr/lsInfoR.do?chrClsCd=010202&efYd=20260601&lsiSeq=283449"
+   }
+  },
+  {
+   "id": "b5-02",
+   "subjectId": "san-construction",
+   "unit": "건설공사 특성분석",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "건설공사발주자가 안전보건조정자를 두어야 하는 경우로 옳은 것은?",
+   "options": [
+    "같은 장소에서 행해지더라도 도급한 공사가 1건인 경우",
+    "2개 이상의 건설공사를 도급하고 그 공사가 같은 장소에서 행해지는 경우",
+    "건설공사가 1건이라도 공사금액이 크면 무조건 두는 경우",
+    "서로 다른 장소에서 행해지는 공사 2건을 도급한 경우"
+   ],
+   "answer": 1,
+   "explanation": "법 제68조제1항은 2개 이상의 건설공사를 도급한 발주자가 그 공사가 같은 장소에서 행해지는 경우 작업 혼재로 인한 재해를 예방하기 위해 안전보건조정자를 두도록 한다. 금액 등 세부 기준은 대통령령으로 정한다.",
+   "format": "written-mcq",
+   "contentHash": "e71ba65db36bd5aeedb3da67a7926d5d63e016f15a93e058036c1cc53247e213",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-02-c",
+     "text": "같은 장소에서 행해지더라도 도급한 공사가 1건인 경우",
+     "explanation": "도급 공사가 1건이면 혼재 조정 대상이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-02-a",
+     "text": "2개 이상의 건설공사를 도급하고 그 공사가 같은 장소에서 행해지는 경우",
+     "explanation": "정답. 공사 2건 이상 도급과 같은 장소라는 두 조건을 모두 갖췄다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-02-b",
+     "text": "건설공사가 1건이라도 공사금액이 크면 무조건 두는 경우",
+     "explanation": "금액만으로 정해지는 제도가 아니며 혼재 작업이 전제다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-02-d",
+     "text": "서로 다른 장소에서 행해지는 공사 2건을 도급한 경우",
+     "explanation": "장소가 다르면 작업 혼재가 생기지 않아 요건에 맞지 않는다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-02-a",
+   "source": {
+    "name": "산업안전보건법 제68조제1항",
+    "article": "제68조제1항",
+    "url": "https://www.law.go.kr/lsInfoR.do?chrClsCd=010202&efYd=20260601&lsiSeq=283449"
+   }
+  },
+  {
+   "id": "b5-03",
+   "subjectId": "san-construction",
+   "unit": "건설공사 특성분석",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "공사비를 줄이려는 발주자가 설계도서로 산정된 공사기간을 단축하고 위험성이 있는 공법으로 바꾸라고 요구했다. 법령상 판단으로 옳은 것은?",
+   "options": [
+    "발주자 요구이면 공사기간 단축과 공법 변경이 모두 허용된다",
+    "공법 변경은 금지되지만 공사기간 단축은 발주자 재량이다",
+    "공사기간 단축과 위험한 공법 사용·정당한 사유 없는 공법 변경은 모두 금지된다",
+    "공사기간 단축은 금지되지만 공사비를 줄이는 공법 변경은 허용된다"
+   ],
+   "answer": 2,
+   "explanation": "법 제69조는 설계도서 등에 따라 산정된 공사기간 단축을 금지하고, 공사비를 줄이기 위해 위험성이 있는 공법을 사용하거나 정당한 사유 없이 정해진 공법을 변경하는 것도 금지한다.",
+   "format": "written-mcq",
+   "contentHash": "777fede5ed7b139481ba39be95e01f3e61356e6e047cc8db91b0a555ca2bbf54",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b5-03-b",
+     "text": "발주자 요구이면 공사기간 단축과 공법 변경이 모두 허용된다",
+     "explanation": "발주자 요구가 금지 행위를 정당화하지 않는다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-03-d",
+     "text": "공법 변경은 금지되지만 공사기간 단축은 발주자 재량이다",
+     "explanation": "공사기간 단축도 명시적으로 금지된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-03-a",
+     "text": "공사기간 단축과 위험한 공법 사용·정당한 사유 없는 공법 변경은 모두 금지된다",
+     "explanation": "정답. 제69조제1항과 제2항의 금지 사항을 모두 반영했다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-03-c",
+     "text": "공사기간 단축은 금지되지만 공사비를 줄이는 공법 변경은 허용된다",
+     "explanation": "비용 절감 목적의 위험 공법 변경도 금지 대상이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-03-a",
+   "source": {
+    "name": "산업안전보건법 제69조제1항, 제69조제2항",
+    "article": "제69조제1항, 제69조제2항",
+    "url": "https://www.law.go.kr/lsInfoR.do?chrClsCd=010202&efYd=20260601&lsiSeq=283449"
+   }
+  },
+  {
+   "id": "b5-04",
+   "subjectId": "san-construction",
+   "unit": "건설공사 특성분석",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "다음 중 건설재해예방전문지도기관의 기술지도계약 체결 대상에 해당하는 공사는? (단, 각 공사는 시행령 제59조제1항 각 호의 제외 사유 중 공사기간 1개월 미만인 경우를 제외하고는 제외 사유가 없다)",
+   "options": [
+    "공사금액 90억원, 공사기간 6개월인 건축공사",
+    "공사금액 130억원, 공사기간 12개월이며 건축허가 대상이 아닌 건축공사",
+    "공사금액 50억원, 공사기간 3주인 건축공사",
+    "공사금액 8천만원, 공사기간 6개월이며 건축허가 대상이 아닌 공사"
+   ],
+   "answer": 0,
+   "explanation": "시행령 제59조제1항 대상은 공사금액 1억원 이상 120억원 미만(토목 150억원 미만)인 공사 또는 건축허가 대상 공사이며, 공사기간 1개월 미만 공사는 제외된다. 90억원·6개월 공사만 두 조건을 모두 만족한다.",
+   "format": "written-mcq",
+   "contentHash": "16f9bd988ec542e7c779bdc7832a363fc58c5a60a991689776f320357e87325d",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-04-a",
+     "text": "공사금액 90억원, 공사기간 6개월인 건축공사",
+     "explanation": "정답. 금액 구간 안에 있고 기간 제외 사유도 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-04-b",
+     "text": "공사금액 130억원, 공사기간 12개월이며 건축허가 대상이 아닌 건축공사",
+     "explanation": "120억원 이상이고 건축허가 대상도 아니어서 대상이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-04-c",
+     "text": "공사금액 50억원, 공사기간 3주인 건축공사",
+     "explanation": "금액은 구간 안이지만 공사기간 1개월 미만이라 제외된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-04-d",
+     "text": "공사금액 8천만원, 공사기간 6개월이며 건축허가 대상이 아닌 공사",
+     "explanation": "1억원 미만이고 건축허가 대상도 아니어서 대상이 아니다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-04-a",
+   "source": {
+    "name": "산업안전보건법 시행령 제59조제1항",
+    "article": "제59조제1항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "b5-05",
+   "subjectId": "san-construction",
+   "unit": "건설공사 특성분석",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "산업안전보건법상 '건설공사발주자'와 '건설공사도급인'의 구분으로 옳은 것은?",
+   "options": [
+    "발주자는 건설공사를 도급하되 시공을 주도하여 총괄·관리하지 않는 자이고, 도급인은 최초로 도급받은 수급인 등 시공을 주도해 총괄·관리하는 자를 포함한다",
+    "발주자는 시공을 주도하여 총괄·관리하는 자이고, 도급인은 도급만 하는 자이다",
+    "도급받은 건설공사를 다시 도급하는 자도 항상 발주자에 해당한다",
+    "발주자와 도급인은 같은 개념이라 구분할 필요가 없다"
+   ],
+   "answer": 0,
+   "explanation": "법 제2조제10호 발주자는 시공을 주도하여 총괄·관리하지 않는 도급자이며 다시 도급하는 자는 제외된다. 건설공사도급인은 최초 수급인 또는 시공을 주도해 총괄·관리하는 자를 말한다.",
+   "format": "written-mcq",
+   "contentHash": "7250072eb9ccb5501b32192a83dd86d2dc453a95e31a695b124e549c8f748c9b",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b5-05-a",
+     "text": "발주자는 건설공사를 도급하되 시공을 주도하여 총괄·관리하지 않는 자이고, 도급인은 최초로 도급받은 수급인 등 시공을 주도해 총괄·관리하는 자를 포함한다",
+     "explanation": "정답. 총괄·관리 여부를 기준으로 한 구분과 일치한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-05-b",
+     "text": "발주자는 시공을 주도하여 총괄·관리하는 자이고, 도급인은 도급만 하는 자이다",
+     "explanation": "두 개념의 설명이 서로 바뀌었다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-05-c",
+     "text": "도급받은 건설공사를 다시 도급하는 자도 항상 발주자에 해당한다",
+     "explanation": "다시 도급하는 자는 발주자에서 제외된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-05-d",
+     "text": "발주자와 도급인은 같은 개념이라 구분할 필요가 없다",
+     "explanation": "의무 주체가 달라 구분이 필요하다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-05-a",
+   "source": {
+    "name": "산업안전보건법 제2조제10호",
+    "article": "제2조제10호",
+    "url": "https://www.law.go.kr/lsInfoR.do?chrClsCd=010202&efYd=20260601&lsiSeq=283449"
+   }
+  },
+  {
+   "id": "b5-06",
+   "subjectId": "san-construction",
+   "unit": "건설공사 위험성 파악·결정",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "다음 중 건설공사 유해위험방지계획서 제출 대상에 해당하는 것은?",
+   "options": [
+    "최대 지간길이 30미터인 다리의 건설공사",
+    "깊이 5미터인 굴착공사",
+    "지상높이 20미터인 건축물의 건설공사",
+    "깊이 10미터 이상인 굴착공사"
+   ],
+   "answer": 3,
+   "explanation": "시행령 제42조제3항은 깊이 10미터 이상 굴착공사, 지상높이 31미터 이상 건축물, 최대 지간길이 50미터 이상 다리 등을 대상으로 한다.",
+   "format": "written-mcq",
+   "contentHash": "0acbe0811da197e5afab142628fba9c5974575df550d1cd5c5850dc77d42a5a6",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-06-d",
+     "text": "최대 지간길이 30미터인 다리의 건설공사",
+     "explanation": "기준 지간길이 50미터에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-06-b",
+     "text": "깊이 5미터인 굴착공사",
+     "explanation": "기준 깊이 10미터에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-06-c",
+     "text": "지상높이 20미터인 건축물의 건설공사",
+     "explanation": "기준 높이 31미터에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-06-a",
+     "text": "깊이 10미터 이상인 굴착공사",
+     "explanation": "정답. 깊이 10미터 이상 굴착공사는 명시된 대상이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-06-a",
+   "source": {
+    "name": "산업안전보건법 시행령 제42조제3항",
+    "article": "제42조제3항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "b5-07",
+   "subjectId": "san-construction",
+   "unit": "건설공사 위험성 파악·결정",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "건설공사 유해위험방지계획서의 제출 시기로 옳은 것은? (단, 자체심사 대상이 아닌 경우이다)",
+   "options": [
+    "착공 후 15일 이내에 공단에 제출한다",
+    "해당 작업 시작 15일 전까지 공단에 제출한다",
+    "해당 공사의 착공 전날까지 공단에 제출한다",
+    "공사 완료 후 15일 이내에 공단에 제출한다"
+   ],
+   "answer": 2,
+   "explanation": "시행규칙 제42조제3항은 건설공사 계획서를 착공 전날까지 제출하도록 한다. 작업 시작 15일 전은 제조업 등 제1호·제2호 대상의 기준이라 혼동하기 쉽다.",
+   "format": "written-mcq",
+   "contentHash": "19ff169a7cabc7e11c3986560eff035c53229fc71866d50cccbf05f33d572254",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-07-c",
+     "text": "착공 후 15일 이내에 공단에 제출한다",
+     "explanation": "착공 후 제출은 심사 취지에 맞지 않는다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-07-b",
+     "text": "해당 작업 시작 15일 전까지 공단에 제출한다",
+     "explanation": "15일 전은 제조업 등 다른 대상의 기준이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-07-a",
+     "text": "해당 공사의 착공 전날까지 공단에 제출한다",
+     "explanation": "정답. 건설공사는 착공 전날까지가 기준이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-07-d",
+     "text": "공사 완료 후 15일 이내에 공단에 제출한다",
+     "explanation": "완료 후 제출은 계획서 제도의 목적과 맞지 않는다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-07-a",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제42조제3항",
+    "article": "제42조제3항",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "b5-08",
+   "subjectId": "san-construction",
+   "unit": "건설공사 위험성 파악·결정",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "표의 공사 중 유해위험방지계획서 제출 대상인 것만 고른 것은?\n[표] A: 지상높이 31m 건축물 건설 / B: 연면적 29,000㎡ 건축물 건설 / C: 최대 지간길이 49m 다리 건설 / D: 깊이 9m 굴착공사",
+   "options": [
+    "A와 C가 해당한다",
+    "A, B, C, D 모두 해당한다",
+    "A만 해당한다",
+    "A와 B가 해당한다"
+   ],
+   "answer": 2,
+   "explanation": "기준은 높이 31m 이상, 연면적 3만㎡ 이상, 지간 50m 이상, 굴착 깊이 10m 이상이다. 표에서는 A만 기준에 도달하고 나머지는 모두 기준 바로 아래 값이다.",
+   "format": "written-mcq",
+   "contentHash": "08b0cc9133ed9a5065ab85c6e7dd9cdebe0e17f291590b0b71c6024c11b87353",
+   "type": "도표",
+   "optionsDetail": [
+    {
+     "id": "b5-08-c",
+     "text": "A와 C가 해당한다",
+     "explanation": "C는 50m 기준에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-08-d",
+     "text": "A, B, C, D 모두 해당한다",
+     "explanation": "B·C·D는 모두 기준 미달이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-08-a",
+     "text": "A만 해당한다",
+     "explanation": "정답. A만 31m 기준에 도달한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-08-b",
+     "text": "A와 B가 해당한다",
+     "explanation": "B는 3만㎡ 기준에 미치지 못한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-08-a",
+   "source": {
+    "name": "산업안전보건법 시행령 제42조제3항",
+    "article": "제42조제3항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "b5-09",
+   "subjectId": "san-construction",
+   "unit": "건설공사 위험성 파악·결정",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "현행 산업안전보건법 시행규칙상 위험성평가 실시 시기로 옳은 것은?",
+   "options": [
+    "정기평가는 최초평가 후 3년마다 실시한다",
+    "최초평가는 사업 개시일부터 1개월이 되는 날까지 착수하면 된다",
+    "최초평가는 해당 사업장에서 최초로 작업을 시작하기 전까지 실시한다",
+    "수시평가는 산업재해가 발생한 경우에만 실시한다"
+   ],
+   "answer": 2,
+   "explanation": "시행규칙 제37조제2항(2026-05-29 전문개정)은 최초평가를 최초로 작업을 시작하기 전까지, 정기평가를 다음 연도부터 매년 1회 이상, 수시평가를 추가 유해·위험요인 발생 우려나 중대산업사고·산업재해 발생 시 관련 작업 시작 전까지로 정한다.",
+   "format": "written-mcq",
+   "contentHash": "37e414a0e131465b35001d0640b13cc1faccef95c531672535c81fb6dff45864",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-09-c",
+     "text": "정기평가는 최초평가 후 3년마다 실시한다",
+     "explanation": "정기평가는 매년 1회 이상이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-09-b",
+     "text": "최초평가는 사업 개시일부터 1개월이 되는 날까지 착수하면 된다",
+     "explanation": "과거 고시 기준의 착수 시점으로 현행 규칙과 다르다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-09-a",
+     "text": "최초평가는 해당 사업장에서 최초로 작업을 시작하기 전까지 실시한다",
+     "explanation": "정답. 현행 시행규칙의 최초평가 시기이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-09-d",
+     "text": "수시평가는 산업재해가 발생한 경우에만 실시한다",
+     "explanation": "추가 위험요인 발생 우려도 수시평가 사유이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-09-a",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제37조제2항",
+    "article": "제37조제2항",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "b5-10",
+   "subjectId": "san-construction",
+   "unit": "건설공사 위험성 파악·결정",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "건설현장에서 새로운 공법을 도입했고, 이후 산업재해가 발생해 같은 작업을 재개하려 한다. 위험성평가 조치로 옳은 것은?",
+   "options": [
+    "새 공법 도입은 정기평가 때 함께 보면 되고 재해 후에만 수시평가한다",
+    "재해가 발생했으므로 평가 없이 작업을 재개하고 정기평가에서 다룬다",
+    "최초평가를 이미 했으므로 이후에는 평가가 필요 없다",
+    "새 공법 도입과 재해 발생 모두 관련 작업을 시작하기 전에 수시평가를 실시한다"
+   ],
+   "answer": 3,
+   "explanation": "시행규칙 제37조제2항제3호 수시평가는 기존 평가에서 파악되지 않은 추가 유해·위험요인이 발생할 우려가 있거나 산업재해가 발생한 경우 관련 작업을 시작하기 전까지 실시한다. 새 공법 도입은 추가 위험요인 사유에 해당한다.",
+   "format": "written-mcq",
+   "contentHash": "e474bee734883d95c4958e449543a385ac45b4f18949bc46c94a2fe2d56adb80",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b5-10-b",
+     "text": "새 공법 도입은 정기평가 때 함께 보면 되고 재해 후에만 수시평가한다",
+     "explanation": "새 공법의 위험요인은 작업 전에 평가해야 한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-10-c",
+     "text": "재해가 발생했으므로 평가 없이 작업을 재개하고 정기평가에서 다룬다",
+     "explanation": "재해 후 재개 전 평가가 필요하므로 옳지 않다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-10-d",
+     "text": "최초평가를 이미 했으므로 이후에는 평가가 필요 없다",
+     "explanation": "정기·수시평가가 계속 요구된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-10-a",
+     "text": "새 공법 도입과 재해 발생 모두 관련 작업을 시작하기 전에 수시평가를 실시한다",
+     "explanation": "정답. 두 사유 모두 작업 시작 전 수시평가 대상이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-10-a",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제37조제2항",
+    "article": "제37조제2항",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "b5-11",
+   "subjectId": "san-construction",
+   "unit": "건설업 산업안전보건관리비 관리",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "건설업 산업안전보건관리비 계상 기준에 대한 설명으로 옳은 것은?",
+   "options": [
+    "총공사금액 1억원 이상인 건설공사에만 적용되고, 대상액은 총공사금액 전액이다",
+    "대상액에는 간접노무비와 이윤까지 모두 포함한다",
+    "총공사금액 2천만원 이상인 건설공사에 적용되고, 대상액은 직접재료비·간접재료비·직접노무비의 합계이다",
+    "대상액이 분명하지 않으면 총공사금액의 10분의 5를 대상액으로 본다"
+   ],
+   "answer": 2,
+   "explanation": "고시 제3조 적용 대상은 총공사금액 2천만원 이상 건설공사이고, 제2조 대상액은 직접·간접재료비와 직접노무비 합계이며, 분명하지 않으면 총공사금액의 10분의 7로 본다.",
+   "format": "written-mcq",
+   "contentHash": "de32240222b1b161f74cc6870a5f19bd48c77f0bf0cd4c089dbb3815c8ace1cd",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-11-b",
+     "text": "총공사금액 1억원 이상인 건설공사에만 적용되고, 대상액은 총공사금액 전액이다",
+     "explanation": "적용 기준은 2천만원 이상이며 대상액은 총공사금액 전액이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-11-c",
+     "text": "대상액에는 간접노무비와 이윤까지 모두 포함한다",
+     "explanation": "간접노무비·이윤은 대상액에 포함되지 않는다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-11-a",
+     "text": "총공사금액 2천만원 이상인 건설공사에 적용되고, 대상액은 직접재료비·간접재료비·직접노무비의 합계이다",
+     "explanation": "정답. 적용 금액과 대상액 구성이 고시와 일치한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-11-d",
+     "text": "대상액이 분명하지 않으면 총공사금액의 10분의 5를 대상액으로 본다",
+     "explanation": "불분명한 경우의 비율은 10분의 7이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-11-a",
+   "source": {
+    "name": "고용노동부고시 제2025-11호 건설업 산업안전보건관리비 계상 및 사용기준 제2조, 제3조, 제4조",
+    "article": "제2조, 제3조, 제4조",
+    "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2679799&mode=2&ofiClsCd=350101"
+   }
+  },
+  {
+   "id": "b5-12",
+   "subjectId": "san-construction",
+   "unit": "건설업 산업안전보건관리비 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "건축공사의 대상액이 4억원이다. 고시 별표 1의 건축공사 대상액 5억원 미만 요율이 3.11%일 때 산업안전보건관리비 계상액은? (단, 발주자 제공 재료는 없다)",
+   "options": [
+    "15,550,000원",
+    "9,120,000원",
+    "12,440,000원",
+    "1,244,000원"
+   ],
+   "answer": 2,
+   "explanation": "공식: 계상액 = 대상액 × 요율(5억원 미만 구간은 기초액 없음). 대입: 400,000,000원 × 0.0311 = 12,440,000원. 흔한 실수는 5억~50억 구간 요율 2.28%를 쓰는 것이다.",
+   "format": "written-mcq",
+   "contentHash": "3da6e59646ccc30bf78aea13ef2d5bf0866053e7f07487a2d0014a3753bc1de8",
+   "type": "계산",
+   "optionsDetail": [
+    {
+     "id": "b5-12-c",
+     "text": "15,550,000원",
+     "explanation": "토목공사 5억 미만 요율 수준을 적용한 값에 가깝다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-12-b",
+     "text": "9,120,000원",
+     "explanation": "2.28% 구간 요율을 잘못 적용한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-12-a",
+     "text": "12,440,000원",
+     "explanation": "정답. 4억원에 3.11%를 곱한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-12-d",
+     "text": "1,244,000원",
+     "explanation": "소수점 위치를 한 자리 잘못 옮긴 값이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-12-a",
+   "source": {
+    "name": "고용노동부고시 제2025-11호 건설업 산업안전보건관리비 계상 및 사용기준 제4조, 별표 1",
+    "article": "제4조, 별표 1",
+    "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2679799&mode=2&ofiClsCd=350101"
+   }
+  },
+  {
+   "id": "b5-13",
+   "subjectId": "san-construction",
+   "unit": "건설업 산업안전보건관리비 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "토목공사의 대상액이 10억원이다. 고시 별표 1의 토목공사 5억원 이상 50억원 미만 요율이 2.53%, 기초액이 3,300,000원일 때 계상액은? (단, 발주자 제공 재료는 없다)",
+   "options": [
+    "25,300,000원",
+    "31,500,000원",
+    "26,000,000원",
+    "28,600,000원"
+   ],
+   "answer": 3,
+   "explanation": "공식: 계상액 = 대상액 × 요율 + 기초액(5억~50억 구간). 대입: 1,000,000,000 × 0.0253 + 3,300,000 = 28,600,000원. 기초액 누락이 대표적 실수다.",
+   "format": "written-mcq",
+   "contentHash": "9017bd11d8648d37db422ef4d35f76e78a97b0320ef4003e6fabdc1b10c82ee1",
+   "type": "계산",
+   "optionsDetail": [
+    {
+     "id": "b5-13-b",
+     "text": "25,300,000원",
+     "explanation": "기초액을 누락한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-13-c",
+     "text": "31,500,000원",
+     "explanation": "5억원 미만 요율 3.15%를 적용한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-13-d",
+     "text": "26,000,000원",
+     "explanation": "50억원 이상 요율 2.60%를 적용한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-13-a",
+     "text": "28,600,000원",
+     "explanation": "정답. 요율 적용액에 기초액을 더한 값이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-13-a",
+   "source": {
+    "name": "고용노동부고시 제2025-11호 건설업 산업안전보건관리비 계상 및 사용기준 제4조, 별표 1",
+    "article": "제4조, 별표 1",
+    "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2679799&mode=2&ofiClsCd=350101"
+   }
+  },
+  {
+   "id": "b5-14",
+   "subjectId": "san-construction",
+   "unit": "건설업 산업안전보건관리비 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "표는 고시 별표 3의 기성공정률별 산업안전보건관리비 사용기준이다. 기성공정률이 80%인 현장의 판단으로 옳은 것은?\n[표] 공정률 50% 이상 70% 미만: 사용기준 50% 이상 / 70% 이상 90% 미만: 70% 이상 / 90% 이상: 90% 이상",
+   "options": [
+    "계상액의 50% 이상만 사용하면 되는 구간이다",
+    "계상액의 70% 이상을 사용했어야 하는 구간이다",
+    "계상액의 90% 이상을 사용했어야 하는 구간이다",
+    "공정률과 무관하게 공사 종료 시에만 사용하면 된다"
+   ],
+   "answer": 1,
+   "explanation": "공정률 80%는 70% 이상 90% 미만 구간이라 사용기준은 계상액의 70% 이상이다. 고시 제7조제3항과 별표 3이 진척에 따른 사용 속도를 정한다.",
+   "format": "written-mcq",
+   "contentHash": "faa356e16c4eb0b9a5cd1beeaad1028158552848934dff569d3e612c1e07c175",
+   "type": "도표",
+   "optionsDetail": [
+    {
+     "id": "b5-14-b",
+     "text": "계상액의 50% 이상만 사용하면 되는 구간이다",
+     "explanation": "50% 기준은 공정률 50~70% 구간의 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-14-a",
+     "text": "계상액의 70% 이상을 사용했어야 하는 구간이다",
+     "explanation": "정답. 80%가 속한 구간의 사용기준이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-14-c",
+     "text": "계상액의 90% 이상을 사용했어야 하는 구간이다",
+     "explanation": "90% 기준은 공정률 90% 이상 구간의 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-14-d",
+     "text": "공정률과 무관하게 공사 종료 시에만 사용하면 된다",
+     "explanation": "진척에 따른 사용기준을 준수해야 한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-14-a",
+   "source": {
+    "name": "고용노동부고시 제2025-11호 건설업 산업안전보건관리비 계상 및 사용기준 제7조제3항, 별표 3",
+    "article": "제7조제3항, 별표 3",
+    "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2679799&mode=2&ofiClsCd=350101"
+   }
+  },
+  {
+   "id": "b4-01",
+   "subjectId": "san-elec-chem",
+   "unit": "화공안전 비상조치계획·대응",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "공정안전보고서에 포함되어야 하는 사항으로 옳은 조합은?",
+   "options": [
+    "공정안전자료, 공정위험성 평가서, 안전운전계획, 비상조치계획",
+    "공정안전자료, 안전보건관리규정, 비상조치계획, 산업재해조사표",
+    "비상조치계획, 유해위험방지계획서, 안전보건대장, 기술지도 계약서",
+    "공정위험성 평가서, 작업환경측정 결과, 안전운전계획, 건강진단 결과"
+   ],
+   "answer": 0,
+   "explanation": "시행령 제44조제1항은 공정안전자료, 공정위험성 평가서, 안전운전계획, 비상조치계획 등을 공정안전보고서 내용으로 정한다.",
+   "format": "written-mcq",
+   "contentHash": "8128e407c954b719923e1b638da16c3f86e68aef89cecfd9671b1a99e3a99ecd",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-01-a",
+     "text": "공정안전자료, 공정위험성 평가서, 안전운전계획, 비상조치계획",
+     "explanation": "정답. 시행령 제44조제1항의 네 가지 사항이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-01-b",
+     "text": "공정안전자료, 안전보건관리규정, 비상조치계획, 산업재해조사표",
+     "explanation": "산업재해조사표는 공정안전보고서 구성 사항이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-01-d",
+     "text": "비상조치계획, 유해위험방지계획서, 안전보건대장, 기술지도 계약서",
+     "explanation": "안전보건대장은 건설공사 제도이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-01-c",
+     "text": "공정위험성 평가서, 작업환경측정 결과, 안전운전계획, 건강진단 결과",
+     "explanation": "건강진단 결과는 구성 사항이 아니다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-01-a",
+   "source": {
+    "name": "산업안전보건법 시행령 제44조제1항",
+    "article": "제44조제1항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "b4-02",
+   "subjectId": "san-elec-chem",
+   "unit": "화공안전 비상조치계획·대응",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "유해하거나 위험한 설비를 설치하려는 사업주의 공정안전보고서 제출 시기로 옳은 것은?",
+   "options": [
+    "설비를 가동한 후 30일 이내에 공단에 제출한다",
+    "작업 시작 15일 전까지 공단에 제출한다",
+    "설치공사의 착공일 30일 전까지 공단에 제출한다",
+    "설치공사의 착공 전날까지 공단에 제출한다"
+   ],
+   "answer": 2,
+   "explanation": "시행규칙 제51조는 착공일 30일 전까지 공정안전보고서 2부를 공단에 제출하도록 한다. 착공 전날은 건설공사 유해위험방지계획서, 15일 전은 제조업 유해위험방지계획서 기준이다.",
+   "format": "written-mcq",
+   "contentHash": "231701bdca5f862e7febee76530244d3e51a00b139375ab8641fb810810be75c",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-02-c",
+     "text": "설비를 가동한 후 30일 이내에 공단에 제출한다",
+     "explanation": "적합 통보 전에는 관련 설비를 가동할 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-02-d",
+     "text": "작업 시작 15일 전까지 공단에 제출한다",
+     "explanation": "제조업 유해위험방지계획서의 기준이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-02-a",
+     "text": "설치공사의 착공일 30일 전까지 공단에 제출한다",
+     "explanation": "정답. 공정안전보고서의 제출 기한이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-02-b",
+     "text": "설치공사의 착공 전날까지 공단에 제출한다",
+     "explanation": "건설공사 유해위험방지계획서의 기준이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-02-a",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제51조",
+    "article": "제51조",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "b4-03",
+   "subjectId": "san-elec-chem",
+   "unit": "화공안전 비상조치계획·대응",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "인화성 액체 저장탱크 배관에서 누출이 발견되어 증기가 확산되고 있다. 비상조치로 가장 적절한 것은?",
+   "options": [
+    "환기 없이 용접으로 누출 부위를 즉시 보수한다",
+    "누출이 멈출 때까지 정상 운전을 계속하며 관찰만 한다",
+    "원재료 공급을 긴급차단하고 점화원을 제거하며 근로자를 대피·경보한다",
+    "누출 부위를 확인하기 위해 방폭구조가 아닌 손전등을 들고 접근한다"
+   ],
+   "answer": 2,
+   "explanation": "특수화학설비는 이상 상태 시 원재료 공급 긴급차단, 제품 방출, 불활성가스 주입·냉각수 공급 장치를 갖추어야 하며(규칙 제275조), 누출 시에는 점화원 제거와 대피가 우선이다.",
+   "format": "written-mcq",
+   "contentHash": "e5b4fc49ca65521c40bc2daccec413a23b4a5e4b87e5ceb4264e438420713fd6",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b4-03-c",
+     "text": "환기 없이 용접으로 누출 부위를 즉시 보수한다",
+     "explanation": "화기 작업은 폭발 위험을 키운다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-03-d",
+     "text": "누출이 멈출 때까지 정상 운전을 계속하며 관찰만 한다",
+     "explanation": "확산을 방치하면 화재·폭발로 이어질 수 있다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-03-a",
+     "text": "원재료 공급을 긴급차단하고 점화원을 제거하며 근로자를 대피·경보한다",
+     "explanation": "정답. 긴급차단·점화원 제거·대피를 함께 실시하는 조치이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-03-b",
+     "text": "누출 부위를 확인하기 위해 방폭구조가 아닌 손전등을 들고 접근한다",
+     "explanation": "비방폭 기기는 점화원이 될 수 있다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-03-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제275조제1항",
+    "article": "제275조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-04",
+   "subjectId": "san-elec-chem",
+   "unit": "화공안전 비상조치계획·대응",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "다음 중 공정안전보고서 제출 대상인 유해하거나 위험한 설비에 해당하는 사업은?",
+   "options": [
+    "사업장 내 직접 사용하기 위한 난방용 연료 저장설비",
+    "도매·소매시설의 저장설비",
+    "원유 정제처리업 사업장의 보유설비",
+    "액화석유가스 충전·저장시설"
+   ],
+   "answer": 2,
+   "explanation": "시행령 제43조제1항은 원유 정제처리업 등 7개 사업의 보유설비를 대상으로 하고, 제2항은 도매·소매시설, 난방용 연료 설비, LPG 충전·저장시설 등을 대상에서 제외한다.",
+   "format": "written-mcq",
+   "contentHash": "bd8f99b80fb7fd6475c1cc6d96b4e64425535da951a865d1c6b5e11c077c07f7",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-04-c",
+     "text": "사업장 내 직접 사용하기 위한 난방용 연료 저장설비",
+     "explanation": "제2항의 제외 설비이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-04-b",
+     "text": "도매·소매시설의 저장설비",
+     "explanation": "제2항의 제외 설비이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-04-a",
+     "text": "원유 정제처리업 사업장의 보유설비",
+     "explanation": "정답. 제43조제1항제1호에 명시된 사업이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-04-d",
+     "text": "액화석유가스 충전·저장시설",
+     "explanation": "제2항의 제외 설비이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-04-a",
+   "source": {
+    "name": "산업안전보건법 시행령 제43조제1항, 제43조제2항",
+    "article": "제43조제1항, 제43조제2항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "b4-05",
+   "subjectId": "san-elec-chem",
+   "unit": "화공 안전운전·점검",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "특수화학설비에 내부 이상 상태를 조기에 파악하기 위해 설치하는 계측장치의 예로 옳은 것은?",
+   "options": [
+    "온도계·유량계·압력계",
+    "습구온도계·흑구온도계·건구온도계",
+    "풍속계·조도계·소음계",
+    "전류계·전압계·저항계"
+   ],
+   "answer": 0,
+   "explanation": "규칙 제273조는 특수화학설비에 온도계·유량계·압력계 등의 계측장치를 설치하도록 한다. 나머지는 작업환경·전기 측정 기기이다.",
+   "format": "written-mcq",
+   "contentHash": "6dd59dcaceb8844a1fe102b3805df9c20d30a60eec1410e5ad0c2550ef7013af",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-05-a",
+     "text": "온도계·유량계·압력계",
+     "explanation": "정답. 규칙 제273조에 열거된 계측장치이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-05-c",
+     "text": "습구온도계·흑구온도계·건구온도계",
+     "explanation": "WBGT 측정 기기의 조합이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-05-b",
+     "text": "풍속계·조도계·소음계",
+     "explanation": "작업환경 측정 기기의 조합이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-05-d",
+     "text": "전류계·전압계·저항계",
+     "explanation": "전기 측정 기기의 조합이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-05-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제273조",
+    "article": "제273조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-06",
+   "subjectId": "san-elec-chem",
+   "unit": "화공 안전운전·점검",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "특수화학설비에 자동경보장치를 설치하는 것이 곤란한 경우의 조치로 옳은 것은?",
+   "options": [
+    "근로자에게 보호구만 지급하고 운전을 계속한다",
+    "감시인을 두고 운전 중 설비를 감시하도록 한다",
+    "설비 운전을 영구히 중단해야만 한다",
+    "경보장치 없이 운전하되 월 1회 점검으로 갈음한다"
+   ],
+   "answer": 1,
+   "explanation": "규칙 제274조는 자동경보장치 설치가 곤란한 경우 감시인을 두고 운전 중 설비를 감시하는 등의 조치를 하도록 한다.",
+   "format": "written-mcq",
+   "contentHash": "24386eac37442cf92bf5b5b79efea0f0310cda3392a72aaa16b3de856e0978bc",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-06-d",
+     "text": "근로자에게 보호구만 지급하고 운전을 계속한다",
+     "explanation": "보호구 지급은 이상 상태 조기 파악 조치가 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-06-a",
+     "text": "감시인을 두고 운전 중 설비를 감시하도록 한다",
+     "explanation": "정답. 규칙 제274조 단서의 대체 조치이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-06-c",
+     "text": "설비 운전을 영구히 중단해야만 한다",
+     "explanation": "감시인 배치라는 대체 조치가 허용된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-06-b",
+     "text": "경보장치 없이 운전하되 월 1회 점검으로 갈음한다",
+     "explanation": "감시 없는 운전은 조문 취지에 맞지 않는다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-06-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제274조",
+    "article": "제274조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-07",
+   "subjectId": "san-elec-chem",
+   "unit": "화공 안전운전·점검",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "화학설비 및 그 부속설비를 사용하기 전에 안전검사내용을 점검해야 하는 경우로 옳은 것은?",
+   "options": [
+    "점검 후 1주일 동안 정상 운전한 경우",
+    "담당자가 교대된 경우",
+    "매일 같은 조건으로 계속 사용하는 경우",
+    "계속하여 1개월 이상 사용하지 아니한 후 다시 사용하는 경우"
+   ],
+   "answer": 3,
+   "explanation": "규칙 제277조제1항은 처음 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우 사용 전 점검을 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "643685520c88a653e3f05338a69bc164e9240a4f3ef972a7d031df93552d2f87",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-07-c",
+     "text": "점검 후 1주일 동안 정상 운전한 경우",
+     "explanation": "정상 운전 중 교대·경과만으로는 사유가 되지 않는다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-07-d",
+     "text": "담당자가 교대된 경우",
+     "explanation": "담당자 교대는 열거된 사유가 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-07-b",
+     "text": "매일 같은 조건으로 계속 사용하는 경우",
+     "explanation": "계속 사용 중에는 이 조항의 사용 전 점검 사유가 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-07-a",
+     "text": "계속하여 1개월 이상 사용하지 아니한 후 다시 사용하는 경우",
+     "explanation": "정답. 제277조제1항제3호에 해당한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-07-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제277조제1항",
+    "article": "제277조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-08",
+   "subjectId": "san-elec-chem",
+   "unit": "화공 안전운전·점검",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "화학설비의 사용 원재료 종류를 바꾸려 한다. 사용 전에 점검해야 할 사항으로 옳은 조합은?",
+   "options": [
+    "원재료가 바뀌어도 같은 설비이므로 점검 없이 사용할 수 있다",
+    "설비 내부 폭발·화재 우려 물질 유무, 안전밸브·긴급차단장치 등 방호장치 기능, 냉각·가열·교반·압축·계측·제어장치 기능",
+    "안전밸브 기능만 확인하면 되고 내부 물질은 확인할 필요가 없다",
+    "설비 외관 도장 상태, 작업자 출근 현황, 제품 출하 일정"
+   ],
+   "answer": 1,
+   "explanation": "규칙 제277조제2항은 용도 변경(원재료 종류 변경 포함) 시 내부 폭발·화재 우려 물질, 방호장치 기능, 냉각·가열·교반·압축·계측·제어장치 기능을 점검하도록 한다.",
+   "format": "written-mcq",
+   "contentHash": "4db7afef1c93db2d711fc683af65be552e865d5646df049b2e91e543152da386",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b4-08-d",
+     "text": "원재료가 바뀌어도 같은 설비이므로 점검 없이 사용할 수 있다",
+     "explanation": "용도 변경은 명시된 점검 사유이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-08-a",
+     "text": "설비 내부 폭발·화재 우려 물질 유무, 안전밸브·긴급차단장치 등 방호장치 기능, 냉각·가열·교반·압축·계측·제어장치 기능",
+     "explanation": "정답. 제277조제2항의 세 가지 점검 사항이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-08-c",
+     "text": "안전밸브 기능만 확인하면 되고 내부 물질은 확인할 필요가 없다",
+     "explanation": "내부 물질 확인도 필수 점검 사항이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-08-b",
+     "text": "설비 외관 도장 상태, 작업자 출근 현황, 제품 출하 일정",
+     "explanation": "안전과 무관한 사항의 조합이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-08-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제277조제2항",
+    "article": "제277조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-09",
+   "subjectId": "san-elec-chem",
+   "unit": "화공 안전운전·점검",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "표는 화학설비 개조·수리 후 사용 전 점검 결과이다. 조치로 옳은 것은?\n[표] 안전밸브: 정상 / 긴급차단장치: 작동 불량 / 계측장치: 정상 / 냉각장치: 정상",
+   "options": [
+    "계측장치가 정상이면 긴급차단장치 기능을 대신할 수 있다",
+    "긴급차단장치를 보수·유지하여 안전하고 정확하게 조작할 수 있는 상태로 만든 뒤 사용한다",
+    "나머지가 정상이므로 긴급차단장치 불량 상태로 운전한다",
+    "긴급차단장치는 비상시에만 쓰므로 점검 대상이 아니다"
+   ],
+   "answer": 1,
+   "explanation": "규칙 제275조제2항은 긴급차단장치 등이 안전하고 정확하게 조작될 수 있도록 보수·유지되어야 한다고 정한다. 불량 상태 운전은 허용되지 않는다.",
+   "format": "written-mcq",
+   "contentHash": "1f14fbbd099992050c9e80eaf13dd65f21ea7b1c729e5ddc19c1800afb511be9",
+   "type": "도표",
+   "optionsDetail": [
+    {
+     "id": "b4-09-d",
+     "text": "계측장치가 정상이면 긴급차단장치 기능을 대신할 수 있다",
+     "explanation": "계측과 차단은 기능이 달라 대신할 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-09-a",
+     "text": "긴급차단장치를 보수·유지하여 안전하고 정확하게 조작할 수 있는 상태로 만든 뒤 사용한다",
+     "explanation": "정답. 장치의 보수·유지 의무를 반영한 조치이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-09-b",
+     "text": "나머지가 정상이므로 긴급차단장치 불량 상태로 운전한다",
+     "explanation": "방호장치 불량 상태 운전은 위험하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-09-c",
+     "text": "긴급차단장치는 비상시에만 쓰므로 점검 대상이 아니다",
+     "explanation": "긴급차단장치는 사용 전 점검 대상이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-09-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제275조제2항",
+    "article": "제275조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b3-01",
+   "subjectId": "san-machine",
+   "unit": "기계분야 산업재해 조사 및 관리",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "연간 총근로시간이 500,000시간인 사업장에서 재해가 6건 발생하였다. 도수율은? (단, 도수율은 근로시간 100만 시간당 재해건수이다)",
+   "options": [
+    "0.012",
+    "1.2",
+    "12.0",
+    "120"
+   ],
+   "answer": 2,
+   "explanation": "공식: 도수율 = 재해건수 ÷ 총근로시간 × 1,000,000. 대입: 6 ÷ 500,000 × 1,000,000 = 12.0. 단위 환산 배수를 빠뜨리거나 자릿수를 틀리는 실수가 잦다.",
+   "format": "written-mcq",
+   "contentHash": "8108626edea9454d53108f1022ddc5ad8541a7c8a44564c236679918a2a64ab1",
+   "type": "계산",
+   "optionsDetail": [
+    {
+     "id": "b3-01-d",
+     "text": "0.012",
+     "explanation": "배수를 1,000으로 잘못 적용한 값이다. 도수율은 100만 시간당 건수이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-01-b",
+     "text": "1.2",
+     "explanation": "배수를 100,000으로 잘못 쓴 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-01-a",
+     "text": "12.0",
+     "explanation": "정답. 공식에 대입한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-01-c",
+     "text": "120",
+     "explanation": "배수를 10,000,000으로 잘못 쓴 값이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-01-a"
+  },
+  {
+   "id": "b3-02",
+   "subjectId": "san-machine",
+   "unit": "기계분야 산업재해 조사 및 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "연간 총근로시간이 600,000시간인 사업장에서 근로손실일수가 900일이었다. 강도율은? (단, 강도율은 근로시간 1,000시간당 근로손실일수이다)",
+   "options": [
+    "15",
+    "150",
+    "1.5",
+    "0.15"
+   ],
+   "answer": 2,
+   "explanation": "공식: 강도율 = 근로손실일수 ÷ 총근로시간 × 1,000. 대입: 900 ÷ 600,000 × 1,000 = 1.5. 도수율의 100만 배수와 혼동하는 실수가 잦다.",
+   "format": "written-mcq",
+   "contentHash": "6a9de54a0ca1ac816ad102c3f4ad435ec474587ce3a9770150ec0fee5de924a5",
+   "type": "계산",
+   "optionsDetail": [
+    {
+     "id": "b3-02-b",
+     "text": "15",
+     "explanation": "배수를 10,000으로 잘못 쓴 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-02-d",
+     "text": "150",
+     "explanation": "도수율 배수를 적용한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-02-a",
+     "text": "1.5",
+     "explanation": "정답. 공식에 대입한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-02-c",
+     "text": "0.15",
+     "explanation": "배수를 100으로 잘못 쓴 값이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-02-a"
+  },
+  {
+   "id": "b3-03",
+   "subjectId": "san-machine",
+   "unit": "기계분야 산업재해 조사 및 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "재해지표에 대한 설명으로 옳은 것은?",
+   "options": [
+    "강도율이 높으면 재해건수도 반드시 많다",
+    "도수율은 재해 발생 빈도, 강도율은 재해의 심각도를 나타낸다",
+    "연천인율은 근로시간 1,000시간당 재해자수이다",
+    "도수율은 근로손실일수, 강도율은 재해건수를 기준으로 한다"
+   ],
+   "answer": 1,
+   "explanation": "도수율은 시간당 재해건수로 빈도를, 강도율은 시간당 근로손실일수로 심각도를 본다. 연천인율은 근로자 1,000명당 연간 재해자수이다.",
+   "format": "written-mcq",
+   "contentHash": "f53bfc9c6d6f33116a37db889de3a779c4316ca29eb2b69f9b4b861877c0b104",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b3-03-d",
+     "text": "강도율이 높으면 재해건수도 반드시 많다",
+     "explanation": "건수가 적어도 손실일수가 크면 강도율이 높을 수 있다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-03-a",
+     "text": "도수율은 재해 발생 빈도, 강도율은 재해의 심각도를 나타낸다",
+     "explanation": "정답. 빈도와 심각도의 구분이 정확하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-03-c",
+     "text": "연천인율은 근로시간 1,000시간당 재해자수이다",
+     "explanation": "연천인율은 근로자 수 기준 지표이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-03-b",
+     "text": "도수율은 근로손실일수, 강도율은 재해건수를 기준으로 한다",
+     "explanation": "두 지표의 분자가 서로 바뀌었다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-03-a"
+  },
+  {
+   "id": "b3-04",
+   "subjectId": "san-machine",
+   "unit": "기계분야 산업재해 조사 및 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "표의 두 사업장을 비교한 설명으로 옳은 것은? (단, 도수율은 100만 시간당 재해건수, 강도율은 1,000시간당 근로손실일수이다)\n[표] A: 총근로시간 400,000시간, 재해 4건, 근로손실일수 800일 / B: 총근로시간 600,000시간, 재해 6건, 근로손실일수 600일",
+   "options": [
+    "도수율은 B가 높고, 강도율은 두 사업장이 같다",
+    "도수율과 강도율 모두 두 사업장이 같다",
+    "도수율과 강도율 모두 B가 높다",
+    "도수율은 두 사업장이 같고, 강도율은 A가 B보다 높다"
+   ],
+   "answer": 3,
+   "explanation": "A 도수율 4÷400,000×10⁶=10, B 6÷600,000×10⁶=10으로 같다. 강도율은 A 800÷400,000×1,000=2.0, B 600÷600,000×1,000=1.0이라 A가 높다.",
+   "format": "written-mcq",
+   "contentHash": "36e90418843ee52ee80128330699dd8f84965922939f75c72c728328db98c246",
+   "type": "도표",
+   "optionsDetail": [
+    {
+     "id": "b3-04-c",
+     "text": "도수율은 B가 높고, 강도율은 두 사업장이 같다",
+     "explanation": "총근로시간 차이를 반영하지 않은 오류이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-04-d",
+     "text": "도수율과 강도율 모두 두 사업장이 같다",
+     "explanation": "강도율 차이를 놓친 오류이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-04-b",
+     "text": "도수율과 강도율 모두 B가 높다",
+     "explanation": "재해건수만 보고 판단한 오류이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-04-a",
+     "text": "도수율은 두 사업장이 같고, 강도율은 A가 B보다 높다",
+     "explanation": "정답. 두 지표를 각각 계산한 결과이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-04-a"
+  },
+  {
+   "id": "b3-05",
+   "subjectId": "san-machine",
+   "unit": "기계분야 산업재해 조사 및 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "기계 설비에서 끼임 재해가 발생했다. 재해조사와 통계 관리의 방향으로 옳은 것은?",
+   "options": [
+    "재해 통계는 외부 공개를 막기 위해 기록하지 않는다",
+    "직접원인과 간접원인을 함께 분석해 재발방지 대책을 세우고 통계를 유지·관리한다",
+    "작업자 부주의로 결론짓고 조사를 종료한다",
+    "같은 설비의 아차사고는 재해가 아니므로 분석 대상에서 제외한다"
+   ],
+   "answer": 1,
+   "explanation": "재해조사는 원인 규명과 재발방지가 목적이며, 직접원인 뒤의 관리·기술적 간접원인까지 분석해야 한다. 아차사고 분석도 예방 자료가 된다.",
+   "format": "written-mcq",
+   "contentHash": "8a2cf2dbe97d5c7441acdb6a01bac305022b71c8902adf8cda1e422840d5fbbb",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b3-05-c",
+     "text": "재해 통계는 외부 공개를 막기 위해 기록하지 않는다",
+     "explanation": "통계 유지·관리는 안전관리의 기본이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-05-a",
+     "text": "직접원인과 간접원인을 함께 분석해 재발방지 대책을 세우고 통계를 유지·관리한다",
+     "explanation": "정답. 원인 분석·재발방지·통계 관리를 모두 포함한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-05-b",
+     "text": "작업자 부주의로 결론짓고 조사를 종료한다",
+     "explanation": "개인 책임으로 축소하면 재발방지가 어렵다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-05-d",
+     "text": "같은 설비의 아차사고는 재해가 아니므로 분석 대상에서 제외한다",
+     "explanation": "아차사고는 중대재해의 전조로 분석 가치가 크다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-05-a"
+  },
+  {
+   "id": "b3-06",
+   "subjectId": "san-machine",
+   "unit": "기계공정의 안전",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "사전조사와 작업계획서 작성이 필요한 작업에 해당하는 것은?",
+   "options": [
+    "굴착면의 높이가 1미터인 지반의 굴착작업",
+    "높이 1미터 사다리에서의 전구 교체 작업",
+    "굴착면의 높이가 2미터 이상이 되는 지반의 굴착작업",
+    "사무실 내 문서 정리 작업"
+   ],
+   "answer": 2,
+   "explanation": "규칙 제38조제1항은 타워크레인 설치·조립·해체, 차량계 건설기계 사용, 굴착면 높이 2미터 이상 굴착, 터널굴착, 건물 해체 등에서 사전조사와 작업계획서를 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "3238ec0f993f496a2d09efbebca61efd573d1c94b3c1cf94c945854532fca45b",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b3-06-b",
+     "text": "굴착면의 높이가 1미터인 지반의 굴착작업",
+     "explanation": "기준 높이에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-06-d",
+     "text": "높이 1미터 사다리에서의 전구 교체 작업",
+     "explanation": "열거된 위험작업이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-06-a",
+     "text": "굴착면의 높이가 2미터 이상이 되는 지반의 굴착작업",
+     "explanation": "정답. 제38조제1항제6호에 해당한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-06-c",
+     "text": "사무실 내 문서 정리 작업",
+     "explanation": "열거된 위험작업이 아니다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-06-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항",
+    "article": "제38조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b3-07",
+   "subjectId": "san-machine",
+   "unit": "기계공정의 안전",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "차량계 건설기계를 사용하는 작업의 작업계획서 운용으로 옳은 것은?",
+   "options": [
+    "작업·지형·지반 상태 등을 사전조사해 기록·보존하고, 계획 내용을 근로자에게 알려 계획대로 작업한다",
+    "계획서는 작성만 하고 근로자에게는 알리지 않는다",
+    "사전조사는 작업이 끝난 뒤에 실시해 기록한다",
+    "계획과 다르게 작업해도 결과만 좋으면 된다"
+   ],
+   "answer": 0,
+   "explanation": "규칙 제38조는 사전조사 결과 기록·보존, 조사결과를 고려한 작업계획서 작성, 계획에 따른 작업, 계획 내용의 근로자 주지를 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "89da568daf6aab6b447b5a01f73de9c91ba579d18c24cd82b37c96a89432e8d6",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b3-07-a",
+     "text": "작업·지형·지반 상태 등을 사전조사해 기록·보존하고, 계획 내용을 근로자에게 알려 계획대로 작업한다",
+     "explanation": "정답. 사전조사·기록·주지·계획 이행을 모두 포함한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-07-b",
+     "text": "계획서는 작성만 하고 근로자에게는 알리지 않는다",
+     "explanation": "계획 내용은 근로자에게 알려야 한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-07-c",
+     "text": "사전조사는 작업이 끝난 뒤에 실시해 기록한다",
+     "explanation": "사전조사는 작업 전에 해야 한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-07-d",
+     "text": "계획과 다르게 작업해도 결과만 좋으면 된다",
+     "explanation": "계획에 따라 작업하도록 해야 한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-07-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항, 제38조제2항",
+    "article": "제38조제1항, 제38조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b3-08",
+   "subjectId": "san-machine",
+   "unit": "기계공정의 안전",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "다음 중 사전조사·작업계획서 작성 대상이 아닌 것은?",
+   "options": [
+    "터널굴착작업",
+    "건물 등의 해체작업",
+    "높이 4미터, 최대 지간길이 20미터인 교량의 설치 작업",
+    "굴착면 높이가 2.5미터인 지반의 굴착작업"
+   ],
+   "answer": 2,
+   "explanation": "규칙 제38조제1항제8호 교량은 높이 5미터 이상이거나 최대 지간길이 30미터 이상인 경우로 한정된다. 터널굴착, 건물 해체, 굴착면 2미터 이상 굴착은 대상이다.",
+   "format": "written-mcq",
+   "contentHash": "b9040f4828261cff59cac420173d46faedf0333286dbc108ad077cd673e0f2ff",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b3-08-b",
+     "text": "터널굴착작업",
+     "explanation": "터널굴착은 명시된 대상이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-08-c",
+     "text": "건물 등의 해체작업",
+     "explanation": "건물 해체는 명시된 대상이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-08-a",
+     "text": "높이 4미터, 최대 지간길이 20미터인 교량의 설치 작업",
+     "explanation": "정답. 교량 기준 높이·지간 모두에 미치지 못한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-08-d",
+     "text": "굴착면 높이가 2.5미터인 지반의 굴착작업",
+     "explanation": "굴착면 2미터 이상이라 대상이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-08-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항",
+    "article": "제38조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b3-09",
+   "subjectId": "san-machine",
+   "unit": "설비진단 및 검사",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "자분탐상검사에 대한 설명으로 옳은 것은?",
+   "options": [
+    "초음파 반사 시간으로 결함 깊이를 측정한다",
+    "강자성체를 자화해 표면·표면근처 결함의 누설자속에 자분이 모이는 것을 관찰한다",
+    "침투액이 표면 개구 결함에 들어간 뒤 현상제로 추출되는 것을 본다",
+    "비자성 재료의 내부 결함을 방사선 영상으로 확인한다"
+   ],
+   "answer": 1,
+   "explanation": "자분탐상은 강자성체에만 적용되며 표면·표면근처 결함을 누설자속과 자분 집적으로 검출한다. 나머지는 방사선투과, 침투탐상, 초음파탐상의 설명이다.",
+   "format": "written-mcq",
+   "contentHash": "53b1c0e7f51fbc06870f9394a6a6c79ee7c9f479de3ddd8998f4933acb53b87e",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b3-09-d",
+     "text": "초음파 반사 시간으로 결함 깊이를 측정한다",
+     "explanation": "초음파탐상검사의 설명이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-09-a",
+     "text": "강자성체를 자화해 표면·표면근처 결함의 누설자속에 자분이 모이는 것을 관찰한다",
+     "explanation": "정답. 자분탐상의 원리와 적용 재료가 정확하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-09-c",
+     "text": "침투액이 표면 개구 결함에 들어간 뒤 현상제로 추출되는 것을 본다",
+     "explanation": "침투탐상검사의 설명이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-09-b",
+     "text": "비자성 재료의 내부 결함을 방사선 영상으로 확인한다",
+     "explanation": "방사선투과검사의 설명이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-09-a"
+  },
+  {
+   "id": "b3-10",
+   "subjectId": "san-machine",
+   "unit": "설비진단 및 검사",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "비파괴검사법에 대한 설명으로 옳은 것은?",
+   "options": [
+    "방사선투과검사는 차폐가 필요 없어 현장 어디서나 자유롭게 쓴다",
+    "자분탐상은 알루미늄 같은 비자성 재료에 적합하다",
+    "침투탐상은 표면에 열리지 않은 내부 결함도 검출한다",
+    "침투탐상은 표면에 열린 결함에, 초음파탐상은 내부 결함의 위치·깊이 확인에 적합하다"
+   ],
+   "answer": 3,
+   "explanation": "침투탐상은 표면 개구 결함, 초음파탐상은 반사로 내부 결함 위치·깊이를 본다. 자분탐상은 강자성체 전용이고 방사선투과는 차폐가 필요하다.",
+   "format": "written-mcq",
+   "contentHash": "ae88477f4530306e761ea90845de33f8da3aabb0d933b79b1ad251dc67d6d64d",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b3-10-c",
+     "text": "방사선투과검사는 차폐가 필요 없어 현장 어디서나 자유롭게 쓴다",
+     "explanation": "방사선 차폐와 관리가 필요하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-10-b",
+     "text": "자분탐상은 알루미늄 같은 비자성 재료에 적합하다",
+     "explanation": "자분탐상은 강자성체에만 적용된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-10-d",
+     "text": "침투탐상은 표면에 열리지 않은 내부 결함도 검출한다",
+     "explanation": "내부 결함은 침투액이 닿지 않아 검출할 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-10-a",
+     "text": "침투탐상은 표면에 열린 결함에, 초음파탐상은 내부 결함의 위치·깊이 확인에 적합하다",
+     "explanation": "정답. 두 검사법의 검출 대상이 정확하다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-10-a"
+  },
+  {
+   "id": "b3-11",
+   "subjectId": "san-machine",
+   "unit": "설비진단 및 검사",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "알루미늄 합금 부품 내부에 있을 것으로 추정되는 균열의 깊이와 위치를 정량적으로 확인하려 한다. 가장 적합한 검사법은?",
+   "options": [
+    "침투탐상검사",
+    "초음파탐상검사",
+    "육안검사",
+    "자분탐상검사"
+   ],
+   "answer": 1,
+   "explanation": "알루미늄은 비자성이라 자분탐상이 불가능하고, 침투·육안은 표면 결함만 본다. 초음파 반사 시간으로 내부 결함의 깊이와 위치를 확인할 수 있다.",
+   "format": "written-mcq",
+   "contentHash": "4cbaed17586b075a2d2262885065c2d014cdbdf69e065988a4d96dc7a593264c",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b3-11-c",
+     "text": "침투탐상검사",
+     "explanation": "표면에 열린 결함만 검출한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-11-a",
+     "text": "초음파탐상검사",
+     "explanation": "정답. 내부 결함 깊이·위치 확인에 적합하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-11-d",
+     "text": "육안검사",
+     "explanation": "내부 결함을 확인할 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b3-11-b",
+     "text": "자분탐상검사",
+     "explanation": "비자성 재료에는 적용할 수 없다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b3-11-a"
+  },
+  {
+   "id": "b4-10",
+   "subjectId": "san-elec-chem",
+   "unit": "전기안전관리 업무수행",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "전기기계·기구에 설치하는 감전방지용 누전차단기의 기준으로 옳은 것은?",
+   "options": [
+    "정격전부하전류가 50A 이상이면 감도전류를 무제한으로 높일 수 있다",
+    "정격감도전류 30mA 이하, 작동시간 0.03초 이내가 원칙이다",
+    "정격감도전류 300mA 이하, 작동시간 1초 이내가 원칙이다",
+    "누전차단기는 과전류까지 항상 차단하므로 별도 차단기가 필요 없다"
+   ],
+   "answer": 1,
+   "explanation": "규칙 제304조제5항제1호는 30mA 이하·0.03초 이내를 원칙으로 하고, 정격전부하전류 50A 이상인 경우 오작동 방지를 위해 200mA 이하·0.1초 이내로 할 수 있게 한다.",
+   "format": "written-mcq",
+   "contentHash": "5a7610b1fbca27d8340a5f2e18db59e70ba9af7ca494aa2b5c0c4aa1d5de05ea",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-10-c",
+     "text": "정격전부하전류가 50A 이상이면 감도전류를 무제한으로 높일 수 있다",
+     "explanation": "50A 이상이어도 200mA 이하로 제한된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-10-a",
+     "text": "정격감도전류 30mA 이하, 작동시간 0.03초 이내가 원칙이다",
+     "explanation": "정답. 원칙 기준과 일치한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-10-b",
+     "text": "정격감도전류 300mA 이하, 작동시간 1초 이내가 원칙이다",
+     "explanation": "감도와 시간이 모두 기준을 벗어난다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-10-d",
+     "text": "누전차단기는 과전류까지 항상 차단하므로 별도 차단기가 필요 없다",
+     "explanation": "지락보호 전용형은 과전류 차단장치와 조합해야 한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-10-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제304조제5항",
+    "article": "제304조제5항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-11",
+   "subjectId": "san-elec-chem",
+   "unit": "전기안전관리 업무수행",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "과전류 차단장치의 설치 방법으로 옳은 것은?",
+   "options": [
+    "차단기·퓨즈는 평상시 전류만 차단할 수 있으면 된다",
+    "과전류에는 단락사고전류가 포함되지 않는다",
+    "접지선에 직렬로 연결해 과전류를 대지로 흘려보낸다",
+    "접지선이 아닌 전로에 직렬로 연결해 과전류 발생 시 전로를 자동으로 차단한다"
+   ],
+   "answer": 3,
+   "explanation": "규칙 제305조는 과전류를 정격전류 초과 전류로 단락·지락사고전류를 포함해 정의하고, 차단장치를 접지선이 아닌 전로에 직렬 연결하며 최대 과전류를 충분히 차단할 성능을 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "9a6047836c22b1e24c5b96f0535024e868ce7a6b36bd4b382076956e9e287e0a",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-11-c",
+     "text": "차단기·퓨즈는 평상시 전류만 차단할 수 있으면 된다",
+     "explanation": "계통 최대 과전류를 차단할 성능이 필요하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-11-d",
+     "text": "과전류에는 단락사고전류가 포함되지 않는다",
+     "explanation": "단락사고전류도 과전류에 포함된다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-11-b",
+     "text": "접지선에 직렬로 연결해 과전류를 대지로 흘려보낸다",
+     "explanation": "접지선에 연결하면 접지 기능이 상실될 수 있다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-11-a",
+     "text": "접지선이 아닌 전로에 직렬로 연결해 과전류 발생 시 전로를 자동으로 차단한다",
+     "explanation": "정답. 제305조제1호의 설치 방법이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-11-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제305조",
+    "article": "제305조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-12",
+   "subjectId": "san-elec-chem",
+   "unit": "전기안전관리 업무수행",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "지락보호 전용 누전차단기를 설치한 회로에서 과부하가 지속되어 도체에 열이 축적되고 있다. 조치로 옳은 것은?",
+   "options": [
+    "과전류를 차단하는 퓨즈나 차단기와 조합해 접속하고, 과부하 원인을 제거해 절연 열화를 막는다",
+    "접지선을 분리하면 과부하 전류가 줄어든다",
+    "감도전류를 높이면 열축적이 해소된다",
+    "누전차단기가 있으므로 과부하가 지속되어도 안전하다"
+   ],
+   "answer": 0,
+   "explanation": "규칙 제304조제5항제4호는 지락보호 전용 누전차단기를 과전류 차단 퓨즈·차단기와 조합 접속하도록 한다. 과부하 지속 시 열축적으로 절연이 열화되므로 과전류 보호와 원인 제거가 필요하다.",
+   "format": "written-mcq",
+   "contentHash": "7b568fc65d7b2b54e126d62b646ec8371cfa6e092d5ca1f5d4bad6417fea9e22",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b4-12-a",
+     "text": "과전류를 차단하는 퓨즈나 차단기와 조합해 접속하고, 과부하 원인을 제거해 절연 열화를 막는다",
+     "explanation": "정답. 조합 접속과 열축적 방지를 모두 반영한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-12-d",
+     "text": "접지선을 분리하면 과부하 전류가 줄어든다",
+     "explanation": "접지 분리는 감전 위험을 키운다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-12-c",
+     "text": "감도전류를 높이면 열축적이 해소된다",
+     "explanation": "감도 조정은 과부하 열축적 대책이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-12-b",
+     "text": "누전차단기가 있으므로 과부하가 지속되어도 안전하다",
+     "explanation": "지락보호 전용형은 과전류를 차단하지 못한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-12-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제304조제5항, 제305조",
+    "article": "제304조제5항, 제305조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-13",
+   "subjectId": "san-elec-chem",
+   "unit": "정전기 장·재해 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "인체에 대전된 정전기로 화재·폭발 위험이 있는 작업의 대책으로 옳은 조합은?",
+   "options": [
+    "습도를 낮추고 도전성 재료를 절연성 재료로 교체",
+    "접지를 제거해 전하가 쌓이게 한 뒤 한 번에 방전",
+    "정전기 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보",
+    "절연성 장갑과 절연성 신발 착용, 바닥 절연 강화"
+   ],
+   "answer": 2,
+   "explanation": "규칙 제325조제2항은 인체 대전 위험 시 대전방지용 안전화, 제전복, 제전용구, 바닥 도전성 확보 등을 요구한다. 절연 강화는 전하 축적을 키운다.",
+   "format": "written-mcq",
+   "contentHash": "f87495a28b9cf668a8b6a9a67da9b6fa863eae3996f9fb1c39872a9098331c26",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b4-13-c",
+     "text": "습도를 낮추고 도전성 재료를 절연성 재료로 교체",
+     "explanation": "건조와 절연 재료는 대전을 키운다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-13-d",
+     "text": "접지를 제거해 전하가 쌓이게 한 뒤 한 번에 방전",
+     "explanation": "접지 제거는 방전 위험을 키운다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-13-a",
+     "text": "정전기 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보",
+     "explanation": "정답. 제325조제2항의 조치 조합이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-13-b",
+     "text": "절연성 장갑과 절연성 신발 착용, 바닥 절연 강화",
+     "explanation": "절연 강화는 정전기 축적을 돕는다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-13-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제325조제2항",
+    "article": "제325조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-14",
+   "subjectId": "san-elec-chem",
+   "unit": "정전기 장·재해 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "정전기 대책의 구분으로 옳은 것은?",
+   "options": [
+    "설비 대책은 접지·도전성 재료·가습·제전장치이고, 인체 대책은 대전방지용 안전화·제전복·바닥 도전성 확보이다",
+    "도전성 재료 사용은 정전기를 더 쌓이게 하므로 금지된다",
+    "가습은 인체 대전 전용 대책이라 설비에는 효과가 없다",
+    "설비 대책은 제전복 착용이고, 인체 대책은 설비 접지이다"
+   ],
+   "answer": 0,
+   "explanation": "규칙 제325조제1항은 설비에 접지·도전성 재료·가습·제전장치를, 제2항은 인체에 대전방지용 안전화·제전복·제전용구·바닥 도전성을 구분해 정한다.",
+   "format": "written-mcq",
+   "contentHash": "2aed6c33b7a09ad0a82f4cecd4c8293b723a509d305386a8391649762a83dcfa",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b4-14-a",
+     "text": "설비 대책은 접지·도전성 재료·가습·제전장치이고, 인체 대책은 대전방지용 안전화·제전복·바닥 도전성 확보이다",
+     "explanation": "정답. 제1항과 제2항의 구분과 일치한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-14-d",
+     "text": "도전성 재료 사용은 정전기를 더 쌓이게 하므로 금지된다",
+     "explanation": "도전성 재료는 전하 축적을 줄이는 대책이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-14-c",
+     "text": "가습은 인체 대전 전용 대책이라 설비에는 효과가 없다",
+     "explanation": "가습은 설비 대책으로 열거되어 있다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-14-b",
+     "text": "설비 대책은 제전복 착용이고, 인체 대책은 설비 접지이다",
+     "explanation": "두 대책의 적용 대상이 바뀌었다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-14-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제325조제1항, 제325조제2항",
+    "article": "제325조제1항, 제325조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-15",
+   "subjectId": "san-elec-chem",
+   "unit": "전기 방폭 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "폭발위험장소의 설정과 방폭 전기기계·기구 관리로 옳은 것은?",
+   "options": [
+    "방폭기기는 한 번 설치하면 유지·관리가 필요 없다",
+    "폭발위험장소에는 일반 전기기기를 써도 환기만 하면 된다",
+    "한국산업표준 기준으로 가스·분진폭발 위험장소를 설정해 구분도를 작성·관리하고, 적합한 방폭성능의 기기를 선정해 성능이 유지되도록 관리한다",
+    "구분도는 작성하되 현장에 비치할 필요는 없다"
+   ],
+   "answer": 2,
+   "explanation": "규칙 제230조는 한국산업표준 기준 설정과 구분도 작성·관리를, 제311조는 적합한 방폭성능 기기 선정과 성능 유지·관리를 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "b33ff3a41364d759198c40d4bb75166c3c715be1261dc2d0128f1911a2eb94d7",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b4-15-c",
+     "text": "방폭기기는 한 번 설치하면 유지·관리가 필요 없다",
+     "explanation": "성능이 항상 정상 작동하도록 유지·관리해야 한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-15-d",
+     "text": "폭발위험장소에는 일반 전기기기를 써도 환기만 하면 된다",
+     "explanation": "위험장소에서는 방폭구조 기기가 필요하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-15-a",
+     "text": "한국산업표준 기준으로 가스·분진폭발 위험장소를 설정해 구분도를 작성·관리하고, 적합한 방폭성능의 기기를 선정해 성능이 유지되도록 관리한다",
+     "explanation": "정답. 제230조와 제311조의 요구를 모두 반영한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-15-b",
+     "text": "구분도는 작성하되 현장에 비치할 필요는 없다",
+     "explanation": "구분도는 작성·관리해야 한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-15-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제230조, 제311조",
+    "article": "제230조, 제311조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b4-16",
+   "subjectId": "san-elec-chem",
+   "unit": "전기 방폭 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "폭발성 가스 분위기의 존재 양상에 따른 장소 구분으로 옳은 것은?",
+   "options": [
+    "정상 작동 중 가끔 발생하면 0종, 지속적이면 2종이다",
+    "지속적·장기간 빈번하게 존재하면 0종, 정상 작동 중 가끔 발생하면 1종, 정상 작동 중 발생 가능성이 없지만 발생해도 단기간만 존재하면 2종이다",
+    "0종·1종·2종은 가스의 종류로만 구분하고 존재 양상은 보지 않는다",
+    "발생 가능성이 전혀 없는 장소가 1종이다"
+   ],
+   "answer": 1,
+   "explanation": "가스폭발 위험장소는 폭발성 분위기의 존재 빈도와 지속 시간으로 0종·1종·2종을 구분한다. 0종이 가장 엄격한 방폭 성능을 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "95ada1c75d67a5e73250ae60643230139749b61132b0d62f8c6a8dbd98707bd5",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b4-16-b",
+     "text": "정상 작동 중 가끔 발생하면 0종, 지속적이면 2종이다",
+     "explanation": "0종과 2종의 설명이 바뀌었다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-16-a",
+     "text": "지속적·장기간 빈번하게 존재하면 0종, 정상 작동 중 가끔 발생하면 1종, 정상 작동 중 발생 가능성이 없지만 발생해도 단기간만 존재하면 2종이다",
+     "explanation": "정답. 존재 양상에 따른 종별 구분이 정확하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-16-d",
+     "text": "0종·1종·2종은 가스의 종류로만 구분하고 존재 양상은 보지 않는다",
+     "explanation": "구분 기준은 분위기의 존재 양상이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b4-16-c",
+     "text": "발생 가능성이 전혀 없는 장소가 1종이다",
+     "explanation": "1종은 정상 작동 중 가끔 발생하는 장소이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b4-16-a"
+  },
+  {
+   "id": "b5-15",
+   "subjectId": "san-construction",
+   "unit": "공사 및 작업종류별 안전",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "굴착면 높이가 3미터인 지반 굴착작업을 시작하려 한다. 사전 조치로 옳은 것은?",
+   "options": [
+    "지형·지반·지층 상태를 사전조사해 기록·보존하고 작업계획서를 작성해 근로자에게 알린다",
+    "사전조사는 발주자만 하면 되고 시공자는 알 필요가 없다",
+    "작업계획서는 굴착이 끝난 뒤 작성해 보관한다",
+    "굴착면이 2미터를 넘으므로 계획 없이 신속히 굴착한다"
+   ],
+   "answer": 0,
+   "explanation": "규칙 제38조는 굴착면 높이 2미터 이상 굴착에서 사전조사·기록·보존, 작업계획서 작성과 근로자 주지를 요구한다.",
+   "format": "written-mcq",
+   "contentHash": "17ba4c116fc40df6ed9010beb6e2b08b951f8022b2c1318a29967b94484184ef",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b5-15-a",
+     "text": "지형·지반·지층 상태를 사전조사해 기록·보존하고 작업계획서를 작성해 근로자에게 알린다",
+     "explanation": "정답. 제38조의 사전 조치와 일치한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-15-d",
+     "text": "사전조사는 발주자만 하면 되고 시공자는 알 필요가 없다",
+     "explanation": "시공 사업주가 조사·계획의 주체이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-15-c",
+     "text": "작업계획서는 굴착이 끝난 뒤 작성해 보관한다",
+     "explanation": "계획서는 작업 전에 작성해야 한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-15-b",
+     "text": "굴착면이 2미터를 넘으므로 계획 없이 신속히 굴착한다",
+     "explanation": "높이가 기준을 넘을수록 계획이 필요하다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-15-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항, 제38조제2항",
+    "article": "제38조제1항, 제38조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b5-16",
+   "subjectId": "san-construction",
+   "unit": "공사 및 작업종류별 안전",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "다음 작업 중 사전조사·작업계획서 작성 대상인 것만 고른 것은?\nㄱ. 타워크레인 해체작업 ㄴ. 높이 6미터 교량의 설치작업 ㄷ. 굴착면 높이 1.5미터 굴착작업 ㄹ. 건물 해체작업",
+   "options": [
+    "ㄴ, ㄷ, ㄹ",
+    "ㄱ, ㄴ, ㄷ, ㄹ",
+    "ㄱ, ㄴ, ㄹ",
+    "ㄱ, ㄷ"
+   ],
+   "answer": 2,
+   "explanation": "규칙 제38조제1항은 타워크레인 설치·조립·해체, 높이 5미터 이상 교량 설치, 건물 해체를 대상으로 하고 굴착은 굴착면 2미터 이상일 때 대상이다.",
+   "format": "written-mcq",
+   "contentHash": "c5dcc35289461b6299c183abde56009efa4fa566841bf4422b2eba474c0046e3",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b5-16-c",
+     "text": "ㄴ, ㄷ, ㄹ",
+     "explanation": "타워크레인 해체가 빠져 있고 굴착이 잘못 포함됐다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-16-d",
+     "text": "ㄱ, ㄴ, ㄷ, ㄹ",
+     "explanation": "굴착면 1.5미터는 대상이 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-16-a",
+     "text": "ㄱ, ㄴ, ㄹ",
+     "explanation": "정답. 대상 작업만 골랐다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-16-b",
+     "text": "ㄱ, ㄷ",
+     "explanation": "굴착면 1.5미터는 기준 미달이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-16-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항",
+    "article": "제38조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b5-17",
+   "subjectId": "san-construction",
+   "unit": "공사 및 작업종류별 안전",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "굴착기가 작업하는 구역에 근로자가 도보로 지나가려 한다. 접촉 재해 방지 조치로 가장 적절한 것은?",
+   "options": [
+    "작업구역에 근로자 출입을 금지하고, 부득이한 경우 유도자를 배치해 기계와 근로자의 동선을 분리한다",
+    "운전자가 경적을 울리면 근로자가 알아서 피하도록 한다",
+    "근로자가 굴착기 버킷 아래를 빠르게 통과하게 한다",
+    "야간에만 출입을 통제하고 주간에는 자유롭게 통행하게 한다"
+   ],
+   "answer": 0,
+   "explanation": "차량계 건설기계 작업은 사전조사·작업계획 대상이며, 기계 작업반경과 근로자 동선을 분리하고 출입을 통제하는 것이 접촉 재해 방지의 기본이다.",
+   "format": "written-mcq",
+   "contentHash": "b8896972b05a06d9d1d4681555f826da1f41be571e757d77e912b95886c98ddf",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b5-17-a",
+     "text": "작업구역에 근로자 출입을 금지하고, 부득이한 경우 유도자를 배치해 기계와 근로자의 동선을 분리한다",
+     "explanation": "정답. 출입 금지와 유도자 배치로 동선을 분리하는 조치이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-17-b",
+     "text": "운전자가 경적을 울리면 근로자가 알아서 피하도록 한다",
+     "explanation": "경적만으로는 접촉을 막을 수 없다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-17-c",
+     "text": "근로자가 굴착기 버킷 아래를 빠르게 통과하게 한다",
+     "explanation": "버킷 아래 통과는 낙하·접촉 위험이 크다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b5-17-d",
+     "text": "야간에만 출입을 통제하고 주간에는 자유롭게 통행하게 한다",
+     "explanation": "주간에도 접촉 위험은 동일하다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b5-17-a",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제38조제1항",
+    "article": "제38조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "b1-01",
+   "subjectId": "san-prevention",
+   "unit": "산업안전심리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "안전수칙을 지키지 않아 사고가 난 작업자가 '그 정도 수칙은 누구나 어긴다, 운이 나빴을 뿐'이라고 말하며 자기 행동을 정당화한다. 이 적응기제는?",
+   "options": [
+    "보상",
+    "투사",
+    "승화",
+    "합리화"
+   ],
+   "answer": 3,
+   "explanation": "합리화는 실패나 잘못에 그럴듯한 이유를 붙여 정당화하는 방어기제이다. 승화는 욕구를 사회적으로 가치 있는 활동으로 돌리는 것, 투사는 자기 결점을 남의 탓으로 돌리는 것, 보상은 결함을 다른 장점으로 메우는 것이다.",
+   "format": "written-mcq",
+   "contentHash": "51cd4af2f5295753001a0b79cdaf890e866b5dac2ea41c15dd806369dd14b1df",
+   "type": "상황판단",
+   "optionsDetail": [
+    {
+     "id": "b1-01-d",
+     "text": "보상",
+     "explanation": "보상은 다른 영역의 성취로 결함을 메운다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-01-c",
+     "text": "투사",
+     "explanation": "투사는 책임을 타인에게 전가한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-01-b",
+     "text": "승화",
+     "explanation": "승화는 욕구를 가치 있는 활동으로 전환한다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-01-a",
+     "text": "합리화",
+     "explanation": "정답. 잘못을 이유를 붙여 정당화하는 기제이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b1-01-a"
+  },
+  {
+   "id": "b1-02",
+   "subjectId": "san-prevention",
+   "unit": "산업안전심리",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "적응기제 중 도피기제에 해당하는 것은?",
+   "options": [
+    "보상",
+    "합리화",
+    "고립",
+    "승화"
+   ],
+   "answer": 2,
+   "explanation": "도피기제는 고립·퇴행·억압·백일몽처럼 욕구불만 상황에서 물러나는 기제이고, 합리화·승화·보상은 방어기제로 분류된다.",
+   "format": "written-mcq",
+   "contentHash": "49863c936de3b7b819b27e0542e967d80556583ed9d85a2a5d8862fa1b8b2d55",
+   "type": "개념",
+   "optionsDetail": [
+    {
+     "id": "b1-02-d",
+     "text": "보상",
+     "explanation": "보상은 방어기제이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-02-b",
+     "text": "합리화",
+     "explanation": "합리화는 방어기제이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-02-a",
+     "text": "고립",
+     "explanation": "정답. 현실에서 물러나는 도피기제이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-02-c",
+     "text": "승화",
+     "explanation": "승화는 방어기제이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b1-02-a"
+  },
+  {
+   "id": "b1-03",
+   "subjectId": "san-prevention",
+   "unit": "인간의 행동과학",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "매슬로(Maslow)의 욕구위계에서 생리적 욕구 다음 단계로, 산업안전과 직접 관련되는 욕구는?",
+   "options": [
+    "소속과 사랑의 욕구",
+    "안전의 욕구",
+    "자아실현의 욕구",
+    "존경의 욕구"
+   ],
+   "answer": 1,
+   "explanation": "매슬로 위계는 생리적 욕구, 안전의 욕구, 소속과 사랑의 욕구, 존경의 욕구, 자아실현의 욕구 순이다.",
+   "format": "written-mcq",
+   "contentHash": "9cb986221432de2b3b6b3955dd886ffa3ffb64fcb66e68cb7273e9c70b7f24ef",
+   "type": "개념",
+   "optionsDetail": [
+    {
+     "id": "b1-03-d",
+     "text": "소속과 사랑의 욕구",
+     "explanation": "세 번째 단계의 욕구이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-03-a",
+     "text": "안전의 욕구",
+     "explanation": "정답. 생리적 욕구 다음 단계이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-03-b",
+     "text": "자아실현의 욕구",
+     "explanation": "가장 높은 단계의 욕구이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-03-c",
+     "text": "존경의 욕구",
+     "explanation": "네 번째 단계의 욕구이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b1-03-a"
+  },
+  {
+   "id": "b1-04",
+   "subjectId": "san-prevention",
+   "unit": "산업안전관계법규",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "안전보건관리책임자 등에 대한 직무교육 시기로 옳은 것은? (단, 보건관리자가 의사인 경우는 제외한다)",
+   "options": [
+    "선임 후 1개월 이내 신규교육, 매 1년마다 보수교육",
+    "선임 후 3개월 이내 신규교육, 이수 후 매 2년이 되는 날을 기준으로 전후 6개월 사이 보수교육",
+    "선임 전 신규교육만 받으면 보수교육은 필요 없다",
+    "선임 후 3개월 이내 신규교육, 매 2년이 되는 날 전후 3개월 사이 보수교육"
+   ],
+   "answer": 1,
+   "explanation": "시행규칙 제29조제1항은 선임 후 3개월 이내 신규교육과 매 2년이 되는 날 기준 전후 6개월 사이 보수교육을 정한다. 전후 3개월은 개정 전 기준이다.",
+   "format": "written-mcq",
+   "contentHash": "b6bbd192add0cd98e33ab9add9abd557b0fd106a1a8840247807b2de73406783",
+   "type": "법령",
+   "optionsDetail": [
+    {
+     "id": "b1-04-b",
+     "text": "선임 후 1개월 이내 신규교육, 매 1년마다 보수교육",
+     "explanation": "신규교육 기한과 보수 주기가 모두 다르다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-04-a",
+     "text": "선임 후 3개월 이내 신규교육, 이수 후 매 2년이 되는 날을 기준으로 전후 6개월 사이 보수교육",
+     "explanation": "정답. 현행 시행규칙의 교육 시기이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-04-d",
+     "text": "선임 전 신규교육만 받으면 보수교육은 필요 없다",
+     "explanation": "보수교육도 의무이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b1-04-c",
+     "text": "선임 후 3개월 이내 신규교육, 매 2년이 되는 날 전후 3개월 사이 보수교육",
+     "explanation": "전후 3개월은 개정 전 기준이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b1-04-a",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제29조제1항",
+    "article": "제29조제1항",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "b2-01",
+   "subjectId": "san-ergonomics",
+   "unit": "근골격계질환 예방관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "작업자세 평가도구의 적용으로 옳은 것은?",
+   "options": [
+    "RULA는 전신, REBA는 상지만 평가한다",
+    "세 도구 모두 중량물 들기 전용이다",
+    "RULA는 상지 중심, REBA는 전신, OWAS는 등·팔·다리·하중 코드를 조합해 평가한다",
+    "OWAS는 손목 각도를 정밀하게 측정하는 도구이다"
+   ],
+   "answer": 2,
+   "explanation": "RULA는 목·몸통·상지 중심, REBA는 전신으로 확장한 도구, OWAS는 등·팔·다리 자세와 하중 코드를 조합한다. 들기 전용은 NIOSH 들기공식이다.",
+   "format": "written-mcq",
+   "contentHash": "180d9d1f6954722631d44f9698669d2b69bfa0201f62002113f84c616c9d022c",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b2-01-b",
+     "text": "RULA는 전신, REBA는 상지만 평가한다",
+     "explanation": "RULA와 REBA의 범위가 바뀌었다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-01-d",
+     "text": "세 도구 모두 중량물 들기 전용이다",
+     "explanation": "들기 전용 도구는 별도로 있다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-01-a",
+     "text": "RULA는 상지 중심, REBA는 전신, OWAS는 등·팔·다리·하중 코드를 조합해 평가한다",
+     "explanation": "정답. 세 도구의 평가 범위가 정확하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-01-c",
+     "text": "OWAS는 손목 각도를 정밀하게 측정하는 도구이다",
+     "explanation": "OWAS는 굵은 코드로 전신 자세를 분류한다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b2-01-a"
+  },
+  {
+   "id": "b2-02",
+   "subjectId": "san-ergonomics",
+   "unit": "근골격계질환 예방관리",
+   "kind": "written",
+   "difficulty": "쉬움",
+   "frequency": null,
+   "question": "근골격계부담작업 유해요인조사를 수시로 실시해야 하는 사유로 옳은 것은?",
+   "options": [
+    "근골격계질환자가 발생하거나 새로운 작업·설비를 도입한 경우",
+    "정기조사 후 1년이 지난 경우",
+    "작업자 수가 늘어난 경우에만 해당한다",
+    "조사 결과가 양호했던 경우"
+   ],
+   "answer": 0,
+   "explanation": "유해요인조사는 정기조사 외에 질환자 발생, 새 작업·설비 도입, 작업환경 변경 시 수시로 실시한다.",
+   "format": "written-mcq",
+   "contentHash": "12c8248bee7db88f4c720bc789d74ffd58d5c3326578390b671b28423f471115",
+   "type": "개념",
+   "optionsDetail": [
+    {
+     "id": "b2-02-a",
+     "text": "근골격계질환자가 발생하거나 새로운 작업·설비를 도입한 경우",
+     "explanation": "정답. 수시조사의 대표 사유이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-02-b",
+     "text": "정기조사 후 1년이 지난 경우",
+     "explanation": "정기조사는 3년 주기이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-02-c",
+     "text": "작업자 수가 늘어난 경우에만 해당한다",
+     "explanation": "인원 증가만으로는 열거 사유가 아니다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-02-d",
+     "text": "조사 결과가 양호했던 경우",
+     "explanation": "양호한 결과는 수시 사유가 아니다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b2-02-a"
+  },
+  {
+   "id": "b2-03",
+   "subjectId": "san-ergonomics",
+   "unit": "유해요인 관리",
+   "kind": "written",
+   "difficulty": "보통",
+   "frequency": null,
+   "question": "유해물질의 형태에 대한 설명으로 옳은 것은?",
+   "options": [
+    "미스트는 액체가 미세한 방울로 떠다니는 형태이고, 증기는 액체·고체가 기체 상태로 된 것이다",
+    "증기는 고체 입자가 응축된 형태이다",
+    "분진은 기체 상태의 물질이다",
+    "흄은 액체 방울이 떠다니는 형태이다"
+   ],
+   "answer": 0,
+   "explanation": "미스트는 액체 미세 방울, 증기는 기체 상태, 흄은 금속 증기가 응축된 미세 고체 입자, 분진은 고체 입자이다.",
+   "format": "written-mcq",
+   "contentHash": "ceedb081c7b39c937f0ab671fcb58cad1a8129248fa5f843299a719017a8e813",
+   "type": "비교",
+   "optionsDetail": [
+    {
+     "id": "b2-03-a",
+     "text": "미스트는 액체가 미세한 방울로 떠다니는 형태이고, 증기는 액체·고체가 기체 상태로 된 것이다",
+     "explanation": "정답. 미스트와 증기의 정의가 정확하다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-03-d",
+     "text": "증기는 고체 입자가 응축된 형태이다",
+     "explanation": "증기는 기체 상태이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-03-c",
+     "text": "분진은 기체 상태의 물질이다",
+     "explanation": "분진은 고체 입자이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-03-b",
+     "text": "흄은 액체 방울이 떠다니는 형태이다",
+     "explanation": "흄은 응축된 고체 입자이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b2-03-a"
+  },
+  {
+   "id": "b2-04",
+   "subjectId": "san-ergonomics",
+   "unit": "유해요인 관리",
+   "kind": "written",
+   "difficulty": "어려움",
+   "frequency": null,
+   "question": "후드 개구면적이 0.5m²이고 개구면을 통과하는 평균 풍속이 0.5m/s로 균일하다고 가정할 때, 후드의 배기풍량은?",
+   "options": [
+    "15m³/min",
+    "25m³/min",
+    "0.25m³/min",
+    "1.5m³/min"
+   ],
+   "answer": 0,
+   "explanation": "공식: 풍량 Q = 개구면적 A × 평균풍속 V. 대입: 0.5m² × 0.5m/s = 0.25m³/s = 15m³/min. 초 단위를 분 단위로 바꾸지 않는 실수가 잦다.",
+   "format": "written-mcq",
+   "contentHash": "7e19ab6289d69d1f77c26b35006f12bc3c960ffb2a32e497c532308897485d1c",
+   "type": "계산",
+   "optionsDetail": [
+    {
+     "id": "b2-04-a",
+     "text": "15m³/min",
+     "explanation": "정답. 단위 환산까지 마친 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-04-c",
+     "text": "25m³/min",
+     "explanation": "면적과 속도를 잘못 조합한 값이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-04-b",
+     "text": "0.25m³/min",
+     "explanation": "m³/s 값을 그대로 쓴 오류이다.",
+     "shuffleExcluded": false
+    },
+    {
+     "id": "b2-04-d",
+     "text": "1.5m³/min",
+     "explanation": "환산 배수를 잘못 적용한 값이다.",
+     "shuffleExcluded": false
+    }
+   ],
+   "answerOptionId": "b2-04-a"
+  },
+  {
    "id": "pw-1",
    "subjectId": "san-practical",
    "unit": null,
@@ -5855,6 +8479,412 @@
    "source": null
   },
   {
+   "id": "bpw-01",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "폭발위험장소에서 전기설비로 인한 화재·폭발을 방지하기 위한 조치를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (예: 폭발위험장소 구분도 작성·관리, 적합한 방폭성능의 전기기계·기구 선정, 방폭성능 유지·관리)",
+   "format": "practical-written",
+   "contentHash": "12e1e1978d14592440d13b8145c10f84be81adf2dd0c526ea2940ef9607fe2e3",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 폭발위험장소 구분도 작성·관리, 적합한 방폭성능의 전기기계·기구 선정, 방폭성능 유지·관리)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "폭발위험장소의 구분도를 작성·관리한다",
+    "증기·가스·분진에 적합한 방폭성능을 가진 방폭구조 전기기계·기구를 선정해 사용한다",
+    "방폭구조 전기기계·기구의 성능이 항상 정상 작동하도록 유지·관리한다",
+    "환기장치를 설치해 폭발성 분위기 형성을 막는다",
+    "가스 검지 및 경보 장치를 설치한다",
+    "변전실 등은 위험장소에 설치하지 않거나 양압(25Pa 이상)을 유지한다"
+   ],
+   "acceptedVariants": [
+    "방폭기기 사용(적합한 방폭성능의 의미가 분명한 경우)",
+    "구분도 관리"
+   ],
+   "insufficientExamples": [
+    "주의해서 작업한다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제230조, 제232조, 제311조, 제312조",
+    "article": "제230조, 제232조, 제311조, 제312조",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "bpw-02",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "가스폭발 위험장소 0종·1종·2종의 구분 기준을 폭발성 분위기의 존재 양상을 중심으로 각각 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "0종: 폭발성 가스 분위기가 지속적 또는 장기간 빈번하게 존재하는 장소. 1종: 정상 작동 중 가끔 발생할 가능성이 있는 장소. 2종: 정상 작동 중 발생할 가능성은 없지만 발생하더라도 단기간만 존재하는 장소.",
+   "format": "practical-written",
+   "contentHash": "e9f614725f31c2a0028432cd47e405a18ba92f2589d9c597a43d0ce7585935ff",
+   "answerMode": "all_required",
+   "requiredCount": 3,
+   "modelAnswer": "0종: 폭발성 가스 분위기가 지속적 또는 장기간 빈번하게 존재하는 장소. 1종: 정상 작동 중 가끔 발생할 가능성이 있는 장소. 2종: 정상 작동 중 발생할 가능성은 없지만 발생하더라도 단기간만 존재하는 장소.",
+   "requiredElements": [
+    "0종-지속적·장기간 빈번하게 존재",
+    "1종-정상 작동 중 가끔 발생 가능",
+    "2종-정상 작동 중 발생 가능성 없음, 발생해도 단기간만 존재"
+   ],
+   "validAnswerPool": null,
+   "acceptedVariants": [
+    "Zone 0/1/2 표기"
+   ],
+   "insufficientExamples": [
+    "0종이 가장 위험하다고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
+   "source": null
+  },
+  {
+   "id": "bpw-03",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "화학설비 및 그 부속설비를 사용하기 전에 안전검사내용을 점검해야 하는 경우를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (처음으로 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우)",
+   "format": "practical-written",
+   "contentHash": "0ca1b43335214b962c71d1122f16037ccb84099f660e8925086a96b5210c5ba3",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (처음으로 사용하는 경우, 분해·개조·수리한 경우, 계속하여 1개월 이상 사용하지 않은 후 다시 사용하는 경우)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "처음으로 사용하는 경우",
+    "분해하거나 개조 또는 수리를 한 경우",
+    "계속하여 1개월 이상 사용하지 아니한 후 다시 사용하는 경우"
+   ],
+   "acceptedVariants": [
+    "신규 사용 시",
+    "수리 후 재사용 시",
+    "장기 미사용 후 재사용 시"
+   ],
+   "insufficientExamples": [
+    "점검해야 할 때 점검한다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제277조제1항",
+    "article": "제277조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "bpw-04",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "특수화학설비의 이상 상태 발생 시 폭발·화재·위험물 누출을 방지하기 위한 긴급차단장치 등의 조치를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (예: 원재료 공급의 긴급차단, 제품 등의 방출, 불활성가스 주입)",
+   "format": "practical-written",
+   "contentHash": "d977e6f3f8fd11eee5e849b7289b0d5ec0ee23bd28675c246dc591848c837636",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 원재료 공급의 긴급차단, 제품 등의 방출, 불활성가스 주입)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "원재료 공급의 긴급차단",
+    "제품 등의 방출",
+    "불활성가스의 주입",
+    "냉각용수 등의 공급"
+   ],
+   "acceptedVariants": [
+    "원료 공급 차단",
+    "냉각수 공급"
+   ],
+   "insufficientExamples": [
+    "비상시에 조치한다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제275조제1항",
+    "article": "제275조제1항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "bpw-05",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "건설공사 계획·설계·시공 단계에서 작성하는 안전보건대장의 명칭을 단계 순서대로 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장",
+   "format": "practical-written",
+   "contentHash": "633a2c1f7cca56cce25c22f066292f895b67d02182cb152ecd8f548b79dfd8ec",
+   "answerMode": "all_required",
+   "requiredCount": 3,
+   "modelAnswer": "계획단계 기본안전보건대장, 설계단계 설계안전보건대장, 시공단계 공사안전보건대장",
+   "requiredElements": [
+    "계획단계-기본안전보건대장",
+    "설계단계-설계안전보건대장",
+    "시공단계-공사안전보건대장"
+   ],
+   "validAnswerPool": null,
+   "acceptedVariants": [
+    "기본·설계·공사안전보건대장 순서 표기"
+   ],
+   "insufficientExamples": [
+    "안전보건대장을 작성한다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
+   "source": {
+    "name": "산업안전보건법 제67조제1항",
+    "article": "제67조제1항",
+    "url": "https://www.law.go.kr/lsInfoR.do?chrClsCd=010202&efYd=20260601&lsiSeq=283449"
+   }
+  },
+  {
+   "id": "bpw-06",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "건설재해예방전문지도기관 기술지도계약 체결 대상 공사의 기준을 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "공사금액 1억원 이상 120억원 미만인 공사(토목공사업은 150억원 미만), 건축법 제11조에 따른 건축허가 대상 공사, 단 공사기간 1개월 미만인 공사는 제외된다.",
+   "format": "practical-written",
+   "contentHash": "9e31272d0c84d1f11973ab0bdb9e600ea149d1eae25b2158b2f1b4f57fbdb38e",
+   "answerMode": "all_required",
+   "requiredCount": 3,
+   "modelAnswer": "공사금액 1억원 이상 120억원 미만인 공사(토목공사업은 150억원 미만), 건축법 제11조에 따른 건축허가 대상 공사, 단 공사기간 1개월 미만인 공사는 제외된다.",
+   "requiredElements": [
+    "공사금액 1억원 이상 120억원 미만(토목 150억원 미만)",
+    "건축허가 대상 공사",
+    "공사기간 1개월 미만 공사 제외"
+   ],
+   "validAnswerPool": null,
+   "acceptedVariants": [
+    "1억~120억 미만 표기"
+   ],
+   "insufficientExamples": [
+    "일정 규모 이상 공사라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
+   "source": {
+    "name": "산업안전보건법 시행령 제59조제1항",
+    "article": "제59조제1항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "bpw-07",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "위험성평가의 실시 순서를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "① 유해·위험 요인 파악 ② 위험성 크기가 허용 가능한 수준인지 결정 ③ 허용 불가능한 경우 위험성을 허용 가능한 수준으로 줄이기 위한 개선대책 수립·이행",
+   "format": "practical-written",
+   "contentHash": "d2ef19688f4134643eccbe7cdc621452fccb355d675d4417def434df23250419",
+   "answerMode": "all_required",
+   "requiredCount": 3,
+   "modelAnswer": "① 유해·위험 요인 파악 ② 위험성 크기가 허용 가능한 수준인지 결정 ③ 허용 불가능한 경우 위험성을 허용 가능한 수준으로 줄이기 위한 개선대책 수립·이행",
+   "requiredElements": [
+    "유해·위험 요인 파악",
+    "위험성 크기의 허용 가능 수준 결정",
+    "개선대책 수립·이행"
+   ],
+   "validAnswerPool": null,
+   "acceptedVariants": [
+    "위험요인 파악-위험성 결정-감소대책 순서 표기"
+   ],
+   "insufficientExamples": [
+    "위험성을 평가하고 대책을 세운다라고만 쓴 경우(결정 단계 누락)"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
+   "source": {
+    "name": "산업안전보건법 시행규칙 제37조제1항",
+    "article": "제37조제1항",
+    "url": "https://www.law.go.kr/lsInfoR.do?lsiSeq=288431&chrClsCd=010202&efYd=20260801"
+   }
+  },
+  {
+   "id": "bpw-08",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "호흡용 보호구를 선정하기 전에 확인해야 할 사항을 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (예: 유해물질의 종류, 공기 중 농도, 산소농도·적정공기 여부)",
+   "format": "practical-written",
+   "contentHash": "54d9ad5ebf723232a71bfa2e410daba802d0d33bec56bbb3585320fd75569fc3",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 유해물질의 종류, 공기 중 농도, 산소농도·적정공기 여부)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "유해물질의 종류와 성상",
+    "공기 중 유해물질 농도",
+    "산소농도와 적정공기 유지 여부",
+    "작업 시간과 작업 강도",
+    "착용자의 얼굴 밀착성(피트 테스트)"
+   ],
+   "acceptedVariants": [
+    "물질 종류 확인",
+    "농도 측정"
+   ],
+   "insufficientExamples": [
+    "좋은 마스크를 고른다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": null
+  },
+  {
+   "id": "bpw-09",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "정전기 대책을 설비에 대한 조치와 인체 대전에 대한 조치로 나누어 각각 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "설비: 확실한 접지, 도전성 재료 사용, 가습, 점화원 우려 없는 제전장치 사용 중 조치. 인체: 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보 중 조치.",
+   "format": "practical-written",
+   "contentHash": "3445b425faad59aa84473daedd80852a99d200a1f42d85131730e7ab2768ee95",
+   "answerMode": "all_required",
+   "requiredCount": 2,
+   "modelAnswer": "설비: 확실한 접지, 도전성 재료 사용, 가습, 점화원 우려 없는 제전장치 사용 중 조치. 인체: 대전방지용 안전화·제전복 착용, 제전용구 사용, 작업장 바닥 도전성 확보 중 조치.",
+   "requiredElements": [
+    "설비-접지·도전성 재료·가습·제전장치 중 조치",
+    "인체-대전방지용 안전화·제전복·제전용구·바닥 도전성 중 조치"
+   ],
+   "validAnswerPool": null,
+   "acceptedVariants": [
+    "설비 접지와 인체 제전복 등 대표 조치 표기"
+   ],
+   "insufficientExamples": [
+    "정전기를 없앤다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 필수 요소를 모두 포함해야 정답이다.",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제325조제1항, 제325조제2항",
+    "article": "제325조제1항, 제325조제2항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
+   "id": "bpw-10",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "건설공사 유해위험방지계획서 제출 대상 공사를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (예: 지상높이 31미터 이상 건축물 건설공사, 터널 건설공사, 깊이 10미터 이상 굴착공사)",
+   "format": "practical-written",
+   "contentHash": "50911de36e952aaf1010168bddf6f04a3a0d4305a3dcbed7ab46f6071111e97f",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 지상높이 31미터 이상 건축물 건설공사, 터널 건설공사, 깊이 10미터 이상 굴착공사)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "지상높이 31미터 이상인 건축물 또는 인공구조물의 건설·개조·해체공사",
+    "연면적 3만제곱미터 이상인 건축물의 건설·개조·해체공사",
+    "최대 지간길이 50미터 이상인 다리의 건설·개조·해체공사",
+    "터널의 건설·개조·해체공사",
+    "깊이 10미터 이상인 굴착공사",
+    "연면적 5천제곱미터 이상인 냉동·냉장 창고시설의 설비공사 및 단열공사"
+   ],
+   "acceptedVariants": [
+    "31m 이상 건축물",
+    "10m 이상 굴착"
+   ],
+   "insufficientExamples": [
+    "큰 공사라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": {
+    "name": "산업안전보건법 시행령 제42조제3항",
+    "article": "제42조제3항",
+    "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=154005&chrClsCd=010202"
+   }
+  },
+  {
+   "id": "bpw-11",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "기계의 원동기·회전축·기어·풀리 등 위험 부위의 방호 조치를 3가지 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "유효 답안 중 서로 다른 3가지 (예: 덮개 설치, 울 설치, 슬리브 설치)",
+   "format": "practical-written",
+   "contentHash": "e57f1b7e511f053c86ca20bdba79e44f2a943e4ad2bd3e4a328f9bd71bdcd1ed",
+   "answerMode": "choose_n",
+   "requiredCount": 3,
+   "modelAnswer": "유효 답안 중 서로 다른 3가지 (예: 덮개 설치, 울 설치, 슬리브 설치)",
+   "requiredElements": [],
+   "validAnswerPool": [
+    "위험 부위에 덮개를 설치한다",
+    "위험 부위에 울을 설치한다",
+    "회전축에 슬리브를 설치한다",
+    "건널다리를 설치하고 안전난간과 미끄러지지 않는 발판을 갖춘다",
+    "키·핀 등 기계요소를 묻힘형으로 하거나 덮개를 설치한다",
+    "벨트 이음 부분에 돌출된 고정구를 사용하지 않는다"
+   ],
+   "acceptedVariants": [
+    "방호덮개 설치",
+    "울타리 설치(울의 의미인 경우)"
+   ],
+   "insufficientExamples": [
+    "조심해서 작업한다라고만 쓴 경우"
+   ],
+   "tolerance": null,
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 풀에서 서로 다른 요구 개수를 작성하면 정답이며 특정 항목을 필수로 요구하지 않는다. 풀 밖 답안도 out_of_pool_recognition 기준을 충족하면 인정한다.",
+   "source": {
+    "name": "산업안전보건기준에 관한 규칙 제87조제1항, 제87조제2항, 제87조제3항, 제87조제4항",
+    "article": "제87조제1항, 제87조제2항, 제87조제3항, 제87조제4항",
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=273603&efYd=20260302"
+   }
+  },
+  {
    "id": "pt-1",
    "subjectId": "san-practical",
    "unit": null,
@@ -6368,6 +9398,225 @@
     "scoringBasis": null
    },
    "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-안전조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않으며, 부정 표현으로 의미가 반대가 된 답안은 인정하지 않는다. 문제에서 요구하지 않은 요소를 누락했다는 이유로 감점하지 않는다. 이미지 제작 후 실제 이미지 속 요소와 답안 일치를 별도 검증한다. 채점 제외 항목(운전자 안전벨트 착용)을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다(scoring_excluded_notice)."
+  },
+  {
+   "id": "bpt-01",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "바닥 개구부가 있는 건축물 내부 작업 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "format": "practical-task",
+   "contentHash": "753c3df9c5065944ef518a49eb6f51af6b3e918ef618e412efbc2f8fa6ed6095",
+   "requiredCount": 2,
+   "publicSituation": "건축물 내부에서 자재를 운반하는 건설 현장이다. (AI 생성 이미지)",
+   "imageFile": "/sanangi/bpt-01.webp",
+   "validAnswers": [
+    {
+     "groupId": "bpt-01-g1",
+     "hazard": "개구부에 덮개·안전난간이 없어 추락할 위험",
+     "measure": "개구부에 덮개를 설치하거나 안전난간을 설치하고 출입을 통제한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-01-g2",
+     "hazard": "작업자가 안전모를 착용하지 않아 낙하물·충돌 시 머리 부상 위험",
+     "measure": "안전모를 착용하고 턱끈을 조인다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-01-g3",
+     "hazard": "바닥 케이블·공구에 걸려 넘어질 위험",
+     "measure": "통로와 작업구역의 케이블·공구를 정리·고정한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    }
+   ],
+   "disasterType": {
+    "modelAnswer": "추락",
+    "acceptedVariants": [
+     "떨어짐"
+    ],
+    "requiredCount": 1,
+    "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
+   },
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+  },
+  {
+   "id": "bpt-02",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "지반 굴착 트렌치 작업 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "format": "practical-task",
+   "contentHash": "d6edf7dfb5dbdc42d3dc3f8f3d5420686b6af4e50384ef9058192a1cde8e9d80",
+   "requiredCount": 2,
+   "publicSituation": "지하 매설물을 설치하기 위해 지반을 굴착한 건설 현장이다. (AI 생성 이미지)",
+   "imageFile": "/sanangi/bpt-02.webp",
+   "validAnswers": [
+    {
+     "groupId": "bpt-02-g1",
+     "hazard": "흙막이 지보공 없이 수직으로 굴착해 토사가 붕괴할 위험",
+     "measure": "흙막이 지보공을 설치하거나 굴착면 기울기 기준을 유지한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-02-g2",
+     "hazard": "굴착 토사가 굴착 상단 가장자리에 쌓여 낙하·붕괴를 유발할 위험",
+     "measure": "토사를 굴착 가장자리에서 떨어진 곳에 적치하고 낙하 방지 조치를 한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-02-g3",
+     "hazard": "작업자가 안전모를 착용하지 않아 낙하 토사·물체에 머리 부상 위험",
+     "measure": "안전모를 착용하고 턱끈을 조인다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-02-g4",
+     "hazard": "트렌치 출입용 사다리가 없어 비상 대피가 어려울 위험",
+     "measure": "안전한 출입용 사다리·통로를 설치한다",
+     "imageVerdict": "AMBIGUOUS",
+     "scoringExcluded": true,
+     "scoringExcludedNotice": "이미지에서 해당 위험요인을 단정하기 어려워(AMBIGUOUS) 채점에서 제외했다. 조치 자체는 올바르므로 작성했다는 이유만으로 오답 처리하지 않으며, 다른 유효 답안 쌍으로 대체해 채점한다."
+    }
+   ],
+   "disasterType": {
+    "modelAnswer": "붕괴",
+    "acceptedVariants": [
+     "토사 붕괴",
+     "무너짐"
+    ],
+    "requiredCount": 1,
+    "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
+   },
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+  },
+  {
+   "id": "bpt-03",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "회전축과 벨트·풀리가 있는 기계 가공 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "format": "practical-task",
+   "contentHash": "5d24b2fe44f1bb1e1287f4374be1edf7a86171faeb99873e2befdcbb77ff4563",
+   "requiredCount": 2,
+   "publicSituation": "기계 설비로 금속 부품을 가공하는 작업장이다. (AI 생성 이미지)",
+   "imageFile": "/sanangi/bpt-03.webp",
+   "validAnswers": [
+    {
+     "groupId": "bpt-03-g1",
+     "hazard": "벨트·풀리에 덮개·울이 없어 신체·의복이 감길 위험",
+     "measure": "벨트·풀리 등 위험 부위에 덮개 또는 울을 설치한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-03-g2",
+     "hazard": "길게 돌출된 회전축에 덮개·슬리브가 없어 감길 위험",
+     "measure": "회전축에 덮개 또는 슬리브를 설치한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-03-g3",
+     "hazard": "천 장갑을 낀 손을 회전 부위 가까이에 대어 감길 위험",
+     "measure": "회전 부위 작업 시 장갑을 벗고 손을 위험 부위에 접근시키지 않는다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    }
+   ],
+   "disasterType": {
+    "modelAnswer": "끼임",
+    "acceptedVariants": [
+     "감김",
+     "말림"
+    ],
+    "requiredCount": 1,
+    "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
+   },
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
+  },
+  {
+   "id": "bpt-04",
+   "subjectId": "san-practical",
+   "unit": null,
+   "kind": "practical",
+   "difficulty": null,
+   "frequency": null,
+   "question": "탁상 연삭기 가공 장면에서 이 작업에서 발생할 수 있는 재해 유형 1가지와, 위험요인·안전조치를 서로 대응시켜 2쌍 쓰시오.",
+   "options": [],
+   "answer": null,
+   "explanation": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다.",
+   "format": "practical-task",
+   "contentHash": "a31a04508e5a5b3e5110dc2d7f70b1ff2e633050615bd994ab564fae4c2d479b",
+   "requiredCount": 2,
+   "publicSituation": "작업장에서 금속재를 연삭 가공하는 현장이다. (AI 생성 이미지)",
+   "imageFile": "/sanangi/bpt-04.webp",
+   "validAnswers": [
+    {
+     "groupId": "bpt-04-g1",
+     "hazard": "숫돌에 보호덮개가 없어 파손 시 파편이 비산할 위험",
+     "measure": "숫돌에 보호덮개를 설치하고 노출 범위를 기준 이내로 유지한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-04-g2",
+     "hazard": "작업자가 보안경·안면보호구를 착용하지 않아 비산 입자에 눈 부상 위험",
+     "measure": "보안경 또는 안면보호구를 착용한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    },
+    {
+     "groupId": "bpt-04-g3",
+     "hazard": "금속재를 숫돌 측면부에 대어 숫돌 파손 위험",
+     "measure": "숫돌 측면 사용을 금지하고 정면부로 작업한다",
+     "imageVerdict": "CONFIRMED",
+     "scoringExcluded": false,
+     "scoringExcludedNotice": null
+    }
+   ],
+   "disasterType": {
+    "modelAnswer": "비래",
+    "acceptedVariants": [
+     "날아옴",
+     "파편 비산"
+    ],
+    "requiredCount": 1,
+    "scoringBasis": "재해 유형은 위험요인·안전조치 쌍과 별도로 채점한다. 서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다."
+   },
+   "scoringBasis": "서비스 자체 학습용 채점 기준이며 큐넷 공식 채점 기준이 아니다. 유효 답안 중 서로 다른 2쌍을 위험요인-조치가 대응되게 작성해야 정답이다. 같은 위험요인의 표현만 바꾼 중복은 인정하지 않는다. CONFIRMED 위험요인만 채점하며, 채점 제외 항목을 작성해도 무조건 오답으로 처리하지 않고 제외 사유를 안내하며 대체 답안으로 채점한다. AI로 생성한 이미지이며 큐넷 기출 영상이나 공식 이미지가 아니다."
   }
  ]
 }
