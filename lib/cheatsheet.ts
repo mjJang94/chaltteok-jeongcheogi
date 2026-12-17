@@ -929,4 +929,41 @@ export const CHEATSHEET: SheetSection[] = [
       "SELECT 실행 순서: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
     ],
   },
+  {
+    id: "window-functions",
+    title: "SQL 윈도우 함수와 순위",
+    group: "실기 코딩",
+    tables: [
+      {
+        caption: "순위 함수 비교 (점수 90, 90, 80인 경우)",
+        head: ["함수", "결과", "특징"],
+        rows: [
+          ["ROW_NUMBER()", "1, 2, 3", "동점이어도 서로 다른 번호"],
+          ["RANK()", "1, 1, 3", "동점 같은 순위, 다음 순위 건너뜀"],
+          ["DENSE_RANK()", "1, 1, 2", "동점 같은 순위, 건너뛰지 않음"],
+        ],
+      },
+      {
+        caption: "자주 쓰는 윈도우 함수",
+        head: ["함수", "용도"],
+        rows: [
+          ["SUM(열) OVER (ORDER BY 열)", "누적 합계"],
+          ["LAG(열) / LEAD(열)", "이전 행 / 다음 행의 값"],
+          ["NTILE(n)", "전체를 n개 그룹으로 나눔"],
+        ],
+      },
+    ],
+    codes: [
+      {
+        caption: "부서별 급여 순위",
+        lang: "SQL",
+        code: "SELECT name, dept, salary,\n       RANK() OVER (PARTITION BY dept\n                    ORDER BY salary DESC) AS rnk\nFROM emp;",
+      },
+    ],
+    notes: [
+      "PARTITION BY는 그룹 나누기, ORDER BY는 그룹 안 정렬 기준",
+      "윈도우 함수는 행을 합치지 않으므로 GROUP BY와 결과가 다름",
+      "순위 결과로 거르려면 서브쿼리로 감싸서 바깥에서 조건을 건다",
+    ],
+  },
 ];
