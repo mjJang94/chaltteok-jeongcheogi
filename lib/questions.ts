@@ -23,6 +23,7 @@ import { BATCH7 } from "./questions-batch7";
 import { BATCH8 } from "./questions-batch8";
 import { BATCH9 } from "./questions-batch9";
 import { BATCH10 } from "./questions-batch10";
+import { BATCH11 } from "./questions-batch11";
 
 // 시드 문제. 기출 개념을 응용한 자체 제작 문제이며, 코딩 문제는 실행 검증 완료.
 const SEED: Question[] = [
@@ -235,6 +236,7 @@ export const QUESTIONS: Question[] = [
   ...BATCH8,
   ...BATCH9,
   ...BATCH10,
+  ...BATCH11,
 ].map(shuffleOptions);
 
 // 히스토리 조회용: 현재 문제은행 + 교체로 빠진 보관 문제
