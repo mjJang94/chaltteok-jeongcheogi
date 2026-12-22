@@ -3,14 +3,15 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { SignInButton } from "@clerk/nextjs";
 import { clerkClient } from "@clerk/nextjs/server";
-import { count, desc, sql } from "drizzle-orm";
+import { count, desc, ilike, inArray, or, sql } from "drizzle-orm";
 import { getAdminUser, hasClerkBackend } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { attempts, entitlements, reports } from "@/lib/db/schema";
 import { ALL_QUESTIONS } from "@/lib/questions";
 import { SANANGI_QUESTIONS } from "@/lib/sanangi/data";
 import MochiLoading from "@/components/MochiLoading";
-import { grantEntitlement, revokeEntitlement } from "./actions";
+import { deleteReport, grantEntitlement, revokeEntitlement } from "./actions";
+import ConfirmButton from "./ConfirmButton";
 
 export const metadata = {
   title: "관리자 콘솔 | 찰떡 시리즈",
@@ -29,6 +30,158 @@ const SCOPE_LABEL: Record<string, string> = {
   written: "필기",
   practical: "실기",
 };
+
+// 서버 액션이 돌아올 때 붙여주는 결과 표시를 쉬운 문구로 바꾼다.
+const RESULT_MESSAGE: Record<string, { text: string; error?: boolean }> = {
+  "grant-ok": { text: "이용권을 부여했어요. 아래 목록에서 확인할 수 있어요." },
+  "grant-updated": {
+    text: "이미 있던 이용권을 갱신했어요. 만료일은 더 늦은 날짜로 맞췄고, 요금제는 새로 고른 값으로 바꿨어요.",
+  },
+  "grant-not-found": {
+    text: "그 이메일로 가입한 회원을 찾지 못했어요. 이메일 철자를 확인해주세요.",
+    error: true,
+  },
+  "grant-lookup-failed": {
+    text: "회원 정보를 확인하지 못했어요. 잠시 뒤 다시 시도해주세요.",
+    error: true,
+  },
+  "grant-invalid": {
+    text: "입력한 내용을 확인해주세요. 회원 이메일 또는 회원 번호와 만료일이 필요해요.",
+    error: true,
+  },
+  "grant-nodb": {
+    text: "기록 저장소가 연결되지 않아 처리하지 못했어요.",
+    error: true,
+  },
+  "revoke-ok": { text: "이용권을 회수했어요." },
+  "report-done": { text: "오류 신고를 처리 완료로 지웠어요." },
+  "report-invalid": { text: "처리하지 못했어요. 새로고침 후 다시 시도해주세요.", error: true },
+  "report-nodb": {
+    text: "기록 저장소가 연결되지 않아 처리하지 못했어요.",
+    error: true,
+  },
+};
+const ENTITLEMENT_MESSAGES = new Set([
+  "grant-ok",
+  "grant-updated",
+  "grant-not-found",
+  "grant-lookup-failed",
+  "grant-invalid",
+  "grant-nodb",
+  "revoke-ok",
+]);
+
+// 섹션마다 페이징·검색 상태가 따로 있어, 링크와 폼이 다른 섹션 상태를
+// 지우지 않도록 현재 주소를 함께 들고 다닌다.
+type AdminParams = {
+  members?: string;
+  q?: string;
+  ent?: string;
+  eq?: string;
+  rep?: string;
+  msg?: string;
+};
+const STATE_KEYS = ["members", "q", "ent", "eq", "rep"] as const;
+
+function adminHref(
+  current: AdminParams,
+  overrides: Partial<AdminParams>,
+  anchor: string
+): string {
+  const params = new URLSearchParams();
+  for (const key of STATE_KEYS) {
+    const value = key in overrides ? overrides[key] : current[key];
+    if (value) params.set(key, value);
+  }
+  const qs = params.toString();
+  return `/admin${qs ? `?${qs}` : ""}#${anchor}`;
+}
+
+function backValue(current: AdminParams): string {
+  const params = new URLSearchParams();
+  for (const key of STATE_KEYS) {
+    if (current[key]) params.set(key, current[key]);
+  }
+  return params.toString();
+}
+
+// 검색 폼 제출 때 다른 섹션 상태가 사라지지 않게 숨은 값으로 함께 보낸다.
+function HiddenState({
+  current,
+  except,
+}: {
+  current: AdminParams;
+  except: readonly string[];
+}) {
+  return (
+    <>
+      {STATE_KEYS.filter((key) => !except.includes(key) && current[key]).map(
+        (key) => (
+          <input key={key} type="hidden" name={key} value={current[key]} />
+        )
+      )}
+    </>
+  );
+}
+
+function ResultBanner({ msg }: { msg?: string }) {
+  const result = msg ? RESULT_MESSAGE[msg] : undefined;
+  if (!result) return null;
+  return (
+    <p
+      role="status"
+      className={`mb-4 rounded-2xl border bg-bg2 px-4 py-3 text-sm font-bold ${
+        result.error ? "border-coral text-coral" : "border-gold text-gold"
+      }`}
+    >
+      {result.text}
+    </p>
+  );
+}
+
+function Pagination({
+  page,
+  totalPages,
+  hrefFor,
+  label,
+}: {
+  page: number;
+  totalPages: number;
+  hrefFor: (p: number) => string;
+  label: string;
+}) {
+  const buttonClass = "rounded-xl border border-line px-4 py-2 text-sm font-bold";
+  return (
+    <nav
+      aria-label={label}
+      className="mt-4 flex items-center justify-center gap-3"
+    >
+      {page > 1 ? (
+        <Link
+          href={hrefFor(page - 1)}
+          className={`${buttonClass} hover:border-gold hover:text-gold`}
+        >
+          이전
+        </Link>
+      ) : (
+        <span className={`${buttonClass} text-faint opacity-50`}>이전</span>
+      )}
+      <span className="text-sm font-bold text-muted">
+        {page} / {totalPages}
+      </span>
+      {page < totalPages ? (
+        <Link
+          href={hrefFor(page + 1)}
+          className={`${buttonClass} hover:border-gold hover:text-gold`}
+        >
+          다음
+        </Link>
+      ) : (
+        <span className={`${buttonClass} text-faint opacity-50`}>다음</span>
+      )}
+    </nav>
+  );
+}
 
 function koreanDateTime(d: Date): string {
   return d.toLocaleString("ko-KR", {
@@ -81,9 +234,22 @@ function Empty({ text }: { text: string }) {
   return <p className="text-sm text-muted">{text}</p>;
 }
 
-const MEMBERS_PER_PAGE = 20;
+const PER_PAGE = 20;
 
-async function Members({ page, query }: { page: number; query: string }) {
+function parsePage(raw: string | undefined): number {
+  const parsed = Number.parseInt(raw ?? "1", 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
+async function Members({
+  page,
+  query,
+  params,
+}: {
+  page: number;
+  query: string;
+  params: AdminParams;
+}) {
   if (!hasClerkBackend()) {
     return (
       <Empty text="회원 목록은 서버에 로그인 서비스 키가 연결되면 표시돼요." />
@@ -97,8 +263,8 @@ async function Members({ page, query }: { page: number; query: string }) {
   try {
     const client = await clerkClient();
     result = await client.users.getUserList({
-      limit: MEMBERS_PER_PAGE,
-      offset: (page - 1) * MEMBERS_PER_PAGE,
+      limit: PER_PAGE,
+      offset: (page - 1) * PER_PAGE,
       orderBy: "-created_at",
       ...(query ? { query } : {}),
     });
@@ -111,18 +277,15 @@ async function Members({ page, query }: { page: number; query: string }) {
     );
   }
   const { data, totalCount } = result;
-  const totalPages = Math.max(1, Math.ceil(totalCount / MEMBERS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(totalCount / PER_PAGE));
 
-  const pageButtonClass =
-    "rounded-xl border border-line px-4 py-2 text-sm font-bold";
-  const pageHref = (p: number) =>
-    `/admin?members=${p}${query ? `&q=${encodeURIComponent(query)}` : ""}#members`;
   return (
     <>
       <form
         action="/admin#members"
         className="mb-4 flex flex-wrap items-center gap-2"
       >
+        <HiddenState current={params} except={["members", "q"]} />
         <label className="sr-only" htmlFor="member-search">
           이메일로 회원 검색
         </label>
@@ -142,7 +305,7 @@ async function Members({ page, query }: { page: number; query: string }) {
         </button>
         {query && (
           <Link
-            href="/admin#members"
+            href={adminHref(params, { members: undefined, q: undefined }, "members")}
             className="rounded-xl border border-line px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold"
           >
             초기화
@@ -188,38 +351,12 @@ async function Members({ page, query }: { page: number; query: string }) {
           ))}
         </ul>
       )}
-      <nav
-        aria-label="회원 목록 페이지 이동"
-        className="mt-4 flex items-center justify-center gap-3"
-      >
-        {page > 1 ? (
-          <Link
-            href={pageHref(page - 1)}
-            className={`${pageButtonClass} hover:border-gold hover:text-gold`}
-          >
-            이전
-          </Link>
-        ) : (
-          <span className={`${pageButtonClass} text-faint opacity-50`}>
-            이전
-          </span>
-        )}
-        <span className="text-sm font-bold text-muted">
-          {page} / {totalPages}
-        </span>
-        {page < totalPages ? (
-          <Link
-            href={pageHref(page + 1)}
-            className={`${pageButtonClass} hover:border-gold hover:text-gold`}
-          >
-            다음
-          </Link>
-        ) : (
-          <span className={`${pageButtonClass} text-faint opacity-50`}>
-            다음
-          </span>
-        )}
-      </nav>
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        hrefFor={(p) => adminHref(params, { members: String(p) }, "members")}
+        label="회원 목록 페이지 이동"
+      />
     </>
   );
 }
@@ -227,15 +364,17 @@ async function Members({ page, query }: { page: number; query: string }) {
 async function AdminContent({
   searchParams,
 }: {
-  searchParams: Promise<{ members?: string; q?: string }>;
+  searchParams: Promise<AdminParams>;
 }) {
   await connection();
   const admin = await getAdminUser();
   const params = await searchParams;
-  const parsedPage = Number.parseInt(params.members ?? "1", 10);
-  const memberPage =
-    Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const memberPage = parsePage(params.members);
   const memberQuery = (params.q ?? "").trim().slice(0, 100);
+  const entitlementPage = parsePage(params.ent);
+  const entitlementQuery = (params.eq ?? "").trim().slice(0, 100);
+  const reportPage = parsePage(params.rep);
+  const back = backValue(params);
 
   if (!admin) {
     return (
@@ -259,7 +398,7 @@ async function AdminContent({
   let todayAttempts = 0;
   let reportCount = 0;
   let entitlementByExam: { examId: string; total: number }[] = [];
-  let recentReports: (typeof reports.$inferSelect)[] = [];
+  let reportRows: (typeof reports.$inferSelect)[] = [];
   let topQuestions: {
     examId: string;
     questionId: string;
@@ -270,6 +409,8 @@ async function AdminContent({
   let entitlementRows: ((typeof entitlements.$inferSelect) & {
     expired: boolean;
   })[] = [];
+  let entitlementListTotal = 0;
+  const emailByUserId = new Map<string, string>();
 
   if (db) {
     const [summary] = await db
@@ -291,11 +432,14 @@ async function AdminContent({
       .from(entitlements)
       .groupBy(entitlements.examId);
 
-    recentReports = await db
+    const reportTotalPages = Math.max(1, Math.ceil(reportCount / PER_PAGE));
+    const reportPageClamped = Math.min(reportPage, reportTotalPages);
+    reportRows = await db
       .select()
       .from(reports)
       .orderBy(desc(reports.createdAt))
-      .limit(30);
+      .limit(PER_PAGE)
+      .offset((reportPageClamped - 1) * PER_PAGE);
 
     const questionStats = {
       examId: attempts.examId,
@@ -325,6 +469,48 @@ async function AdminContent({
         .limit(15)
     ).map((r) => ({ ...r, correct: Number(r.correct) }));
 
+    // 이용권 검색: 회원 번호는 저장소에서, 이메일은 로그인 서비스에서
+    // 찾아 회원 번호로 바꿔 함께 맞춘다.
+    let entitlementWhere = undefined;
+    if (entitlementQuery) {
+      const pattern = `%${entitlementQuery.replace(/[%_\\]/g, "\\$&")}%`;
+      const conditions = [ilike(entitlements.userId, pattern)];
+      if (hasClerkBackend()) {
+        try {
+          const client = await clerkClient();
+          const { data } = await client.users.getUserList({
+            query: entitlementQuery,
+            limit: 100,
+          });
+          if (data.length > 0) {
+            conditions.push(
+              inArray(
+                entitlements.userId,
+                data.map((u) => u.id)
+              )
+            );
+          }
+        } catch {
+          // 이메일 검색이 안 되면 회원 번호 검색만으로 보여준다.
+        }
+      }
+      entitlementWhere = or(...conditions);
+    }
+
+    const [entitlementSummary] = await db
+      .select({ total: count() })
+      .from(entitlements)
+      .where(entitlementWhere);
+    entitlementListTotal = entitlementSummary?.total ?? 0;
+    const entitlementTotalPages = Math.max(
+      1,
+      Math.ceil(entitlementListTotal / PER_PAGE)
+    );
+    const entitlementPageClamped = Math.min(
+      entitlementPage,
+      entitlementTotalPages
+    );
+
     entitlementRows = await db
       .select({
         id: entitlements.id,
@@ -338,8 +524,29 @@ async function AdminContent({
         expired: sql<boolean>`${entitlements.expiresAt} < now()`,
       })
       .from(entitlements)
+      .where(entitlementWhere)
       .orderBy(desc(entitlements.createdAt))
-      .limit(50);
+      .limit(PER_PAGE)
+      .offset((entitlementPageClamped - 1) * PER_PAGE);
+
+    // 목록에 보이는 회원의 이메일을 한 번에 조회한다.
+    // 실패하면 회원 번호만으로 보여준다.
+    const userIds = [...new Set(entitlementRows.map((e) => e.userId))];
+    if (userIds.length > 0 && hasClerkBackend()) {
+      try {
+        const client = await clerkClient();
+        const { data } = await client.users.getUserList({
+          userId: userIds,
+          limit: 100,
+        });
+        for (const u of data) {
+          const email = u.primaryEmailAddress?.emailAddress;
+          if (email) emailByUserId.set(u.id, email);
+        }
+      } catch {
+        // 이메일 조회 실패 시 회원 번호로 폴백
+      }
+    }
   }
 
   const rate = totalAttempts
@@ -348,6 +555,16 @@ async function AdminContent({
   const entitlementTotal = entitlementByExam.reduce(
     (sum, r) => sum + r.total,
     0
+  );
+  const reportTotalPages = Math.max(1, Math.ceil(reportCount / PER_PAGE));
+  const reportPageClamped = Math.min(reportPage, reportTotalPages);
+  const entitlementTotalPages = Math.max(
+    1,
+    Math.ceil(entitlementListTotal / PER_PAGE)
+  );
+  const entitlementPageClamped = Math.min(
+    entitlementPage,
+    entitlementTotalPages
   );
 
   const cards: [string, string][] = [
@@ -368,6 +585,8 @@ async function AdminContent({
   const inputClass =
     "w-full rounded-xl border border-line bg-bg2 px-3.5 py-2.5 text-sm text-ink outline-none focus:border-gold";
   const labelClass = "block text-[13px] font-bold text-muted";
+  const smallButtonClass =
+    "cursor-pointer rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-coral hover:border-coral";
 
   return (
     <>
@@ -388,12 +607,17 @@ async function AdminContent({
         ))}
       </div>
 
-      <Section title="오류 신고">
-        {recentReports.length === 0 ? (
+      <Section title="오류 신고" id="reports">
+        {params.msg?.startsWith("report-") && <ResultBanner msg={params.msg} />}
+        <p className="mb-3 text-sm text-muted">
+          전체 {reportCount.toLocaleString()}건 · {reportPageClamped} /{" "}
+          {reportTotalPages}페이지
+        </p>
+        {reportRows.length === 0 ? (
           <Empty text="접수된 오류 신고가 없어요." />
         ) : (
           <ul className="grid gap-2">
-            {recentReports.map((r) => {
+            {reportRows.map((r) => {
               const text = questionText(r.examId, r.questionId);
               const href = questionLink(r.examId, r.questionId);
               return (
@@ -408,14 +632,25 @@ async function AdminContent({
                     <span className="text-xs text-faint">
                       문제 {r.questionId} · {koreanDateTime(r.createdAt)}
                     </span>
-                    {href && (
-                      <Link
-                        href={href}
-                        className="ml-auto text-xs font-bold text-gold hover:underline"
-                      >
-                        문제 보러 가기
-                      </Link>
-                    )}
+                    <span className="ml-auto flex items-center gap-3">
+                      {href && (
+                        <Link
+                          href={href}
+                          className="text-xs font-bold text-gold hover:underline"
+                        >
+                          문제 보러 가기
+                        </Link>
+                      )}
+                      <form action={deleteReport}>
+                        <input type="hidden" name="id" value={r.id} />
+                        <input type="hidden" name="back" value={back} />
+                        <ConfirmButton
+                          label="처리 완료"
+                          message="이 오류 신고를 처리 완료로 지울까요? 지우면 되돌릴 수 없어요."
+                          className={smallButtonClass}
+                        />
+                      </form>
+                    </span>
                   </div>
                   {text && (
                     <p className="mt-1.5 truncate font-semibold">{text}</p>
@@ -426,6 +661,12 @@ async function AdminContent({
             })}
           </ul>
         )}
+        <Pagination
+          page={reportPageClamped}
+          totalPages={reportTotalPages}
+          hrefFor={(p) => adminHref(params, { rep: String(p) }, "reports")}
+          label="오류 신고 목록 페이지 이동"
+        />
       </Section>
 
       <Section title="문제별 통계">
@@ -480,17 +721,21 @@ async function AdminContent({
         )}
       </Section>
 
-      <Section title="이용권 관리">
+      <Section title="이용권 관리" id="entitlements">
+        {params.msg && ENTITLEMENT_MESSAGES.has(params.msg) && (
+          <ResultBanner msg={params.msg} />
+        )}
         <form
           action={grantEntitlement}
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
+          <input type="hidden" name="back" value={back} />
           <label className={labelClass}>
-            회원 번호
+            회원 이메일 또는 회원 번호
             <input
-              name="userId"
+              name="target"
               required
-              placeholder="회원 목록의 회원 번호"
+              placeholder="이메일 전체 또는 회원 번호"
               className={`${inputClass} mt-1.5`}
             />
           </label>
@@ -542,12 +787,60 @@ async function AdminContent({
         )}
 
         <div className="mt-6">
+          <form
+            action="/admin#entitlements"
+            className="mb-4 flex flex-wrap items-center gap-2"
+          >
+            <HiddenState current={params} except={["ent", "eq"]} />
+            <label className="sr-only" htmlFor="entitlement-search">
+              이메일 또는 회원 번호로 이용권 검색
+            </label>
+            <input
+              id="entitlement-search"
+              name="eq"
+              type="search"
+              defaultValue={entitlementQuery}
+              placeholder="이메일 또는 회원 번호 일부"
+              className="min-w-0 flex-1 rounded-xl border border-line bg-bg2 px-3.5 py-2.5 text-sm text-ink outline-none focus:border-gold sm:max-w-sm"
+            />
+            <button
+              type="submit"
+              className="cursor-pointer rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
+            >
+              검색
+            </button>
+            {entitlementQuery && (
+              <Link
+                href={adminHref(
+                  params,
+                  { ent: undefined, eq: undefined },
+                  "entitlements"
+                )}
+                className="rounded-xl border border-line px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold"
+              >
+                초기화
+              </Link>
+            )}
+          </form>
+          <p className="mb-3 text-sm text-muted">
+            {entitlementQuery
+              ? `“${entitlementQuery}” 검색 결과 ${entitlementListTotal.toLocaleString()}개`
+              : `전체 이용권 ${entitlementListTotal.toLocaleString()}개`}{" "}
+            · {entitlementPageClamped} / {entitlementTotalPages}페이지
+          </p>
           {entitlementRows.length === 0 ? (
-            <Empty text="부여된 이용권이 없어요." />
+            <Empty
+              text={
+                entitlementQuery
+                  ? "검색 결과가 없어요. 다른 이메일이나 회원 번호로 찾아보세요."
+                  : "부여된 이용권이 없어요."
+              }
+            />
           ) : (
             <ul className="grid gap-2">
               {entitlementRows.map((e) => {
                 const expired = e.expired;
+                const email = emailByUserId.get(e.userId);
                 return (
                   <li
                     key={e.id}
@@ -558,8 +851,15 @@ async function AdminContent({
                       {PLAN_LABEL[e.plan] ?? e.plan} ·{" "}
                       {SCOPE_LABEL[e.scope] ?? e.scope}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-muted">
-                      회원 {e.userId}
+                    <span className="min-w-0 flex-1">
+                      <b className="block truncate">
+                        {email ?? `회원 ${e.userId}`}
+                      </b>
+                      {email && (
+                        <span className="text-xs text-faint">
+                          회원 번호 {e.userId}
+                        </span>
+                      )}
                     </span>
                     <span className={expired ? "text-coral" : "text-muted"}>
                       {koreanDateTime(e.expiresAt)}까지
@@ -567,23 +867,31 @@ async function AdminContent({
                     </span>
                     <form action={revokeEntitlement}>
                       <input type="hidden" name="id" value={e.id} />
-                      <button
-                        type="submit"
-                        className="cursor-pointer rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-coral hover:border-coral"
-                      >
-                        회수
-                      </button>
+                      <input type="hidden" name="back" value={back} />
+                      <ConfirmButton
+                        label="회수"
+                        message={`${email ?? "이 회원"}의 ${EXAM_LABEL[e.examId] ?? e.examId} ${PLAN_LABEL[e.plan] ?? e.plan} 이용권을 회수할까요?`}
+                        className={smallButtonClass}
+                      />
                     </form>
                   </li>
                 );
               })}
             </ul>
           )}
+          <Pagination
+            page={entitlementPageClamped}
+            totalPages={entitlementTotalPages}
+            hrefFor={(p) =>
+              adminHref(params, { ent: String(p) }, "entitlements")
+            }
+            label="이용권 목록 페이지 이동"
+          />
         </div>
       </Section>
 
       <Section title="최근 가입 회원" id="members">
-        <Members page={memberPage} query={memberQuery} />
+        <Members page={memberPage} query={memberQuery} params={params} />
       </Section>
     </>
   );
@@ -592,7 +900,7 @@ async function AdminContent({
 export default function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ members?: string; q?: string }>;
+  searchParams: Promise<AdminParams>;
 }) {
   return (
     <section className="py-10">
