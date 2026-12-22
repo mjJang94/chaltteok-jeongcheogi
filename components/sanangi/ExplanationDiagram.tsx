@@ -10,16 +10,23 @@ export default function ExplanationDiagram({
   return (
     <figure className="mt-3 max-w-full overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={diagram.src}
-        alt={diagram.alt}
-        className="h-auto w-full max-w-full rounded-2xl border border-line"
-      />
-      {diagram.caption && (
-        <figcaption className="mt-1.5 text-sm font-bold text-faint">
-          {diagram.caption}
-        </figcaption>
-      )}
+      <a
+        href={diagram.src}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="도식 크게 보기"
+        className="block"
+      >
+        <img
+          src={diagram.src}
+          alt={diagram.alt}
+          className="h-auto w-full max-w-full rounded-2xl border border-line"
+        />
+      </a>
+      <figcaption className="mt-1.5 text-sm font-bold text-faint">
+        {diagram.caption ? `${diagram.caption} · ` : ""}도식을 누르면 크게 볼
+        수 있어요.
+      </figcaption>
     </figure>
   );
 }

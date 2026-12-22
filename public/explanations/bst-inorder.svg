@@ -9,7 +9,7 @@
     <line x1="180" y1="138" x2="260" y2="190"/>
     <line x1="460" y1="138" x2="540" y2="190"/>
   </g>
-  <g font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <g font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff" text-anchor="middle">
     <circle cx="320" cy="52" r="26" fill="#3b8bff"/><text x="320" y="59">8</text>
     <circle cx="180" cy="128" r="26" fill="#232830" stroke="#4a5568"/><text x="180" y="135" fill="#e6dcc6">3</text>
     <circle cx="460" cy="128" r="26" fill="#232830" stroke="#4a5568"/><text x="460" y="135" fill="#e6dcc6">10</text>
@@ -17,10 +17,10 @@
     <circle cx="260" cy="200" r="26" fill="#232830" stroke="#4a5568"/><text x="260" y="207" fill="#e6dcc6">6</text>
     <circle cx="540" cy="200" r="26" fill="#232830" stroke="#4a5568"/><text x="540" y="207" fill="#e6dcc6">14</text>
   </g>
-  <g font-family="sans-serif" font-size="14" fill="#9aa7b8" text-anchor="middle">
+  <g font-family="sans-serif" font-size="17" fill="#9aa7b8" text-anchor="middle">
     <text x="180" y="92">왼쪽은 부모보다 작게</text>
     <text x="460" y="92">오른쪽은 부모보다 크게</text>
-    <text x="320" y="262" font-size="17" fill="#3b8bff" font-weight="bold">중위 순회(왼쪽 → 루트 → 오른쪽): 1 → 3 → 6 → 8 → 10 → 14</text>
+    <text x="320" y="262" font-size="20" fill="#3b8bff" font-weight="bold">중위 순회(왼쪽 → 루트 → 오른쪽): 1 → 3 → 6 → 8 → 10 → 14</text>
     <text x="320" y="286">작은 값부터 차례로 나오므로 오름차순 정렬 결과가 됩니다</text>
   </g>
 </svg>

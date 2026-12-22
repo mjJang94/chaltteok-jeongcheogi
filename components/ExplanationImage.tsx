@@ -10,17 +10,24 @@ export default function ExplanationImage({
     <figure className="mt-3">
       {/* 정적 SVG 도식이라 next/image 최적화가 필요 없고, 원본 비율 그대로 보여준다 */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image.src}
-        alt={image.alt}
-        className="h-auto max-w-full rounded-2xl border border-line"
-        loading="lazy"
-      />
-      {image.caption && (
-        <figcaption className="mt-1.5 text-[13px] text-faint">
-          {image.caption}
-        </figcaption>
-      )}
+      <a
+        href={image.src}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="도식 크게 보기"
+        className="block"
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="h-auto w-full max-w-full rounded-2xl border border-line"
+          loading="lazy"
+        />
+      </a>
+      <figcaption className="mt-1.5 text-[13px] text-faint">
+        {image.caption ? `${image.caption} · ` : ""}도식을 누르면 크게 볼 수
+        있어요.
+      </figcaption>
     </figure>
   );
 }
