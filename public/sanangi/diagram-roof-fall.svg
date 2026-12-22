@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="538" viewBox="0 0 640 538">
+<rect width="640" height="100%" fill="#ffffff"/>
+<text x="320" y="44" font-size="26" font-weight="bold" text-anchor="middle" fill="#123">지붕 작업 추락방지 우선순위</text>
+<rect x="40" y="70" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="106" r="22" fill="#3b8bff"/><text x="82" y="113" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<text x="122" y="102" font-size="21" font-weight="bold" fill="#123">안전난간·방호울타리</text>
+<text x="122" y="130" font-size="18" fill="#345">가장자리에서 떨어질 길 자체를 막는다</text>
+<text x="320" y="160" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="162" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="198" r="22" fill="#3b8bff"/><text x="82" y="205" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<text x="122" y="194" font-size="21" font-weight="bold" fill="#123">추락방지망</text>
+<text x="122" y="222" font-size="18" fill="#345">난간이 어려우면 아래에 망을 친다</text>
+<text x="320" y="252" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="254" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="290" r="22" fill="#3b8bff"/><text x="82" y="297" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<text x="122" y="286" font-size="21" font-weight="bold" fill="#123">안전대·부착설비</text>
+<text x="122" y="314" font-size="18" fill="#345">몸을 걸어 추락 거리를 줄인다</text>
+<text x="320" y="344" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="346" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="382" r="22" fill="#3b8bff"/><text x="82" y="389" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<text x="122" y="378" font-size="21" font-weight="bold" fill="#123">안전모 착용</text>
+<text x="122" y="406" font-size="18" fill="#345">떨어지거나 맞는 충격을 줄인다</text>
+<text x="320" y="466" font-size="18" text-anchor="middle" fill="#b00">개인보호구는 마지막 수단, 설비가 먼저이다</text></svg>

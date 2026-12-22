@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="538" viewBox="0 0 640 538">
+<rect width="640" height="100%" fill="#ffffff"/>
+<text x="320" y="44" font-size="26" font-weight="bold" text-anchor="middle" fill="#123">혼합기 청소 전 에너지 차단 순서</text>
+<rect x="40" y="70" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="106" r="22" fill="#3b8bff"/><text x="82" y="113" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<text x="122" y="102" font-size="21" font-weight="bold" fill="#123">전원 차단</text>
+<text x="122" y="130" font-size="18" fill="#345">스위치를 끄고 플러그·차단기를 분리한다</text>
+<text x="320" y="160" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="162" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="198" r="22" fill="#3b8bff"/><text x="82" y="205" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<text x="122" y="194" font-size="21" font-weight="bold" fill="#123">잠금장치·꼬리표</text>
+<text x="122" y="222" font-size="18" fill="#345">다른 사람이 켜지 못하게 잠그고 표시한다</text>
+<text x="320" y="252" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="254" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="290" r="22" fill="#3b8bff"/><text x="82" y="297" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<text x="122" y="286" font-size="21" font-weight="bold" fill="#123">잔류 에너지 확인</text>
+<text x="122" y="314" font-size="18" fill="#345">날개가 완전히 멈췄는지 눈으로 확인한다</text>
+<text x="320" y="344" font-size="20" text-anchor="middle" fill="#3b8bff">▼</text>
+<rect x="40" y="346" width="560" height="72" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="382" r="22" fill="#3b8bff"/><text x="82" y="389" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<text x="122" y="378" font-size="21" font-weight="bold" fill="#123">청소 작업</text>
+<text x="122" y="406" font-size="18" fill="#345">그 뒤에야 손을 넣어 청소한다</text>
+<text x="320" y="466" font-size="18" text-anchor="middle" fill="#b00">전원이 켜진 채 손을 넣으면 날개 회전에 끼인다</text></svg>
