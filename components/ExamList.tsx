@@ -209,26 +209,26 @@ export default function ExamList({
       ctx.lineWidth = 4;
       ctx.stroke();
       // 찹쌀이
-      ctx.fillStyle = "#fff6e9";
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#111111";
+      ctx.lineWidth = 14;
       ctx.beginPath();
-      ctx.ellipse(540, 430, 150, 128, 0, 0, Math.PI * 2);
+      ctx.ellipse(540, 430, 165, 135, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(540, 332, 98, 55, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#232830";
+      ctx.stroke();
+      ctx.fillStyle = "#111111";
       for (const cx of [496, 584]) {
         ctx.beginPath();
         ctx.arc(cx, 430, 15, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.strokeStyle = "#232830";
+      ctx.strokeStyle = "#111111";
       ctx.lineWidth = 12;
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.arc(540, 452, 34, Math.PI * 0.15, Math.PI * 0.85);
       ctx.stroke();
-      ctx.fillStyle = "#f4b8a0";
+      ctx.fillStyle = "#ffc7d6";
       for (const cx of [460, 620]) {
         ctx.beginPath();
         ctx.ellipse(cx, 466, 24, 15, 0, 0, Math.PI * 2);
