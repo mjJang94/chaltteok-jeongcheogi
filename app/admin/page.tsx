@@ -83,7 +83,7 @@ function Empty({ text }: { text: string }) {
 
 const MEMBERS_PER_PAGE = 20;
 
-async function Members({ page }: { page: number }) {
+async function Members({ page, query }: { page: number; query: string }) {
   if (!hasClerkBackend()) {
     return (
       <Empty text="회원 목록은 서버에 로그인 서비스 키가 연결되면 표시돼요." />
@@ -100,6 +100,7 @@ async function Members({ page }: { page: number }) {
       limit: MEMBERS_PER_PAGE,
       offset: (page - 1) * MEMBERS_PER_PAGE,
       orderBy: "-created_at",
+      ...(query ? { query } : {}),
     });
   } catch {
     result = null;
@@ -111,17 +112,62 @@ async function Members({ page }: { page: number }) {
   }
   const { data, totalCount } = result;
   const totalPages = Math.max(1, Math.ceil(totalCount / MEMBERS_PER_PAGE));
-  if (totalCount === 0) return <Empty text="아직 가입한 회원이 없어요." />;
 
   const pageButtonClass =
     "rounded-xl border border-line px-4 py-2 text-sm font-bold";
+  const pageHref = (p: number) =>
+    `/admin?members=${p}${query ? `&q=${encodeURIComponent(query)}` : ""}#members`;
   return (
     <>
+      <form
+        action="/admin#members"
+        className="mb-4 flex flex-wrap items-center gap-2"
+      >
+        <label className="sr-only" htmlFor="member-search">
+          이메일로 회원 검색
+        </label>
+        <input
+          id="member-search"
+          name="q"
+          type="search"
+          defaultValue={query}
+          placeholder="이메일 일부만 입력해도 돼요"
+          className="min-w-0 flex-1 rounded-xl border border-line bg-bg2 px-3.5 py-2.5 text-sm text-ink outline-none focus:border-gold sm:max-w-sm"
+        />
+        <button
+          type="submit"
+          className="cursor-pointer rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
+        >
+          검색
+        </button>
+        {query && (
+          <Link
+            href="/admin#members"
+            className="rounded-xl border border-line px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold"
+          >
+            초기화
+          </Link>
+        )}
+      </form>
       <p className="mb-3 text-sm text-muted">
-        전체 회원 {totalCount.toLocaleString()}명 · {page} / {totalPages}페이지
+        {query
+          ? `“${query}” 검색 결과 ${totalCount.toLocaleString()}명`
+          : `전체 회원 ${totalCount.toLocaleString()}명`}{" "}
+        · {page} / {totalPages}페이지
       </p>
+      {totalCount === 0 ? (
+        <Empty
+          text={
+            query
+              ? "검색 결과가 없어요. 다른 이메일로 찾아보세요."
+              : "아직 가입한 회원이 없어요."
+          }
+        />
+      ) : null}
       {data.length === 0 ? (
-        <Empty text="이 페이지에는 회원이 없어요. 이전 페이지로 돌아가주세요." />
+        totalCount > 0 ? (
+          <Empty text="이 페이지에는 회원이 없어요. 이전 페이지로 돌아가주세요." />
+        ) : null
       ) : (
         <ul className="grid gap-2">
           {data.map((u) => (
@@ -148,7 +194,7 @@ async function Members({ page }: { page: number }) {
       >
         {page > 1 ? (
           <Link
-            href={`/admin?members=${page - 1}#members`}
+            href={pageHref(page - 1)}
             className={`${pageButtonClass} hover:border-gold hover:text-gold`}
           >
             이전
@@ -163,7 +209,7 @@ async function Members({ page }: { page: number }) {
         </span>
         {page < totalPages ? (
           <Link
-            href={`/admin?members=${page + 1}#members`}
+            href={pageHref(page + 1)}
             className={`${pageButtonClass} hover:border-gold hover:text-gold`}
           >
             다음
@@ -181,7 +227,7 @@ async function Members({ page }: { page: number }) {
 async function AdminContent({
   searchParams,
 }: {
-  searchParams: Promise<{ members?: string }>;
+  searchParams: Promise<{ members?: string; q?: string }>;
 }) {
   await connection();
   const admin = await getAdminUser();
@@ -189,6 +235,7 @@ async function AdminContent({
   const parsedPage = Number.parseInt(params.members ?? "1", 10);
   const memberPage =
     Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const memberQuery = (params.q ?? "").trim().slice(0, 100);
 
   if (!admin) {
     return (
@@ -536,7 +583,7 @@ async function AdminContent({
       </Section>
 
       <Section title="최근 가입 회원" id="members">
-        <Members page={memberPage} />
+        <Members page={memberPage} query={memberQuery} />
       </Section>
     </>
   );
@@ -545,7 +592,7 @@ async function AdminContent({
 export default function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ members?: string }>;
+  searchParams: Promise<{ members?: string; q?: string }>;
 }) {
   return (
     <section className="py-10">
