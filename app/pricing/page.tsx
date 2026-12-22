@@ -34,7 +34,7 @@ const TIERS = [
   },
   {
     name: "Premium",
-    price: "11,000원",
+    price: "9,900원",
     priceNote: "부가세 포함",
     desc: "나에게 맞춰서 준비해요",
     features: [
@@ -185,7 +185,7 @@ export default function PricingPage() {
               <th className="w-28 bg-goldsoft px-3 py-4 text-center font-extrabold text-gold">
                 Premium
                 <span className="block text-xs font-semibold text-gold/70">
-                  11,000원
+                  9,900원
                 </span>
               </th>
             </tr>
