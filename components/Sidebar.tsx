@@ -250,9 +250,9 @@ export default function Sidebar() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
-        <Link href={brand.home} prefetch={true} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-[-0.04em]">
+        <Link href={brand.home} prefetch={true} className="flex h-10 shrink-0 items-center gap-2 px-2 text-lg font-extrabold leading-none tracking-[-0.04em]">
           <Mochi size={36} />
-          <span>찰떡<span className="text-gold">{brand.suffix}</span></span>
+          <span className="flex h-full items-center">찰떡<span className="text-gold">{brand.suffix}</span></span>
         </Link>
         <div className="shrink-0 px-0">
           <ThemeToggle />
@@ -374,9 +374,9 @@ export default function Sidebar() {
       </aside>
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
-        <Mochi size={32} />
-        <Link href={brand.home} prefetch={true} className="text-lg font-extrabold tracking-[-0.04em]">
-          찰떡<span className="text-gold">{brand.suffix}</span>
+        <Link href={brand.home} prefetch={true} className="flex h-10 shrink-0 items-center gap-2 text-lg font-extrabold leading-none tracking-[-0.04em]">
+          <Mochi size={32} />
+          <span className="flex h-full items-center">찰떡<span className="text-gold">{brand.suffix}</span></span>
         </Link>
         <div className="flex-1" />
         <ThemeToggleCompact />

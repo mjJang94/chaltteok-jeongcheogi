@@ -16,7 +16,10 @@ export default function Mochi({
       height={size}
       role="img"
       aria-label="찹쌀이 캐릭터"
+      className="block shrink-0"
     >
+      {/* 몸통 중심(y 22~90, 중심 56)을 박스 중심 50에 맞춰 텍스트와 세로 정렬 */}
+      <g transform="translate(0 -6)">
       <path
         d="M8 62 Q8 22 50 22 Q92 22 92 62 Q92 90 50 90 Q8 90 8 62"
         fill="#ffffff"
@@ -63,6 +66,7 @@ export default function Mochi({
       )}
       <ellipse cx="24" cy="67" rx="7" ry="4.5" fill="#ffc7d6" />
       <ellipse cx="76" cy="67" rx="7" ry="4.5" fill="#ffc7d6" />
+      </g>
     </svg>
   );
 }
