@@ -132,7 +132,7 @@ export default function PricingPage() {
             key={t.name}
             className={`rounded-3xl border p-6 ${
               t.highlight
-                ? "border-gold bg-gradient-to-br from-[#2b2113] to-card"
+                ? "border-gold bg-gradient-to-br from-goldsoft to-card"
                 : "border-line bg-card"
             }`}
           >

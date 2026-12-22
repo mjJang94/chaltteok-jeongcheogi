@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #101318;
-  --color-bg2: #161a21;
-  --color-card: #1b1f26;
-  --color-card2: #232830;
-  --color-ink: #f2f4f6;
-  --color-muted: #b0b8c1;
-  --color-faint: #8b95a1;
-  --color-line: #22272f;
-  --color-cream: #ffffff;
-  --color-gold: #3b8bff;
-  --color-goldsoft: rgba(59, 139, 255, 0.14);
+  /* 다크(B 밝아진 다크) 기본값 */
+  --color-bg: #232b38;
+  --color-bg2: #1f2733;
+  --color-card: #303a4a;
+  --color-card2: #39465a;
+  --color-ink: #f2f6fb;
+  --color-muted: #b8c4d4;
+  --color-faint: #93a3b8;
+  --color-line: #3a4659;
+  --color-cream: #e8eef6;
+  --color-gold: #4da3ff;
+  --color-goldsoft: rgba(77, 163, 255, 0.16);
   --color-leaf: #22c55e;
   --color-coral: #ff7a6e;
   --radius-lg: 0.75rem;
@@ -20,6 +21,22 @@
   --radius-3xl: 1.75rem;
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 라이트(A 밝은 하늘) */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f4f7fb;
+  --color-bg2: #ffffff;
+  --color-card: #ffffff;
+  --color-card2: #eef3fa;
+  --color-ink: #17202b;
+  --color-muted: #526276;
+  --color-faint: #7c8a9c;
+  --color-line: #dfe7f1;
+  --color-cream: #eef3fa;
+  --color-gold: #3b8bff;
+  --color-goldsoft: rgba(59, 139, 255, 0.12);
 }
 
 html {

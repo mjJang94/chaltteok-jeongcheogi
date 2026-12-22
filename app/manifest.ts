@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "합격에 찰싹 붙는 정보처리기사 준비",
     start_url: "/",
     display: "standalone",
-    background_color: "#101318",
-    theme_color: "#101318",
+    background_color: "#232b38",
+    theme_color: "#232b38",
     lang: "ko",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

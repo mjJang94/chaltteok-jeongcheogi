@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "2027년 개편 4과목 기준 정보처리기사 필기·실기. 기출 응용 문제, 오답노트, 모의고사로 합격에 찰싹 붙어요.",
   manifest: "/manifest.webmanifest",
-  themeColor: "#101318",
+  themeColor: "#232b38",
   appleWebApp: {
     capable: true,
     title: "찰떡정처기",
@@ -34,7 +34,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ClerkProvider>
-      <html lang="ko">
+      <html lang="ko" data-theme="dark" suppressHydrationWarning>
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "(function(){try{var t=localStorage.getItem('chaltteok-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){}})();",
+            }}
+          />
+        </head>
         <body className="min-h-screen">
           <Suspense fallback={null}>
             <Sidebar />

@@ -20,7 +20,7 @@ export default function ExplanationImage({
         <img
           src={image.src}
           alt={image.alt}
-          className="h-auto w-full max-w-full rounded-2xl border border-line"
+          className="h-auto w-full max-w-full rounded-2xl border border-line bg-white"
           loading="lazy"
         />
       </a>

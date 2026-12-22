@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Show, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import Mochi from "./Mochi";
+import ThemeToggle, { ThemeToggleCompact } from "./ThemeToggle";
 import GoogleIcon from "./GoogleIcon";
 import { useExamType } from "@/lib/exam";
 
@@ -249,10 +250,13 @@ export default function Sidebar() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
-        <Link href={brand.home} prefetch={true} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
+        <Link href={brand.home} prefetch={true} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-[-0.04em]">
           <Mochi size={36} />
-          찰떡<span className="text-gold">{brand.suffix}</span>
+          <span>찰떡<span className="text-gold">{brand.suffix}</span></span>
         </Link>
+        <div className="shrink-0 px-0">
+          <ThemeToggle />
+        </div>
 
         <div className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
         {section === "sanangi" ? (
@@ -345,7 +349,7 @@ export default function Sidebar() {
           >
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#161a21] hover:bg-cream">
+                <button className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-[#161a21] hover:bg-cream">
                   <GoogleIcon />
                   Google로 로그인
                 </button>
@@ -371,10 +375,11 @@ export default function Sidebar() {
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
         <Mochi size={32} />
-        <Link href={brand.home} prefetch={true} className="text-lg font-extrabold tracking-tight">
+        <Link href={brand.home} prefetch={true} className="text-lg font-extrabold tracking-[-0.04em]">
           찰떡<span className="text-gold">{brand.suffix}</span>
         </Link>
         <div className="flex-1" />
+        <ThemeToggleCompact />
         <Suspense
             fallback={
               <div className="animate-mochi-bounce flex justify-center py-1">
@@ -384,7 +389,7 @@ export default function Sidebar() {
           >
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold whitespace-nowrap text-[#161a21]">
+              <button className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-white px-3 py-2 text-sm font-bold whitespace-nowrap text-[#161a21]">
                 <GoogleIcon size={16} />
                 Google 로그인
               </button>

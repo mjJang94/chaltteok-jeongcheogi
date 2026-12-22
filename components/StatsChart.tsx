@@ -135,11 +135,11 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
         role="img"
         aria-label="푼 문제와 정답률 그래프"
       >
-        <line x1={padL} x2={W - padR} y1={barBottom} y2={barBottom} stroke="#2c333f" strokeWidth="1.5" />
-        <text x={padL - 8} y={barTop + 4} textAnchor="end" fontSize="12" fill="#8b95a1">
+        <line x1={padL} x2={W - padR} y1={barBottom} y2={barBottom} stroke="var(--color-line)" strokeWidth="1.5" />
+        <text x={padL - 8} y={barTop + 4} textAnchor="end" fontSize="12" fill="var(--color-faint)">
           {maxTotal}개
         </text>
-        <text x={padL - 8} y={barBottom + 4} textAnchor="end" fontSize="12" fill="#8b95a1">
+        <text x={padL - 8} y={barBottom + 4} textAnchor="end" fontSize="12" fill="var(--color-faint)">
           0
         </text>
         {buckets.map((d, i) => (
@@ -152,7 +152,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
                   width={barW}
                   height={barH(d.total)}
                   rx="6"
-                  fill="#3b8bff"
+                  fill="var(--color-gold)"
                   opacity={d.correct === d.total ? 1 : 0.75}
                 />
                 {showValues && (
@@ -162,7 +162,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
                     textAnchor="middle"
                     fontSize="13"
                     fontWeight="700"
-                    fill="#f2f4f6"
+                    fill="var(--color-ink)"
                   >
                     {d.total}
                   </text>
@@ -179,10 +179,10 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
               x2={W - padR}
               y1={lineY(r)}
               y2={lineY(r)}
-              stroke="#2c333f"
+              stroke="var(--color-line)"
               strokeDasharray="3 5"
             />
-            <text x={padL - 8} y={lineY(r) + 4} textAnchor="end" fontSize="12" fill="#8b95a1">
+            <text x={padL - 8} y={lineY(r) + 4} textAnchor="end" fontSize="12" fill="var(--color-faint)">
               {r}%
             </text>
           </g>
@@ -199,7 +199,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
         )}
         {points.map((p) => (
           <g key={p.i}>
-            <circle cx={x(p.i)} cy={lineY(p.rate)} r="5" fill="#22c55e" stroke="#101318" strokeWidth="2" />
+            <circle cx={x(p.i)} cy={lineY(p.rate)} r="5" fill="#22c55e" stroke="var(--color-bg)" strokeWidth="2" />
             {showValues && (
               <text
                 x={x(p.i)}
@@ -226,7 +226,7 @@ export default function StatsChart({ days }: { days: DayStat[] }) {
               textAnchor="middle"
               fontSize="12"
               fontWeight={d.isToday ? "800" : "400"}
-              fill={d.isToday ? "#3b8bff" : "#8b95a1"}
+              fill={d.isToday ? "var(--color-gold)" : "var(--color-faint)"}
             >
               {d.label}
             </text>

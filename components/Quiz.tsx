@@ -42,7 +42,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-bold text-gold">
           {item.kind === "written" ? "필기" : "실기"} · {subject?.name} · {item.unit}
         </span>
-        <span className="rounded-full bg-[#232830] px-3 py-1 text-xs font-bold text-muted">
+        <span className="rounded-full bg-card2 px-3 py-1 text-xs font-bold text-muted">
           {item.frequency} · 난이도 {item.difficulty}
         </span>
         {item.verified && (
@@ -50,7 +50,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
             코드 실행 검증 완료
           </span>
         )}
-        <span className="rounded-full bg-[#232830] px-3 py-1 text-xs font-bold text-muted">
+        <span className="rounded-full bg-card2 px-3 py-1 text-xs font-bold text-muted">
           {cur + 1} / {questions.length}
         </span>
       </div>
@@ -86,7 +86,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
       </div>
 
       {picked[cur] !== -1 && (
-        <div className="mt-4 rounded-2xl border border-line bg-bg2 p-4 text-[14.5px] text-[#e6dcc6]">
+        <div className="mt-4 rounded-2xl border border-line bg-bg2 p-4 text-[14.5px] text-ink">
           <b className="text-gold">
             {picked[cur] === item.answer
               ? "정답이에요! 합격에 찰싹 붙었어요."
