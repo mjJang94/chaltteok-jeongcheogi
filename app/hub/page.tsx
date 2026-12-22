@@ -55,6 +55,7 @@ export default function HubPage() {
           <Link
             key={exam.id}
             href={href}
+            prefetch={true}
             className="rounded-3xl border border-line bg-card p-6 transition hover:-translate-y-0.5 hover:border-gold sm:p-7"
           >
             <p className="text-sm font-extrabold tracking-wide text-gold">

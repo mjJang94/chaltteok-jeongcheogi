@@ -154,6 +154,7 @@ function Item({
   premium,
   active,
   mochi,
+  eager,
 }: {
   href: string;
   label: string;
@@ -162,6 +163,7 @@ function Item({
   premium?: boolean;
   active?: boolean;
   mochi?: boolean;
+  eager?: boolean;
 }) {
   const [examType] = useExamType();
   void examType;
@@ -169,6 +171,7 @@ function Item({
   return (
     <Link
       href={href}
+      prefetch={eager ? true : false}
       title={label}
       className={`flex items-center gap-2.5 rounded-2xl px-4 py-3 font-bold transition ${
         premium ? "text-sm" : "text-[15px]"
@@ -246,7 +249,7 @@ export default function Sidebar() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-bg2 px-4 py-5 md:flex">
-        <Link href={brand.home} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
+        <Link href={brand.home} prefetch={true} className="flex shrink-0 items-center gap-2 px-2 text-lg font-extrabold tracking-tight">
           <Mochi size={36} />
           찰떡<span className="text-gold">{brand.suffix}</span>
         </Link>
@@ -255,50 +258,50 @@ export default function Sidebar() {
         {section === "sanangi" ? (
           <nav className="flex flex-col gap-1 pb-2">
             {MENU_SANANGI_HOME.map((m) => (
-              <Item key={m.href} {...m} active={activeHref === m.href} />
+              <Item key={m.href} {...m} eager active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               필기
             </p>
             {MENU_SANANGI_WRITTEN.map((m) => (
-              <Item key={m.href} {...m} active={activeHref === m.href} />
+              <Item key={m.href} {...m} eager active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               실기
             </p>
             {MENU_SANANGI_PRACTICAL.map((m) => (
-              <Item key={m.href} {...m} active={activeHref === m.href} />
+              <Item key={m.href} {...m} eager active={activeHref === m.href} />
             ))}
             <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
               공통
             </p>
             {MENU_SANANGI_COMMON.map((m) => (
-              <Item key={m.href} {...m} active={activeHref === m.href} />
+              <Item key={m.href} {...m} eager active={activeHref === m.href} />
             ))}
           </nav>
         ) : section === "hub" ? (
           <nav className="flex flex-col gap-1 pb-2">
             {MENU_HUB.map((m) => (
-              <Item key={m.href} {...m} active={activeHref === m.href} />
+              <Item key={m.href} {...m} eager active={activeHref === m.href} />
             ))}
           </nav>
         ) : (
         <>
         <nav className="flex flex-col gap-1">
           {MENU_HOME.map((m) => (
-            <Item key={m.href} {...m} active={activeHref === m.href} />
+            <Item key={m.href} {...m} eager active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             필기
           </p>
           {MENU_WRITTEN.map((m) => (
-            <Item key={m.href} {...m} active={activeHref === m.href} />
+            <Item key={m.href} {...m} eager active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             실기
           </p>
           {MENU_PRACTICAL.map((m) => (
-            <Item key={m.href} {...m} active={activeHref === m.href} />
+            <Item key={m.href} {...m} eager active={activeHref === m.href} />
           ))}
           <p className="mt-4 px-4 text-xs font-extrabold tracking-wide text-faint">
             암기 요약
@@ -368,7 +371,7 @@ export default function Sidebar() {
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
         <Mochi size={32} />
-        <Link href={brand.home} className="text-lg font-extrabold tracking-tight">
+        <Link href={brand.home} prefetch={true} className="text-lg font-extrabold tracking-tight">
           찰떡<span className="text-gold">{brand.suffix}</span>
         </Link>
         <div className="flex-1" />
@@ -469,6 +472,7 @@ function MobileNav() {
                   <Link
                     key={m.href}
                     href={m.href}
+                    prefetch={false}
                     onClick={() => setOpen(false)}
                     className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-xs font-bold ${
                       active ? "bg-goldsoft text-gold" : "bg-card text-muted"
@@ -490,6 +494,7 @@ function MobileNav() {
             <Link
               key={m.href}
               href={m.href}
+              prefetch={true}
               onClick={() => setOpen(false)}
               className={itemCls(active)}
             >

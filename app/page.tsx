@@ -61,12 +61,14 @@ export default function Home() {
           <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
             <Link
               href="/quiz"
+              prefetch={true}
               className="rounded-2xl bg-gold px-4 py-3.5 text-center font-extrabold text-[#ffffff] hover:bg-[#5b9bff] sm:px-6"
             >
               오늘의 문제 풀기
             </Link>
             <Link
               href="/plan"
+              prefetch={true}
               className="rounded-2xl border-[1.5px] border-line px-4 py-3.5 text-center font-extrabold hover:border-gold hover:text-gold sm:px-6"
             >
               내 공부 플랜 보기
@@ -99,6 +101,7 @@ export default function Home() {
             <Link
               key={c.href}
               href={c.href}
+              prefetch={true}
               className="rounded-3xl border border-line bg-card p-4 transition hover:-translate-y-0.5 hover:border-gold sm:p-6"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-goldsoft text-lg font-extrabold text-gold">

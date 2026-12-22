@@ -414,6 +414,10 @@ export default function ExamList({
                 <article
                   key={q.id}
                   id={`q-${q.id}`}
+                  style={{
+                    contentVisibility: "auto",
+                    containIntrinsicSize: "auto 360px",
+                  }}
                   className={`min-w-0 scroll-mt-40 rounded-3xl border bg-card p-4 transition-shadow sm:p-6 md:scroll-mt-32 ${
                     highlightId === q.id
                       ? "border-gold shadow-[0_0_0_3px_var(--color-goldsoft)]"
