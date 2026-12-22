@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">큐 enqueue와 dequeue</title>
+  <desc id="desc">10, 20, 30을 차례로 넣으면 front는 10, rear는 30 쪽을 가리키고, dequeue하면 먼저 넣은 10이 먼저 나갑니다.</desc>
+  <rect x="0" y="0" width="640" height="300" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="36" font-weight="bold">enqueue 10 · 20 · 30</text>
+    <g>
+      <rect x="120" y="60" width="110" height="54" rx="8" fill="#3b8bff"/>
+      <text x="175" y="94" fill="#ffffff" font-weight="bold">10</text>
+      <rect x="245" y="60" width="110" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="300" y="94">20</text>
+      <rect x="370" y="60" width="110" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="425" y="94">30</text>
+      <text x="175" y="142" fill="#3b8bff" font-weight="bold">front</text>
+      <text x="175" y="166" fill="#9aa7b8" font-size="18">나가는 쪽</text>
+      <text x="425" y="142" fill="#3b8bff" font-weight="bold">rear</text>
+      <text x="425" y="166" fill="#9aa7b8" font-size="18">들어오는 쪽</text>
+    </g>
+    <text x="320" y="206" font-weight="bold">dequeue() → 10이 먼저 나감</text>
+    <g>
+      <rect x="120" y="224" width="110" height="44" rx="8" fill="none" stroke="#ff7a6b" stroke-dasharray="6 4"/>
+      <text x="175" y="252" fill="#ff7a6b" font-weight="bold">10 나감</text>
+      <rect x="245" y="224" width="110" height="44" rx="8" fill="#3b8bff"/>
+      <text x="300" y="252" fill="#ffffff" font-weight="bold">20</text>
+      <rect x="370" y="224" width="110" height="44" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="425" y="252">30</text>
+    </g>
+  </g>
+</svg>

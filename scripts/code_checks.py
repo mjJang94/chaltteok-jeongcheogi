@@ -768,6 +768,99 @@ SQL_CASES += [
 ]
 
 
+# 배치 13 (2026-12-23)
+CODE_CASES += [
+    ('q1321', 'c',
+     '#include <stdio.h>\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1: printf("A");\n        case 2: printf("B");\n        case 3: printf("C"); break;\n        default: printf("D");\n    }\n    return 0;\n}',
+     'BC'),
+    ('q1322', 'c',
+     '#include <stdio.h>\nstruct Point { int x; int y; };\nint main() {\n    struct Point p = {3, 4};\n    struct Point *ptr = &p;\n    ptr->x += 10;\n    printf("%d %d", p.x, ptr->y);\n    return 0;\n}',
+     '13 4'),
+    ('q1323', 'c',
+     '#include <stdio.h>\nint main() {\n    int a = 12, b = 10;\n    printf("%d %d %d %d", a & b, a | b, a ^ b, a << 1);\n    return 0;\n}',
+     '8 14 6 24'),
+    ('q1324', 'java',
+     'public class Main {\n    public static void main(String[] args) {\n        try {\n            int x = 10 / 0;\n            System.out.print("A");\n        } catch (ArithmeticException e) {\n            System.out.print("B");\n        } finally {\n            System.out.print("C");\n        }\n        System.out.print("D");\n    }\n}',
+     'BCD'),
+    ('q1325', 'java',
+     'import java.util.ArrayList;\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> list = new ArrayList<>();\n        list.add(10); list.add(20); list.add(30);\n        list.remove(1);\n        list.add(1, 99);\n        System.out.println(list);\n    }\n}',
+     '[10, 99, 30]'),
+    ('q1326', 'java',
+     'class Counter {\n    static int count = 0;\n    Counter() { count++; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Counter();\n        new Counter();\n        new Counter();\n        System.out.println(Counter.count);\n    }\n}',
+     '3'),
+    ('q1327', 'python',
+     'print(-7 // 2, -7 % 2, 7 // -2)',
+     '-4 1 -4'),
+    ('q1328', 'python',
+     's = "red,green,blue"\nparts = s.split(",")\nprint(parts[1], len(parts), "-".join(parts))',
+     'green 3 red-green-blue'),
+    # q1329 setup: CREATE TABLE dept(id INT, name TEXT); CREATE TABLE emp(id INT, dept_id INT); INSERT INTO dept VALUES(10,'개발'),(20,'영업'),(30,'인사'); INSERT INTO emp VALUES(1,10),(2,10),(3,20);
+    # q1330 setup: CREATE TABLE dept(id INT); CREATE TABLE emp(dept_id INT); INSERT INTO dept VALUES(10),(20),(30); INSERT INTO emp VALUES(10),(20),(NULL);
+    # q1331 setup: CREATE TABLE student(score INT); INSERT INTO student VALUES(95),(85),(72),(58);
+]
+
+SQL_CASES += [
+    ("q1329",
+     ["CREATE TABLE dept (id INT, name TEXT)",
+      "CREATE TABLE emp (id INT, dept_id INT)",
+      "INSERT INTO dept VALUES (10,'개발'),(20,'영업'),(30,'인사')",
+      "INSERT INTO emp VALUES (1,10),(2,10),(3,20)"],
+     "SELECT d.name, COUNT(e.id) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id GROUP BY d.name ORDER BY d.id",
+     [("개발", 2), ("영업", 1), ("인사", 0)]),
+    ("q1330",
+     ["CREATE TABLE dept (id INT)", "CREATE TABLE emp (dept_id INT)",
+      "INSERT INTO dept VALUES (10),(20),(30)",
+      "INSERT INTO emp VALUES (10),(20),(NULL)"],
+     "SELECT COUNT(*) FROM dept WHERE id NOT IN (SELECT dept_id FROM emp)",
+     [(0,)]),
+    ("q1331",
+     ["CREATE TABLE student (score INT)",
+      "INSERT INTO student VALUES (95),(85),(72),(58)"],
+     "SELECT SUM(CASE WHEN score >= 80 THEN 1 ELSE 0 END), SUM(CASE WHEN score < 60 THEN 1 ELSE 0 END) FROM student",
+     [(2, 1)]),
+]
+
+CODE_CASES += [
+    ('q1371', 'c',
+     '#include <stdio.h>\nvoid f(int a[]) {\n    a[0] = 99;\n}\nint main() {\n    int x[3] = {1, 2, 3};\n    f(x);\n    printf("%d %d", x[0], x[1]);\n    return 0;\n}',
+     '99 2'),
+    ('q1372', 'c',
+     '#include <stdio.h>\nint main() {\n    int a[8] = {3, 1, 3, 2, 3, 1, 2, 3};\n    int cnt[4] = {0};\n    for (int i = 0; i < 8; i++) cnt[a[i]]++;\n    int best = 1;\n    for (int i = 2; i < 4; i++)\n        if (cnt[i] > cnt[best]) best = i;\n    printf("%d %d", best, cnt[best]);\n    return 0;\n}',
+     '3 4'),
+    ('q1373', 'c',
+     '#include <stdio.h>\nstruct Student { char name[10]; int score; };\nint main() {\n    struct Student s[3] = {{"kim", 80}, {"lee", 95}, {"park", 95}};\n    struct Student *p = s;\n    for (int i = 1; i < 3; i++)\n        if (s[i].score > p->score) p = &s[i];\n    printf("%s %d", p->name, p->score);\n    return 0;\n}',
+     'lee 95'),
+    ('q1374', 'java',
+     'public class Main {\n    public static void main(String[] args) {\n        System.out.printf("%5d|%-5s|%.1f", 42, "AB", 3.14159);\n    }\n}',
+     '42|AB   |3.1'),  # code_checks.py가 출력을 strip하므로 선행 공백 제외
+    ('q1375', 'java',
+     'import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Set<Integer> s = new HashSet<>(Arrays.asList(1, 2, 2, 3, 3, 3));\n        s.add(4);\n        s.remove(1);\n        System.out.println(s.size() + " " + s.contains(3) + " " + s.contains(1));\n    }\n}',
+     '3 true false'),
+    ('q1376', 'java',
+     'class Parent {\n    int v = 1;\n    Parent() {\n        v += 10;\n        System.out.print(v + " ");\n    }\n}\nclass Child extends Parent {\n    int w = 2;\n    Child() {\n        w += 20;\n        System.out.print(v + " " + w);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Child();\n    }\n}',
+     '11 11 22'),
+    ('q1377', 'python',
+     'a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a - b), sorted(a & b), len(a | b))',
+     '[1, 2] [3, 4] 5'),
+    ('q1378', 'python',
+     'x, y = 0, 1\nfor _ in range(5):\n    x, y = y, x + y\nfirst, *rest, last = [10, 20, 30, 40]\nprint(x, y, first, rest, last)',
+     '5 8 10 [20, 30] 40'),
+]
+
+SQL_CASES += [
+    ("q1379",
+     ["CREATE TABLE member (name TEXT)",
+      "INSERT INTO member VALUES ('김철수'),('김영희'),('이민수'),('김민준'),('이영희')"],
+     "SELECT SUBSTR(name, 1, 1), COUNT(*) FROM member GROUP BY SUBSTR(name, 1, 1) ORDER BY 1",
+     [("김", 3), ("이", 2)]),
+    ("q1380",
+     ["CREATE TABLE emp (dept TEXT, salary INT)",
+      "INSERT INTO emp VALUES ('개발',300),('개발',500),('개발',NULL),('영업',200),('영업',200),('인사',900)"],
+     "SELECT dept, AVG(salary) FROM emp GROUP BY dept HAVING AVG(salary) >= 400 ORDER BY dept",
+     [("개발", 400.0), ("인사", 900.0)]),
+]
+
+
 def format_checks():
     errors = []
     ids = []

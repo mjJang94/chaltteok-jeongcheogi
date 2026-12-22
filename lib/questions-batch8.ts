@@ -402,7 +402,7 @@ export const BATCH8: Question[] = [
     question: "DNS 레코드 중, 도메인 이름에 대한 메일 서버를 지정하는 레코드는?",
     options: ["MX 레코드", "A 레코드", "CNAME 레코드", "TXT 레코드"],
     answer: 0,
-    explanation: "MX는 메일 서버, A는 도메인을 IPv4 주소로, CNAME은 다른 도메인 이름의 별칭으로 연결합니다.",
+    explanation: "MX 레코드는 해당 도메인으로 오는 메일을 어느 메일 서버가 받는지를 지정하는 DNS 레코드입니다. 예를 들어 example.com의 MX 레코드가 mail.example.com을 가리키면, 그 도메인 주소로 보낸 메일은 해당 메일 서버로 전달됩니다. A 레코드는 도메인 이름을 IPv4 주소로 연결하고, CNAME 레코드는 도메인을 다른 도메인 이름의 별칭으로 연결하며, TXT 레코드는 도메인에 임의의 텍스트 정보를 담아 발신 인증 등에 씁니다. IPv6 주소를 연결하는 AAAA 레코드도 자주 함께 출제되니, 메일은 MX, 주소는 A와 AAAA, 별칭은 CNAME으로 묶어 기억하세요.",
   },
   {
     id: "q945", subjectId: "practical", unit: "SW 개발", kind: "practical",

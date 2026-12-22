@@ -216,7 +216,7 @@ export const BATCH6: Question[] = [
     question: "GoF 디자인 패턴 중 구조(Structural) 패턴에 속하는 것은?",
     options: ["어댑터", "싱글톤", "옵저버", "전략"],
     answer: 0,
-    explanation: "어댑터는 클래스·객체를 조합하는 구조 패턴입니다. 싱글톤은 생성 패턴, 옵저버와 전략은 행위 패턴입니다.",
+    explanation: "구조 패턴은 클래스나 객체를 조합해 더 큰 구조를 만드는 패턴으로, 어댑터가 대표적입니다. 어댑터는 기존 클래스의 인터페이스를 클라이언트가 기대하는 형태로 변환해, 서로 맞지 않는 코드를 수정 없이 연결합니다. 예를 들어 구형 결제 모듈의 호출 방식을 새 시스템의 인터페이스에 맞게 감싸 주는 것이 어댑터입니다. 싱글톤은 인스턴스를 하나로 제한하는 생성 패턴이고, 옵저버는 상태 변화를 구독자에게 알리는 행위 패턴이며, 전략은 알고리즘을 교체 가능하게 캡슐화하는 행위 패턴입니다. 생성은 객체를 만드는 법, 구조는 조합하는 법, 행위는 상호작용하는 법으로 구분하면 됩니다.",
   },
   {
     id: "q724", subjectId: "sw-dev", unit: "테스트", kind: "written",
@@ -483,7 +483,7 @@ export const BATCH6: Question[] = [
     code: "#include <stdio.h>\nint stack[10];\nint top = -1;\nvoid push(int v) { stack[++top] = v; }\nint pop() { return stack[top--]; }\nint main() {\n    push(10);\n    push(20);\n    push(30);\n    int v = pop();\n    printf(\"%d %d\", v, stack[top]);\n    return 0;\n}",
     options: ["30 20", "20 30", "30 10", "10 20"],
     answer: 0,
-    explanation: "스택은 후입선출이라 가장 마지막에 넣은 30이 먼저 나옵니다. pop 후 top은 20을 가리킵니다.",
+    explanation: "이 코드는 배열과 top 변수로 스택을 직접 구현한 것으로, push는 top을 먼저 1 늘린 뒤 그 위치에 값을 넣고 pop은 top 위치의 값을 꺼낸 뒤 top을 1 줄입니다. 처음 top은 -1이고 10, 20, 30을 차례로 넣으면 top은 2가 되며 배열에는 순서대로 세 값이 쌓입니다. pop을 하면 가장 위에 있는 30이 v에 들어가고 top은 1로 줄어들어 20을 가리키므로 출력은 30 20입니다. 20 30은 꺼낸 값과 남은 꼭대기를 뒤바꾼 경우이고, 10이 들어간 선지는 먼저 넣은 값이 먼저 나온다고 착각한 큐 방식의 결과입니다. 스택은 후입선출이라 마지막에 넣은 값이 가장 먼저 나온다는 원리를 top의 움직임으로 확인하는 문제입니다.",
   },
   {
     id: "q754", subjectId: "practical", unit: "Java", kind: "practical",
