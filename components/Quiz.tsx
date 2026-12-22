@@ -3,6 +3,7 @@
 import { recordAttempt } from "@/lib/pendingAttempts";
 
 import ReportButton from "./ReportButton";
+import ExplanationImage from "./ExplanationImage";
 import { withFingerprint } from "@/lib/fingerprint";
 
 import { useState } from "react";
@@ -93,6 +94,9 @@ export default function Quiz({ questions }: { questions: Question[] }) {
           </b>
           <br />
           {withFingerprint(item.explanation, item.id)}
+          {item.explanationImage && (
+            <ExplanationImage image={item.explanationImage} />
+          )}
           <ReportButton questionId={item.id} />
         </div>
       )}

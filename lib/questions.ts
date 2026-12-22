@@ -12,6 +12,8 @@ export type Question = {
   options: string[];
   answer: number; // 0-based
   explanation: string;
+  // 해설 도식 (선택): 동작 과정·상태 변화를 그림으로 보여줄 때만 사용
+  explanationImage?: { src: string; alt: string; caption?: string };
 };
 
 import { BATCH2 } from "./questions-batch2";
@@ -194,7 +196,7 @@ const SEED: Question[] = [
       "의존성 역전 원칙",
     ],
     answer: 1,
-    explanation: "단일 책임 원칙(SRP)입니다. SOLID 원칙 중 S에 해당합니다.",
+    explanation: "단일 책임 원칙(SRP)은 클래스가 맡는 역할이 하나여야 변경 이유도 하나로 줄어든다는 원칙입니다. 예를 들어 주문 계산과 화면 출력과 파일 저장을 한 클래스가 다 하면, 화면만 바꿔도 계산 코드까지 건드릴 위험이 생기므로 역할을 나누는 편이 안전합니다. 개방-폐쇄는 확장에는 열려 있고 수정에는 닫혀 있어야 한다는 원칙, 리스코프 치환은 자식 클래스가 부모를 대체할 수 있어야 한다는 원칙, 의존성 역전은 추상화에 의존해야 한다는 원칙입니다. 함정: SOLID의 S가 SRP이며, '변경 이유가 하나'라는 표현이 단서입니다.",
   },
 ];
 

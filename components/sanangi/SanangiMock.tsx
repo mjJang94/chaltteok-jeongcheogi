@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SANANGI } from "@/lib/exams/registry";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_WRITTEN } from "@/lib/sanangi/data";
+import ExplanationDiagram from "@/components/sanangi/ExplanationDiagram";
 import { recordAttempt } from "@/lib/pendingAttempts";
 
 // 산안기 필기 모의고사(객관식). 풀이 기록은 exam_id=sanangi로 DB에 저장하고
@@ -217,9 +218,12 @@ export default function SanangiMock({
             >
               {myPick === question.answer ? "정답이에요" : "아쉬워요, 오답이에요"}
             </p>
-            <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-muted">
+            <p className="mt-1.5 whitespace-pre-wrap text-[15px] leading-relaxed text-muted">
               {withFingerprint(question.explanation, `sanangi:${question.id}`)}
             </p>
+            {question.explanationDiagram && (
+              <ExplanationDiagram diagram={question.explanationDiagram} />
+            )}
             {question.source && (
               <p className="mt-2 text-sm text-faint">
                 근거:{" "}

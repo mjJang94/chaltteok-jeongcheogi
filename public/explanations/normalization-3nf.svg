@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">이행 함수 종속 제거와 제3정규형</title>
+  <desc id="desc">주문번호가 고객번호를, 고객번호가 고객명을 결정하는 이행 종속을 고객 테이블로 분리하면 제3정규형이 됩니다.</desc>
+  <rect x="0" y="0" width="640" height="300" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="15" fill="#e6dcc6">
+    <text x="150" y="36" text-anchor="middle" font-weight="bold">분리 전: 한 테이블</text>
+    <rect x="30" y="50" width="240" height="96" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="150" y="80" text-anchor="middle" font-weight="bold">주문</text>
+    <text x="150" y="106" text-anchor="middle">주문번호 · 고객번호</text>
+    <text x="150" y="130" text-anchor="middle" fill="#ff7a6b">고객명 · 고객등급</text>
+    <text x="150" y="172" text-anchor="middle" font-size="14" fill="#9aa7b8">주문번호 → 고객번호 → 고객명</text>
+    <text x="150" y="194" text-anchor="middle" font-size="14" fill="#ff7a6b">이행 함수 종속 존재</text>
+    <text x="320" y="112" text-anchor="middle" font-size="28" fill="#3b8bff">→</text>
+    <text x="490" y="36" text-anchor="middle" font-weight="bold">분리 후: 제3정규형</text>
+    <rect x="390" y="50" width="200" height="70" rx="10" fill="#232830" stroke="#3b8bff"/>
+    <text x="490" y="80" text-anchor="middle" font-weight="bold">주문</text>
+    <text x="490" y="104" text-anchor="middle">주문번호 · 고객번호</text>
+    <rect x="390" y="136" width="200" height="70" rx="10" fill="#232830" stroke="#3b8bff"/>
+    <text x="490" y="166" text-anchor="middle" font-weight="bold">고객</text>
+    <text x="490" y="190" text-anchor="middle">고객번호 · 고객명 · 고객등급</text>
+    <text x="320" y="248" text-anchor="middle" font-size="14" fill="#9aa7b8">고객 정보는 고객번호가 있는 테이블에만 두어, 고객명이 바뀌어도 한 곳만 고칩니다</text>
+    <text x="320" y="274" text-anchor="middle" font-size="14" fill="#3b8bff" font-weight="bold">부분 종속 제거 = 2NF · 이행 종속 제거 = 3NF</text>
+  </g>
+</svg>

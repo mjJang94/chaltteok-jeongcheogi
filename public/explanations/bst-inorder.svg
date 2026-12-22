@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">이진 탐색 트리 중위 순회</title>
+  <desc id="desc">왼쪽 부분 트리, 루트, 오른쪽 부분 트리 순서로 방문하면 1, 3, 6, 8, 10, 14 오름차순으로 출력됩니다.</desc>
+  <rect x="0" y="0" width="640" height="300" rx="16" fill="#171b21"/>
+  <g stroke="#4a5568" stroke-width="2">
+    <line x1="320" y1="62" x2="180" y2="118"/>
+    <line x1="320" y1="62" x2="460" y2="118"/>
+    <line x1="180" y1="138" x2="100" y2="190"/>
+    <line x1="180" y1="138" x2="260" y2="190"/>
+    <line x1="460" y1="138" x2="540" y2="190"/>
+  </g>
+  <g font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <circle cx="320" cy="52" r="26" fill="#3b8bff"/><text x="320" y="59">8</text>
+    <circle cx="180" cy="128" r="26" fill="#232830" stroke="#4a5568"/><text x="180" y="135" fill="#e6dcc6">3</text>
+    <circle cx="460" cy="128" r="26" fill="#232830" stroke="#4a5568"/><text x="460" y="135" fill="#e6dcc6">10</text>
+    <circle cx="100" cy="200" r="26" fill="#232830" stroke="#4a5568"/><text x="100" y="207" fill="#e6dcc6">1</text>
+    <circle cx="260" cy="200" r="26" fill="#232830" stroke="#4a5568"/><text x="260" y="207" fill="#e6dcc6">6</text>
+    <circle cx="540" cy="200" r="26" fill="#232830" stroke="#4a5568"/><text x="540" y="207" fill="#e6dcc6">14</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#9aa7b8" text-anchor="middle">
+    <text x="180" y="92">왼쪽은 부모보다 작게</text>
+    <text x="460" y="92">오른쪽은 부모보다 크게</text>
+    <text x="320" y="262" font-size="17" fill="#3b8bff" font-weight="bold">중위 순회(왼쪽 → 루트 → 오른쪽): 1 → 3 → 6 → 8 → 10 → 14</text>
+    <text x="320" y="286">작은 값부터 차례로 나오므로 오름차순 정렬 결과가 됩니다</text>
+  </g>
+</svg>

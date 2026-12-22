@@ -73,9 +73,22 @@ def main() -> None:
         }
         base["format"] = s["format"]
         if s["format"] != "written-mcq":
-            # 실기 explanation은 채점 기준 원문(내부 메모 포함)이라 화면에 쓰지 않는다.
-            # 채점 안내는 scoringBasis를 표시 단계에서 다듬어 보여준다.
-            base["explanation"] = ""
+            # 실기 해설은 모범답안과 별도 필드(sanangi.explanation)만 화면에 쓴다.
+            # 아직 해설이 없는 문항은 빈 문자열로 두어 모범답안·채점 기준과 섞지 않는다.
+            base["explanation"] = s.get("explanation") or ""
+        diagram = q.get("explanationDiagram") or s.get("explanationDiagram")
+        if diagram:
+            dest = os.path.join(ROOT, "public", "sanangi")
+            os.makedirs(dest, exist_ok=True)
+            shutil.copy(
+                os.path.join(SRC, diagram["file"]),
+                os.path.join(dest, os.path.basename(diagram["file"])),
+            )
+            base["explanationDiagram"] = {
+                "src": "/sanangi/" + os.path.basename(diagram["file"]),
+                "alt": diagram["alt"],
+                "caption": diagram.get("caption"),
+            }
         if s["format"] == "written-mcq":
             base["type"] = s.get("type")
             base["optionsDetail"] = [

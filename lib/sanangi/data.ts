@@ -20,6 +20,11 @@ type Base = {
   frequency: null;
   question: string;
   explanation: string;
+  explanationDiagram?: {
+    src: string;
+    alt: string;
+    caption: string | null;
+  } | null;
   source?: { name: string; url: string } | null;
 };
 
