@@ -59,13 +59,18 @@ function questionLink(examId: string, questionId: string): string | null {
 
 function Section({
   title,
+  id,
   children,
 }: {
   title: string;
+  id?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-8 rounded-3xl border border-line bg-card p-5 sm:p-6">
+    <section
+      id={id}
+      className="mt-8 scroll-mt-24 rounded-3xl border border-line bg-card p-5 sm:p-6"
+    >
       <h2 className="text-lg font-extrabold tracking-tight">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -76,56 +81,114 @@ function Empty({ text }: { text: string }) {
   return <p className="text-sm text-muted">{text}</p>;
 }
 
-async function Members() {
+const MEMBERS_PER_PAGE = 20;
+
+async function Members({ page }: { page: number }) {
   if (!hasClerkBackend()) {
     return (
       <Empty text="회원 목록은 서버에 로그인 서비스 키가 연결되면 표시돼요." />
     );
   }
-  let data: Awaited<
+  let result: Awaited<
     ReturnType<
       Awaited<ReturnType<typeof clerkClient>>["users"]["getUserList"]
     >
-  >["data"] | null = null;
+  > | null = null;
   try {
     const client = await clerkClient();
-    data = (
-      await client.users.getUserList({ limit: 20, orderBy: "-created_at" })
-    ).data;
+    result = await client.users.getUserList({
+      limit: MEMBERS_PER_PAGE,
+      offset: (page - 1) * MEMBERS_PER_PAGE,
+      orderBy: "-created_at",
+    });
   } catch {
-    data = null;
+    result = null;
   }
-  if (data === null) {
+  if (result === null) {
     return (
       <Empty text="회원 목록을 불러오지 못했어요. 로그인 서비스 연결을 확인해주세요." />
     );
   }
-  if (data.length === 0) return <Empty text="아직 가입한 회원이 없어요." />;
+  const { data, totalCount } = result;
+  const totalPages = Math.max(1, Math.ceil(totalCount / MEMBERS_PER_PAGE));
+  if (totalCount === 0) return <Empty text="아직 가입한 회원이 없어요." />;
+
+  const pageButtonClass =
+    "rounded-xl border border-line px-4 py-2 text-sm font-bold";
   return (
-    <ul className="grid gap-2">
-      {data.map((u) => (
-          <li
-            key={u.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-bg2 px-4 py-3 text-sm"
+    <>
+      <p className="mb-3 text-sm text-muted">
+        전체 회원 {totalCount.toLocaleString()}명 · {page} / {totalPages}페이지
+      </p>
+      {data.length === 0 ? (
+        <Empty text="이 페이지에는 회원이 없어요. 이전 페이지로 돌아가주세요." />
+      ) : (
+        <ul className="grid gap-2">
+          {data.map((u) => (
+            <li
+              key={u.id}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-bg2 px-4 py-3 text-sm"
+            >
+              <span className="min-w-0">
+                <b className="block truncate">
+                  {u.primaryEmailAddress?.emailAddress ?? "이메일 없음"}
+                </b>
+                <span className="text-xs text-faint">회원 번호 {u.id}</span>
+              </span>
+              <span className="text-muted">
+                {koreanDateTime(new Date(u.createdAt))} 가입
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <nav
+        aria-label="회원 목록 페이지 이동"
+        className="mt-4 flex items-center justify-center gap-3"
+      >
+        {page > 1 ? (
+          <Link
+            href={`/admin?members=${page - 1}#members`}
+            className={`${pageButtonClass} hover:border-gold hover:text-gold`}
           >
-            <span className="min-w-0">
-              <b className="block truncate">
-                {u.primaryEmailAddress?.emailAddress ?? "이메일 없음"}
-              </b>
-              <span className="text-xs text-faint">회원 번호 {u.id}</span>
-            </span>
-            <span className="text-muted">
-              {koreanDateTime(new Date(u.createdAt))} 가입
-            </span>
-          </li>
-        ))}
-    </ul>
+            이전
+          </Link>
+        ) : (
+          <span className={`${pageButtonClass} text-faint opacity-50`}>
+            이전
+          </span>
+        )}
+        <span className="text-sm font-bold text-muted">
+          {page} / {totalPages}
+        </span>
+        {page < totalPages ? (
+          <Link
+            href={`/admin?members=${page + 1}#members`}
+            className={`${pageButtonClass} hover:border-gold hover:text-gold`}
+          >
+            다음
+          </Link>
+        ) : (
+          <span className={`${pageButtonClass} text-faint opacity-50`}>
+            다음
+          </span>
+        )}
+      </nav>
+    </>
   );
 }
 
-async function AdminContent() {
+async function AdminContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ members?: string }>;
+}) {
   await connection();
   const admin = await getAdminUser();
+  const params = await searchParams;
+  const parsedPage = Number.parseInt(params.members ?? "1", 10);
+  const memberPage =
+    Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   if (!admin) {
     return (
@@ -472,19 +535,23 @@ async function AdminContent() {
         </div>
       </Section>
 
-      <Section title="최근 가입 회원">
-        <Members />
+      <Section title="최근 가입 회원" id="members">
+        <Members page={memberPage} />
       </Section>
     </>
   );
 }
 
-export default function AdminPage() {
+export default function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ members?: string }>;
+}) {
   return (
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">관리자 콘솔</h1>
       <Suspense fallback={<MochiLoading label="운영 현황을 불러오고 있어요" />}>
-        <AdminContent />
+        <AdminContent searchParams={searchParams} />
       </Suspense>
     </section>
   );
