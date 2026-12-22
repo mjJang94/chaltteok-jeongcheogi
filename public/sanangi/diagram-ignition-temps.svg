@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="sans-serif" role="img" aria-label="인화점 연소점 발화점의 온도 순서와 점화원 필요 여부 비교 도식">
+  <rect width="640" height="420" rx="16" fill="#1e293b"/>
+  <text x="320" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#f1f5f9">인화점 · 연소점 · 발화점</text>
+  <text x="320" y="78" text-anchor="middle" font-size="19" fill="#cbd5e1">같은 물질을 가열할 때 일반적으로 이 순서로 높아진다</text>
+  <g font-weight="bold" fill="#ffffff">
+    <rect x="36" y="110" width="176" height="64" rx="10" fill="#d97706"/>
+    <text x="124" y="150" text-anchor="middle" font-size="23">인화점</text>
+    <rect x="232" y="110" width="176" height="64" rx="10" fill="#ea580c"/>
+    <text x="320" y="150" text-anchor="middle" font-size="23">연소점</text>
+    <rect x="428" y="110" width="176" height="64" rx="10" fill="#b91c1c"/>
+    <text x="516" y="150" text-anchor="middle" font-size="23">발화점</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="3" fill="none">
+    <path d="M214 142 L228 142 M220 134 L230 142 L220 150"/>
+    <path d="M410 142 L424 142 M416 134 L426 142 L416 150"/>
+  </g>
+  <g font-size="19" fill="#e2e8f0" text-anchor="middle">
+    <text x="124" y="212">점화원이 있으면</text>
+    <text x="124" y="240">순간 인화</text>
+    <text x="124" y="268">치우면 꺼질 수 있음</text>
+    <text x="320" y="212">점화한 뒤</text>
+    <text x="320" y="240">연소가 지속됨</text>
+    <text x="320" y="268">스스로 타오름</text>
+    <text x="516" y="212">점화원 없이</text>
+    <text x="516" y="240">스스로 발화</text>
+    <text x="516" y="268">가열만으로 점화</text>
+  </g>
+  <line x1="60" y1="318" x2="580" y2="318" stroke="#475569" stroke-width="3"/>
+  <path d="M566 308 L584 318 L566 328" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="356" text-anchor="middle" font-size="20" fill="#fde68a">온도 낮음 → 높음</text>
+  <text x="320" y="392" text-anchor="middle" font-size="18" fill="#cbd5e1">구분 기준은 점화원 필요 여부와 연소 지속 여부</text>
+</svg>

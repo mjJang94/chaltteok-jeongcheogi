@@ -455,7 +455,7 @@ export const BATCH12: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) {\n            if (i % 2 == 0) continue;\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
     options: ["9", "15", "6", "25"],
     answer: 0,
-    explanation: "짝수인 2와 4는 continue로 건너뛰고 홀수 1, 3, 5만 더하므로 합은 9입니다.",
+    explanation: "for문이 i=1부터 5까지 돌면서, i가 짝수이면 continue가 실행되어 sum += i를 건너뛰고 다음 반복으로 넘어갑니다. i=1일 때 sum은 1, i=2는 건너뛰고, i=3일 때 sum은 4, i=4는 건너뛰고, i=5일 때 sum은 9가 되어 9가 출력됩니다. 전체 합 15는 continue를 무시한 오답이고, 짝수 합 6은 조건을 반대로 읽은 오답입니다. 함정: continue는 반복문 전체를 끝내는 break와 달리, 이번 회차의 나머지만 건너뜁니다.",
   },
   {
     id: "q1315", subjectId: "practical", unit: "Java", kind: "practical",

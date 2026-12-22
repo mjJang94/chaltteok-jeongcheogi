@@ -205,7 +205,7 @@ export const BATCH5: Question[] = [
     question: "UNION과 UNION ALL의 차이로 옳은 것은?",
     options: ["UNION은 중복을 제거하고 UNION ALL은 중복을 포함한다", "UNION ALL이 중복을 제거한다", "둘 다 중복을 제거한다", "UNION은 정렬을 보장한다"],
     answer: 0,
-    explanation: "UNION은 중복 행을 제거하고, UNION ALL은 중복을 그대로 포함해 더 빠릅니다.",
+    explanation: "UNION은 두 조회 결과를 합치면서 중복된 행을 제거하고, UNION ALL은 중복을 그대로 포함합니다. 예를 들어 첫 조회에서 {김, 이}, 둘째 조회에서 {이, 박}이 나오면 UNION 결과는 중복인 이를 한 번만 남긴 {김, 이, 박}이고, UNION ALL은 {김, 이, 이, 박}으로 네 행이 됩니다. 중복 제거를 위해 정렬·비교 과정이 필요하므로 UNION이 보통 더 느리고, 중복이 없어도 되는 상황이면 UNION ALL이 빠릅니다. 정렬 순서를 보장하는 것은 ORDER BY이지 UNION이 아닙니다. 함정: ALL이 붙으면 '중복까지 전부'라고 읽으세요.",
   },
   {
     id: "q625", subjectId: "programming", unit: "자료구조·알고리즘", kind: "written",
@@ -253,7 +253,7 @@ export const BATCH5: Question[] = [
     question: "비밀번호를 해시로 저장할 때 사용자마다 다른 무작위 값을 함께 넣어 레인보우 테이블 공격을 막는 기법은?",
     options: ["솔트(Salt)", "패딩", "마스킹", "토큰화"],
     answer: 0,
-    explanation: "솔트를 붙이면 같은 비밀번호도 해시가 달라져 미리 계산한 레인보우 테이블이 무력화됩니다.",
+    explanation: "솔트(Salt)는 비밀번호를 해시하기 전에 사용자마다 다른 무작위 값을 붙이는 기법입니다. 예를 들어 두 사용자가 같은 비밀번호를 써도 솔트가 다르면 저장되는 해시가 서로 달라집니다. 레인보우 테이블은 흔한 비밀번호의 해시를 미리 계산해 둔 표인데, 솔트가 붙으면 미리 계산한 해시와 일치하지 않아 공격이 무력화됩니다. 패딩은 길이를 맞추기 위해 채우는 값, 마스킹은 화면 표시 시 일부를 가리는 것, 토큰화는 민감 정보를 대체 토큰으로 바꾸는 기법이라 해시 저장 방식과는 다릅니다. 함정: 솔트는 암호화가 아니라 해시에 섞는 무작위 값입니다.",
   },
   {
     id: "q631", subjectId: "practical", unit: "SW 설계", kind: "practical",

@@ -446,7 +446,7 @@ export const BATCH10: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6};\n    int sum = 0;\n    for (int i = 0; i < 6; i++) {\n        if (*(a + i) % 2 == 0) sum += *(a + i);\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
     options: ["12", "9", "21", "6"],
     answer: 0,
-    explanation: "*(a + i)는 a[i]와 같습니다. 짝수인 2, 4, 6만 더하므로 합은 12입니다.",
+    explanation: "*(a + i)는 a[i]와 완전히 같은 표현입니다. a가 배열의 시작 주소를 가리키므로 a + i는 i번째 원소의 주소이고, 여기에 *를 붙이면 그 원소의 값을 읽습니다. i가 0부터 5까지 돌면서 짝수인 원소만 더하므로, a의 1, 2, 3, 4, 5, 6 중 2, 4, 6이 선택되어 sum은 0에서 2, 6, 12로 변하고 최종 출력은 12입니다. 홀수만 더한 9나 전체 합 21은 조건을 잘못 읽은 오답입니다. 함정: *(a + i)와 a[i]는 같은 값이며, 포인터 연산의 한 칸은 자료형 크기만큼 이동합니다.",
   },
   {
     id: "q1154", subjectId: "practical", unit: "Java", kind: "practical",

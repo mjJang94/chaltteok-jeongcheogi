@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="title desc">
+  <title id="title">교집합: 공통 튜플만 추출</title>
+  <desc id="desc">수강생 릴레이션의 김, 이, 박과 동아리 릴레이션의 이, 박, 최 중 양쪽에 공통인 이, 박만 교집합으로 남습니다.</desc>
+  <rect x="0" y="0" width="640" height="340" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="150" y="36" font-weight="bold">수강생</text>
+    <text x="490" y="36" font-weight="bold">동아리</text>
+    <!-- left relation -->
+    <rect x="40" y="50" width="220" height="132" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="150" y="86">김</text>
+    <rect x="70" y="98" width="160" height="34" rx="8" fill="#3b8bff"/>
+    <text x="150" y="121" fill="#ffffff" font-weight="bold">이</text>
+    <rect x="70" y="138" width="160" height="34" rx="8" fill="#3b8bff"/>
+    <text x="150" y="161" fill="#ffffff" font-weight="bold">박</text>
+    <!-- right relation -->
+    <rect x="380" y="50" width="220" height="132" rx="10" fill="#232830" stroke="#4a5568"/>
+    <rect x="410" y="58" width="160" height="34" rx="8" fill="#3b8bff"/>
+    <text x="490" y="81" fill="#ffffff" font-weight="bold">이</text>
+    <rect x="410" y="98" width="160" height="34" rx="8" fill="#3b8bff"/>
+    <text x="490" y="121" fill="#ffffff" font-weight="bold">박</text>
+    <text x="490" y="161">최</text>
+    <text x="320" y="128" font-size="34" fill="#3b8bff" font-weight="bold">∩</text>
+    <!-- result -->
+    <text x="320" y="216" font-size="26" fill="#3b8bff">↓</text>
+    <rect x="190" y="228" width="260" height="52" rx="10" fill="#232830" stroke="#3b8bff"/>
+    <text x="320" y="262" font-weight="bold">교집합 { 이, 박 }</text>
+    <text x="320" y="312" font-size="18" fill="#9aa7b8">양쪽에 모두 있는 튜플만 남습니다</text>
+  </g>
+</svg>
