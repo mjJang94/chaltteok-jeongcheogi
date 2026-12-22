@@ -20,7 +20,7 @@ export default function ExplanationDiagram({
         <img
           src={diagram.src}
           alt={diagram.alt}
-          className="h-auto w-full max-w-full rounded-2xl border border-line bg-white"
+          className="h-auto w-full max-w-full rounded-2xl border border-line"
         />
       </a>
       <figcaption className="mt-1.5 text-sm font-bold text-faint">

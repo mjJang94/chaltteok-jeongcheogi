@@ -37,6 +37,9 @@ html[data-theme="light"] {
   --color-cream: #eef3fa;
   --color-gold: #3b8bff;
   --color-goldsoft: rgba(59, 139, 255, 0.12);
+  /* 밝은 배경 위 칩 글자 대비 확보용 진한 변형 (다크 값은 흰 배경에서 2.0~2.5:1) */
+  --color-leaf: #15803d;
+  --color-coral: #d93a2b;
 }
 
 html {
