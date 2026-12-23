@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">해시 충돌과 체이닝</title>
+  <desc id="desc">키 세 개가 해시값이 같아 같은 버킷으로 몰리면, 그 버킷 뒤에 연결 리스트로 줄줄이 연결되어 저장됩니다.</desc>
+  <rect x="0" y="0" width="640" height="320" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="38" font-weight="bold">해시값이 같은 키 3개 → 버킷 2에 충돌</text>
+    <g>
+      <rect x="60" y="70" width="110" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="115" y="101">버킷 0</text>
+      <rect x="60" y="132" width="110" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="115" y="163">버킷 1</text>
+      <rect x="60" y="194" width="110" height="48" rx="8" fill="#3b8bff"/>
+      <text x="115" y="225" fill="#ffffff" font-weight="bold">버킷 2</text>
+      <rect x="60" y="256" width="110" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="115" y="287">버킷 3</text>
+    </g>
+    <g stroke="#9aa7b8" stroke-width="3">
+      <line x1="172" y1="218" x2="205" y2="218"/>
+      <line x1="315" y1="218" x2="348" y2="218"/>
+      <line x1="458" y1="218" x2="491" y2="218"/>
+    </g>
+    <g>
+      <rect x="208" y="194" width="104" height="48" rx="8" fill="#232830" stroke="#3b8bff"/>
+      <text x="260" y="225">키 A</text>
+      <rect x="351" y="194" width="104" height="48" rx="8" fill="#232830" stroke="#3b8bff"/>
+      <text x="403" y="225">키 B</text>
+      <rect x="494" y="194" width="104" height="48" rx="8" fill="#232830" stroke="#3b8bff"/>
+      <text x="546" y="225">키 C</text>
+    </g>
+    <text x="403" y="150" fill="#9aa7b8" font-size="18">조회할 때는 리스트를 따라가며</text>
+    <text x="403" y="176" fill="#9aa7b8" font-size="18">키를 하나씩 비교합니다</text>
+  </g>
+</svg>

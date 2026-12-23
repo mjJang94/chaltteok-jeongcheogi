@@ -85,7 +85,7 @@ export const BATCH9: Question[] = [
     code: "SELECT dept, COUNT(*) FROM emp\nGROUP BY dept\nHAVING COUNT(*) >= 2\nORDER BY dept;",
     options: ["개발 2, 인사 2", "개발 2, 영업 1, 인사 2", "개발 2만", "인사 2만"],
     answer: 0,
-    explanation: "부서별 인원은 개발 2명, 영업 1명, 인사 2명입니다. HAVING 조건으로 2명 이상인 개발과 인사만 남습니다.",
+    explanation: "부서별로 그룹을 나누면 개발은 2명, 영업은 1명, 인사는 2명입니다. HAVING COUNT(*) >= 2 조건은 그룹 집계 결과에 적용되므로 인원이 2명 이상인 개발과 인사만 남고 영업은 탈락합니다. 영업까지 포함된 선지는 HAVING 조건을 적용하지 않은 경우이고, 한 부서만 남은 선지는 개수를 잘못 센 경우입니다. 함정: 행을 거르는 WHERE와 그룹을 거르는 HAVING의 적용 시점이 다르며, COUNT(*)는 그룹 안의 전체 행 수를 셉니다.",
   },
   {
     id: "q1010", subjectId: "practical", unit: "SQL", kind: "practical", round: "2025년 1회",

@@ -22,7 +22,7 @@ export const BATCH7: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    char s[] = \"KOREA\";\n    char *p = s + 1;\n    printf(\"%c%c\", *p, *(p + 3));\n    return 0;\n}",
     options: ["KR", "OA", "RE", "KO"],
     answer: 1,
-    explanation: "p는 s+1이라 두 번째 문자 O를 가리킵니다. p+3은 거기서 세 칸 뒤인 마지막 문자 A를 가리키므로 OA가 출력됩니다.",
+    explanation: "문자열 KOREA의 인덱스는 K가 0, O가 1, R이 2, E가 3, A가 4입니다. p = s + 1이므로 p는 두 번째 문자인 O를 가리키고, p + 3은 거기서 세 칸 뒤인 인덱스 4의 A를 가리킵니다. 그래서 OA가 출력됩니다. KR은 p를 첫 문자에서 시작한 값이고, RE는 시작 위치를 한 칸 뒤로 본 값이며, KO는 이동을 반영하지 않은 값입니다. 함정: 포인터에 더하는 숫자는 시작 위치로부터의 칸 수이므로, 원래 인덱스와 더해 최종 위치를 계산해야 합니다.",
   },
   {
     id: "q803", subjectId: "practical", unit: "C언어", kind: "practical", round: "2025년 3회",
@@ -327,7 +327,7 @@ export const BATCH7: Question[] = [
     question: "MAC 주소를 기준으로 프레임을 전달하며, OSI 2계층(데이터 링크 계층)에서 동작하는 네트워크 장비는?",
     options: ["허브", "스위치", "라우터", "게이트웨이"],
     answer: 1,
-    explanation: "스위치는 MAC 주소 표를 보고 필요한 포트에만 프레임을 보냅니다. 허브는 모든 포트로 뿌리고, 라우터는 IP 주소를 기준으로 3계층에서 경로를 결정합니다.",
+    explanation: "스위치는 연결된 장치들의 MAC 주소를 표로 관리하다가, 프레임이 도착하면 목적지 MAC 주소에 해당하는 포트에만 전달합니다. 그래서 불필요한 트래픽이 다른 포트로 퍼지지 않습니다. 허브는 들어온 신호를 모든 포트로 뿌리는 1계층 장비이고, 라우터는 IP 주소를 기준으로 네트워크 사이 경로를 결정하는 3계층 장비이며, 게이트웨이는 서로 다른 네트워크를 연결하는 관문입니다. 함정: MAC 주소는 2계층, IP 주소는 3계층이라는 대응을 기억하면 장비 구분 문제가 쉬워집니다.",
   },
   {
     id: "q837", subjectId: "system-mgmt", unit: "보안", kind: "written",
@@ -496,7 +496,7 @@ export const BATCH7: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        int a = 17, b = 5;\n        System.out.println(a / b + \" \" + a % b + \" \" + (double) a / b);\n    }\n}",
     options: ["3 2 3.4", "3.4 2 3.4", "3 2 3", "4 2 3.4"],
     answer: 0,
-    explanation: "정수끼리 나누면 소수점을 버려 17/5는 3, 나머지는 2입니다. double로 형변환한 뒤 나누면 3.4가 됩니다.",
+    explanation: "자바에서 정수끼리 나누면 소수 부분이 버려지므로 17 / 5는 3이고, 나머지를 구하는 17 % 5는 2입니다. 반면 한쪽을 double로 형변환한 뒤 나누면 실수 나눗셈이 되어 3.4가 됩니다. 그래서 3 2 3.4가 출력됩니다. 첫 값이 3.4인 선지는 정수 나눗셈을 실수 나눗셈으로 착각한 경우이고, 마지막 값이 3인 선지는 형변환이 나눗셈 뒤에 적용된다고 본 경우이며, 4는 반올림한 값입니다. 함정: 형변환은 나누기 전에 해야 효과가 있으며, 이미 정수 나눗셈으로 버려진 소수 부분은 되살릴 수 없습니다.",
   },
   {
     id: "q856", subjectId: "practical", unit: "Java", kind: "practical",

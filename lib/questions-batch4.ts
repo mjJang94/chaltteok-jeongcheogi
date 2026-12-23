@@ -88,7 +88,7 @@ export const BATCH4: Question[] = [
       "[1, 2, 5] [3, 4] [1, 2, 3, 4, 5]",
     ],
     answer: 0,
-    explanation: "집합에서 -는 차집합 [1, 2], &는 교집합 [3, 4], |는 합집합 [1, 2, 3, 4, 5]입니다.",
+    explanation: "집합 a는 1, 2, 3, 4이고 b는 3, 4, 5입니다. 차집합 a - b는 a에만 있는 1과 2, 교집합 a & b는 양쪽에 모두 있는 3과 4, 합집합 a | b는 겹치는 3과 4를 한 번만 세어 1부터 5까지 다섯 개가 됩니다. sorted를 거치면 정렬된 리스트로 출력됩니다. 차집합 방향을 b - a로 본 선지는 5만 남는다고 계산한 경우입니다. 함정: 차집합은 방향이 있어 a - b와 b - a의 결과가 다르며, 합집합에서는 중복이 제거됩니다.",
   },
   // ── 2026년 3회 응용 세트: SQL 3 ──
   {
@@ -108,7 +108,7 @@ export const BATCH4: Question[] = [
     code: "SELECT COUNT(*) FROM emp\nWHERE salary > (SELECT AVG(salary) FROM emp);",
     options: ["1", "2", "3", "4"],
     answer: 1,
-    explanation: "평균 급여는 (300+400+500+600)/4 = 450입니다. 450보다 큰 급여는 500과 600, 2명입니다.",
+    explanation: "안쪽 서브쿼리가 먼저 전체 평균 급여를 계산하는데, (300 + 400 + 500 + 600) / 4 = 450입니다. 바깥 쿼리는 급여가 이 평균보다 큰 직원을 세므로 500과 600, 두 명이 해당합니다. 1명이라는 선지는 600만 센 경우이고, 3명은 평균을 400 이하로 잘못 계산한 경우이며, 4명은 조건을 적용하지 않은 경우입니다. 함정: 평균과 정확히 같은 급여가 있으면 크다 조건에는 포함되지 않으며, 서브쿼리는 행마다가 아니라 한 번 계산된 값과 비교됩니다.",
   },
   {
     id: "q529", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 3회",
@@ -389,7 +389,7 @@ export const BATCH4: Question[] = [
       "1 2 [3, 4, 5] / 8",
     ],
     answer: 0,
-    explanation: "*rest가 남은 원소를 리스트로 모아 [3, 4, 5]가 됩니다. rest[-1]은 5라 5+1=6입니다.",
+    explanation: "언패킹에서 a에는 첫 원소 1, b에는 두 번째 원소 2가 들어가고, 별표가 붙은 rest에는 남은 원소 3, 4, 5가 리스트로 모입니다. 그래서 첫 줄은 1 2 [3, 4, 5]가 출력됩니다. rest[-1]은 리스트의 마지막 원소인 5이고 여기에 a인 1을 더하면 6이 됩니다. rest가 숫자 하나만 받는다고 본 선지는 별표의 역할을 놓친 경우입니다. 함정: 별표 변수는 남은 원소가 하나뿐이거나 없어도 항상 리스트로 받으며, 음수 인덱스는 뒤에서부터 셉니다.",
   },
   {
     id: "q547", subjectId: "practical", unit: "SQL", kind: "practical",
@@ -413,6 +413,6 @@ export const BATCH4: Question[] = [
     code: "enum Level { LOW, MEDIUM, HIGH }\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Level.MEDIUM.ordinal() + \" \" + Level.values().length);\n    }\n}",
     options: ["1 3", "2 3", "1 2", "0 3"],
     answer: 0,
-    explanation: "ordinal()은 선언 순서로 0부터 매겨져 MEDIUM은 1입니다. values()는 전체 상수 배열이라 길이는 3입니다.",
+    explanation: "열거 상수의 ordinal은 선언 순서에 따라 0부터 매겨지므로 LOW가 0, MEDIUM이 1, HIGH가 2입니다. values는 모든 상수를 담은 배열을 반환하므로 길이는 상수 개수인 3입니다. 그래서 1 3이 출력됩니다. 2 3은 ordinal이 1부터 시작한다고 착각한 값이고, 1 2는 상수 개수를 잘못 센 값이며, 0 3은 MEDIUM의 위치를 첫 번째로 본 값입니다. 함정: ordinal은 선언 순서를 바꾸면 함께 바뀌므로, 데이터베이스에 저장하는 값으로 쓰면 위험합니다.",
   },
 ];

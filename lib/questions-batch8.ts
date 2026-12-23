@@ -314,7 +314,7 @@ export const BATCH8: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    char c = 'A';\n    printf(\"%c %d\", c + 2, c + 2);\n    return 0;\n}",
     options: ["C 67", "C 65", "B 66", "A2 67"],
     answer: 0,
-    explanation: "'A'의 ASCII 코드는 65이므로 2를 더하면 67, 문자 C에 해당합니다. %c로는 C가, %d로는 67이 출력됩니다.",
+    explanation: "문자 A의 ASCII 코드는 65입니다. c + 2는 정수 연산이 되어 67이 되는데, 이를 %c로 출력하면 코드 67에 해당하는 문자 C가 나오고 %d로 출력하면 숫자 67이 그대로 나옵니다. 그래서 C 67이 출력됩니다. C 65는 더하기를 반영하지 않은 값이고, B 66은 1만 더한 값이며, A2는 문자와 숫자를 이어 붙인 것으로 착각한 값입니다. 함정: C에서 문자는 정수 코드로 다뤄지므로 문자에 숫자를 더하면 코드가 그만큼 이동한 다른 문자가 됩니다.",
   },
   {
     id: "q936", subjectId: "system-mgmt", unit: "네트워크", kind: "written",
@@ -502,7 +502,7 @@ export const BATCH8: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        int count = 0;\n        for (int i = 1; i <= 10; i++) {\n            if (i % 3 == 0) count++;\n        }\n        System.out.println(count);\n    }\n}",
     options: ["3", "4", "10", "2"],
     answer: 0,
-    explanation: "1부터 10 사이에서 3의 배수는 3, 6, 9 세 개입니다. 나머지가 0인지를 검사하는 % 연산이 배수 판정의 핵심입니다.",
+    explanation: "반복문은 i를 1부터 10까지 증가시키며 i % 3 == 0인 경우에만 count를 올립니다. 3의 배수는 3, 6, 9 세 개이므로 count는 3이 됩니다. 4라는 선지는 0이나 12까지 포함한 경우이고, 10은 조건 없이 모든 반복을 센 경우이며, 2는 배수 하나를 빠뜨린 경우입니다. 함정: 나머지가 0인지 검사하는 % 연산이 배수 판정의 핵심이며, 반복 범위의 양 끝값이 포함되는지도 함께 확인해야 합니다.",
   },
   {
     id: "q955", subjectId: "practical", unit: "Java", kind: "practical",
@@ -561,6 +561,6 @@ export const BATCH8: Question[] = [
     code: "SELECT (SELECT COUNT(*) FROM (SELECT n FROM a UNION SELECT n FROM b)),\n       (SELECT COUNT(*) FROM (SELECT n FROM a UNION ALL SELECT n FROM b));",
     options: ["3 4", "4 3", "3 3", "4 4"],
     answer: 0,
-    explanation: "UNION은 중복된 2를 하나로 합쳐 1, 2, 3 세 행이 되고, UNION ALL은 중복을 그대로 두어 네 행이 됩니다.",
+    explanation: "a에는 1과 2, b에는 2와 3이 있습니다. UNION은 두 결과를 합치며 중복된 2를 하나로 합치므로 1, 2, 3 세 행이 되고, UNION ALL은 중복을 그대로 두어 네 행이 됩니다. 그래서 3 4가 출력됩니다. 4 3은 두 연산의 결과를 뒤바꾼 값이고, 3 3과 4 4는 중복 처리 차이를 무시한 값입니다. 함정: UNION은 중복 제거를 위해 정렬이나 해시 과정이 필요해 UNION ALL보다 느리므로, 중복이 없을 것이 확실하면 UNION ALL을 쓰는 편이 좋습니다.",
   },
 ];

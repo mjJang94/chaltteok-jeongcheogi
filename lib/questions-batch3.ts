@@ -236,7 +236,7 @@ export const BATCH3: Question[] = [
     question: "도메인 이름을 IP 주소로 변환하는 시스템은?",
     options: ["DHCP", "DNS", "NAT", "ARP"],
     answer: 1,
-    explanation: "DNS입니다. DHCP는 IP 자동 할당, NAT는 주소 변환, ARP는 IP에서 MAC 주소 조회입니다.",
+    explanation: "DNS는 사람이 읽는 도메인 이름을 컴퓨터가 통신에 쓰는 IP 주소로 변환하는 시스템입니다. 예를 들어 브라우저에 도메인을 입력하면 먼저 DNS에 물어 IP 주소를 알아낸 뒤 그 주소로 접속합니다. DHCP는 장치에 IP 주소를 자동으로 할당하고, NAT는 사설 주소와 공인 주소를 변환하며, ARP는 같은 네트워크 안에서 IP 주소에 대응하는 MAC 주소를 알아냅니다. 함정: 네 가지 모두 주소와 관련되지만, 이름에서 IP로 가는 변환은 DNS, IP에서 MAC으로 가는 변환은 ARP입니다.",
   },
   {
     id: "q411", subjectId: "system-mgmt", unit: "보안", kind: "written",

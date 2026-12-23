@@ -12,7 +12,7 @@ export const BATCH5: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int a[] = {5, 3, 8, 1};\n    int *p = a + 3;\n    printf(\"%d %d\", *p, *(p - 2));\n    return 0;\n}",
     options: ["8 3", "1 3", "1 8", "5 3"],
     answer: 1,
-    explanation: "p는 a[3]인 1을 가리키고, p-2는 a[1]인 3을 가리킵니다. 포인터 연산은 자료형 크기 단위로 이동합니다.",
+    explanation: "배열 a는 5, 3, 8, 1 순서이고 p = a + 3이므로 p는 네 번째 원소인 a[3], 즉 1을 가리킵니다. p - 2는 거기서 두 칸 앞인 a[1]을 가리켜 3이 됩니다. 그래서 1 3이 출력됩니다. 8 3은 p가 세 번째 원소를 가리킨다고 본 값이고, 1 8은 p - 2를 p - 1로 계산한 값이며, 5 3은 p가 첫 원소를 가리킨다고 본 값입니다. 함정: 포인터에 정수를 더하면 바이트 수가 아니라 자료형 크기 단위로 이동하므로, int 포인터에서는 한 칸이 4바이트입니다.",
   },
   {
     id: "q602", subjectId: "practical", unit: "C언어", kind: "practical", round: "2026년 2회",
@@ -30,7 +30,7 @@ export const BATCH5: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    char s[] = \"KOREA\";\n    char *p = s;\n    p += 2;\n    printf(\"%s %c\", p, *s);\n    return 0;\n}",
     options: ["KOREA K", "REA K", "OREA R", "REA R"],
     answer: 1,
-    explanation: "p를 2만큼 이동하면 \"REA\"부터 출력되고, *s는 첫 글자 K입니다. %s는 널 문자까지 출력합니다.",
+    explanation: "문자열 KOREA에서 p는 처음에 첫 글자 K를 가리키고, p += 2를 하면 두 칸 이동해 세 번째 글자 R을 가리킵니다. %s는 p가 가리키는 위치부터 널 문자까지 출력하므로 REA가 나오고, *s는 원래 문자열의 첫 글자 K입니다. 그래서 REA K가 출력됩니다. KOREA K는 포인터 이동을 반영하지 않은 값이고, OREA R은 한 칸만 이동한 값이며, REA R은 *s를 이동한 포인터로 착각한 값입니다. 함정: %s는 시작 주소부터 널 문자 앞까지를 출력하므로, 포인터를 중간으로 옮기면 그 지점부터의 부분 문자열이 나옵니다.",
   },
   {
     id: "q604", subjectId: "practical", unit: "Java", kind: "practical", round: "2026년 2회",
@@ -39,7 +39,7 @@ export const BATCH5: Question[] = [
     code: "class Animal {\n    String sound() { return \"동물 소리\"; }\n}\nclass Dog extends Animal {\n    String sound() { return \"멍멍\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.sound());\n    }\n}",
     options: ["동물 소리", "멍멍", "컴파일 오류", "null"],
     answer: 1,
-    explanation: "부모 타입 변수로 참조해도 오버라이딩된 메서드는 실제 객체 타입인 Dog의 메서드가 실행됩니다. 이를 동적 바인딩이라고 합니다.",
+    explanation: "변수 타입이 부모 클래스여도 실제로 담긴 객체가 자식 클래스이면, 재정의된 메서드는 실제 객체 타입을 기준으로 실행됩니다. 이를 동적 바인딩이라고 하며, 이 코드에서는 Dog가 재정의한 sound가 호출되어 멍멍이 출력됩니다. 동물 소리가 나온다는 선지는 선언 타입 기준으로 메서드가 정해진다고 착각한 경우이고, 자식 객체를 부모 타입 변수에 담는 것은 허용되므로 컴파일 오류도 아닙니다. 함정: 메서드는 실제 객체를 따르지만 필드는 선언 타입을 따르므로, 같은 이름의 필드가 양쪽에 있으면 결과가 달라집니다.",
   },
   {
     id: "q605", subjectId: "practical", unit: "Java", kind: "practical", round: "2026년 2회",
@@ -101,7 +101,7 @@ export const BATCH5: Question[] = [
     question: "WHERE 절과 HAVING 절의 차이로 옳은 것은?",
     options: ["HAVING은 그룹화 전 행을 거른다", "WHERE는 집계 함수 조건을 쓸 수 있다", "HAVING은 GROUP BY로 만든 그룹에 조건을 건다", "둘은 항상 바꿔 쓸 수 있다"],
     answer: 2,
-    explanation: "WHERE는 그룹화 전에 개별 행을 거르고 집계 함수를 쓸 수 없습니다. HAVING은 그룹화 후 집계 결과에 조건을 겁니다.",
+    explanation: "WHERE는 그룹을 나누기 전에 개별 행을 걸러 내는 조건이라 집계 함수를 쓸 수 없고, HAVING은 GROUP BY로 만든 그룹의 집계 결과에 조건을 겁니다. 예를 들어 급여가 300 이상인 행만 고르는 것은 WHERE, 부서 평균이 300 이상인 부서만 고르는 것은 HAVING입니다. HAVING이 그룹화 전 행을 거른다는 선지와 WHERE에 집계 조건을 쓸 수 있다는 선지는 역할을 뒤바꾼 것이고, 항상 바꿔 쓸 수 있다는 선지도 틀렸습니다. 함정: 실행 순서상 WHERE가 먼저 적용되어 그룹화 대상 행 자체를 줄인다는 점까지 기억해야 합니다.",
   },
   {
     id: "q612", subjectId: "practical", unit: "보안/신기술", kind: "practical", round: "2026년 2회",
@@ -173,7 +173,7 @@ export const BATCH5: Question[] = [
     question: "OLTP와 OLAP의 차이로 옳은 것은?",
     options: ["OLAP은 실시간 거래 처리에 쓰인다", "OLTP는 대량 데이터 분석에 쓰인다", "OLTP는 거래 처리, OLAP은 분석·의사결정 지원에 쓰인다", "둘 다 같은 목적이다"],
     answer: 2,
-    explanation: "OLTP는 주문·결제 같은 실시간 거래 처리, OLAP은 데이터 웨어하우스 기반의 다차원 분석에 쓰입니다.",
+    explanation: "OLTP는 주문, 결제, 예약처럼 짧은 거래를 실시간으로 정확히 처리하는 데 초점을 둔 방식입니다. 한 건씩 빠르게 삽입하고 수정하며 동시 접근의 일관성이 중요합니다. 반면 OLAP은 데이터 웨어하우스에 쌓인 대량 데이터를 다차원으로 분석해 의사결정을 지원하는 방식이라, 복잡한 집계 조회가 중심입니다. 따라서 거래 처리는 OLTP, 분석은 OLAP이라는 선지가 옳고, 두 역할을 뒤바꾼 선지는 틀렸습니다. 함정: OLTP는 정규화된 구조로 쓰기 성능을, OLAP은 비정규화된 구조로 읽기·분석 성능을 우선합니다.",
   },
   {
     id: "q621", subjectId: "sw-dev", unit: "요구사항 확인", kind: "written",
@@ -320,7 +320,7 @@ export const BATCH5: Question[] = [
     code: "for i, v in enumerate([\"a\", \"b\"], start=1):\n    print(f\"{i}:{v}\", end=\" \")",
     options: ["1:a 2:b", "0:a 1:b", "a:1 b:2", "1:b 2:a"],
     answer: 0,
-    explanation: "enumerate에 start=1을 주면 인덱스가 1부터 시작합니다. 그래서 1:a 2:b 순서로 출력됩니다.",
+    explanation: "enumerate는 이터러블의 원소와 함께 번호를 만들어 주는데, start=1을 주면 번호가 기본값 0이 아니라 1부터 시작합니다. 그래서 첫 원소 a에는 1, 두 번째 원소 b에는 2가 붙어 1:a 2:b 순서로 출력됩니다. 0부터 시작하는 선지는 start 인자를 무시한 경우이고, 번호와 값을 뒤바꾼 선지는 언패킹 순서를 반대로 본 경우입니다. 함정: enumerate가 돌려주는 쌍은 번호가 먼저, 값이 나중이며, start는 번호의 시작값만 바꿀 뿐 원소 순서에는 영향을 주지 않습니다.",
   },
   {
     id: "q639", subjectId: "practical", unit: "SQL", kind: "practical",

@@ -58,7 +58,7 @@ export const BATCH6: Question[] = [
     code: "class Book {\n    String title;\n    Book(String t) { title = t; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Book[] books = {new Book(\"자바\"), new Book(\"C\")};\n        System.out.println(books[1].title + \" \" + books.length);\n    }\n}",
     options: ["자바 2", "C 1", "C 2", "자바 1"],
     answer: 2,
-    explanation: "books[1]은 두 번째 객체인 \"C\" 책이고, 배열의 length는 원소 개수인 2입니다. 인덱스는 0부터 시작합니다.",
+    explanation: "books 배열에는 자바 책과 C 책 두 객체가 순서대로 들어 있습니다. 인덱스는 0부터 시작하므로 books[1]은 두 번째 객체인 C 책이고, 배열의 length는 원소 개수인 2입니다. 그래서 C 2가 출력됩니다. 자바가 나오는 선지는 인덱스를 1부터 센 경우이고, 길이가 1인 선지는 원소 개수를 잘못 센 경우입니다. 함정: 자바 배열의 length는 메서드가 아니라 필드이며, 문자열의 length 메서드와 표기가 다릅니다.",
   },
   {
     id: "q707", subjectId: "practical", unit: "Python", kind: "practical", round: "2026년 1회",
@@ -90,7 +90,7 @@ export const BATCH6: Question[] = [
     code: "SELECT dname FROM dept d\nWHERE EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.id)\nORDER BY d.id;",
     options: ["개발, 영업, 인사", "개발, 영업", "영업, 인사", "인사"],
     answer: 1,
-    explanation: "EXISTS는 서브쿼리 결과가 한 행이라도 있는 부서만 남깁니다. 직원이 없는 인사 부서는 제외되어 개발, 영업만 출력됩니다.",
+    explanation: "EXISTS는 서브쿼리 결과가 한 행이라도 존재하면 참이 되는 조건입니다. 개발 부서와 영업 부서는 직원이 있어 서브쿼리가 행을 반환하므로 남고, 직원이 없는 인사 부서는 서브쿼리가 비어 제외됩니다. 그래서 개발, 영업이 출력됩니다. 인사까지 포함된 선지는 EXISTS 조건을 적용하지 않은 경우이고, 영업과 인사만 남은 선지는 부서와 직원의 연결을 잘못 본 경우입니다. 함정: EXISTS는 서브쿼리가 돌려주는 값 자체가 아니라 행의 존재 여부만 검사하므로, SELECT 1처럼 아무 값이나 써도 됩니다.",
   },
   {
     id: "q710", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 1회",
@@ -99,7 +99,7 @@ export const BATCH6: Question[] = [
     code: "SELECT COUNT(DISTINCT dept) FROM emp;",
     options: ["2", "3", "4", "1"],
     answer: 0,
-    explanation: "DISTINCT로 중복된 '개발'이 하나로 줄고, COUNT는 NULL을 세지 않습니다. 남는 값은 개발과 영업 2개입니다.",
+    explanation: "dept 값은 개발, 개발, 영업, NULL 네 개입니다. COUNT(DISTINCT dept)는 중복된 개발을 하나로 합치고 NULL은 세지 않으므로, 남는 서로 다른 값은 개발과 영업 두 개입니다. 3이라는 선지는 NULL까지 값으로 센 경우이고, 4는 중복과 NULL을 모두 센 전체 행 수이며, 1은 한 종류만 남는다고 본 경우입니다. 함정: DISTINCT는 중복 제거를, 열을 지정한 COUNT는 NULL 제외를 뜻하며 두 효과가 함께 적용됩니다.",
   },
   {
     id: "q711", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 1회",
@@ -117,7 +117,7 @@ export const BATCH6: Question[] = [
     question: "릴레이션에서 튜플을 유일하게 식별할 수 있지만(유일성), 속성 중 하나를 빼도 여전히 유일해서 최소성은 만족하지 못하는 키는?",
     options: ["후보키", "슈퍼키", "기본키", "대체키"],
     answer: 1,
-    explanation: "슈퍼키는 유일성만 만족합니다. 유일성과 최소성을 모두 만족하면 후보키, 후보키 중 선택된 것이 기본키, 선택되지 않은 후보키가 대체키입니다.",
+    explanation: "슈퍼키는 유일성만 만족하는 키입니다. 예를 들어 학번과 이름을 묶으면 학생을 유일하게 식별할 수 있지만, 이름을 빼고 학번만으로도 식별이 가능하므로 최소성은 만족하지 못합니다. 유일성과 최소성을 모두 만족하면 후보키가 되고, 후보키 중 대표로 선택된 것이 기본키, 선택되지 않은 후보키가 대체키입니다. 함정: 속성을 빼도 유일성이 유지되는지를 검사하는 것이 최소성 판단의 핵심이며, 슈퍼키는 후보키보다 넓은 개념입니다.",
   },
   {
     id: "q713", subjectId: "practical", unit: "네트워크/OS", kind: "practical", round: "2026년 1회",
@@ -474,7 +474,7 @@ export const BATCH6: Question[] = [
       "1 4 2 5 교환 4회",
     ],
     answer: 1,
-    explanation: "버블 정렬 과정에서 첫 회전에 3번, 두 번째 회전에 1번 교환이 일어나 총 4회입니다. 정렬 결과는 1 2 4 5입니다.",
+    explanation: "버블 정렬은 이웃한 두 원소를 비교해 순서가 틀리면 교환합니다. 처음 배열 5, 1, 4, 2에서 첫 회전에서는 5와 1, 5와 4, 5와 2를 차례로 교환해 1, 4, 2, 5가 되며 교환이 세 번 일어납니다. 두 번째 회전에서는 4와 2를 교환해 1, 2, 4, 5가 되며 교환이 한 번 더 일어나고, 세 번째 회전에서는 교환이 없습니다. 그래서 정렬 결과는 1 2 4 5이고 총 교환 횟수는 네 번입니다. 교환이 세 번이나 다섯 번이라는 선지는 회전별 교환을 잘못 센 경우입니다. 함정: 비교 횟수와 교환 횟수는 다르며, 이미 정렬된 구간은 다음 회전에서 비교 범위가 줄어듭니다.",
   },
   {
     id: "q753", subjectId: "practical", unit: "C언어", kind: "practical",
@@ -519,7 +519,7 @@ export const BATCH6: Question[] = [
     code: "print(int(\"10\") + int(3.9), len(\"찰떡\"))",
     options: ["13 2", "13.9 2", "14 2", "13 6"],
     answer: 0,
-    explanation: "int(3.9)는 소수점을 버려 3이 되므로 합은 13입니다. len은 바이트 수가 아니라 문자 개수라 \"찰떡\"은 2입니다.",
+    explanation: "int로 변환하면 문자열 10은 정수 10이 되고, 실수 3.9는 소수 부분을 버려 3이 되므로 합은 13입니다. len은 문자열의 문자 개수를 세므로 찰떡은 두 글자라 2가 됩니다. 그래서 13 2가 출력됩니다. 13.9는 변환을 하지 않은 값이고, 14는 반올림한 값이며, 6은 한글 한 글자를 바이트 수로 센 값입니다. 함정: int 변환은 반올림이 아니라 버림이며, 파이썬 문자열 길이는 인코딩 바이트 수가 아니라 문자 개수입니다.",
   },
   {
     id: "q758", subjectId: "practical", unit: "Python", kind: "practical",
