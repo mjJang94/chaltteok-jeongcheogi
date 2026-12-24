@@ -430,7 +430,7 @@ export const BATCH9: Question[] = [
     question: "SOLID 원칙 중, 클라이언트가 자신이 사용하지 않는 메서드에 의존하도록 강제해서는 안 되며 인터페이스를 작게 나누어야 한다는 원칙은?",
     options: ["인터페이스 분리 원칙", "단일 책임 원칙", "개방-폐쇄 원칙", "의존성 역전 원칙"],
     answer: 0,
-    explanation: "인터페이스 분리 원칙(ISP)은 큰 인터페이스를 역할별로 쪼개, 구현 클래스가 필요 없는 메서드까지 떠안지 않게 합니다.",
+    explanation: "인터페이스 분리 원칙(ISP)은 클라이언트가 쓰지 않는 메서드까지 구현하도록 강제하지 않도록, 큰 인터페이스를 역할별로 작게 나누라는 원칙입니다. 예를 들어 인쇄·스캔·팩스를 한 인터페이스에 몰아 넣으면 인쇄만 되는 기기도 스캔과 팩스 메서드를 빈 껍데기로 구현해야 하지만, 인터페이스를 나누면 필요한 기능만 골라 구현할 수 있습니다. 개방-폐쇄 원칙은 확장에는 열리고 수정에는 닫혀야 한다는 것, 단일 책임 원칙은 클래스가 변경될 이유를 하나만 가져야 한다는 것, 의존성 역전 원칙은 구체 클래스가 아닌 추상에 의존해야 한다는 것입니다. 함정: '인터페이스를 작게, 쓰지 않는 메서드에 의존 금지'가 ISP의 단서입니다.",
   },
   {
     id: "q1048", subjectId: "practical", unit: "SW 설계", kind: "practical",
@@ -491,7 +491,7 @@ export const BATCH9: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        String s = \"red,green,blue\";\n        String[] parts = s.split(\",\");\n        System.out.println(parts.length + \" \" + String.join(\"-\", parts));\n    }\n}",
     options: ["3 red-green-blue", "3 red,green,blue", "2 red-green-blue", "3 redgreenblue"],
     answer: 0,
-    explanation: "split(\",\")은 쉼표 기준으로 나눠 세 개의 문자열을 만들고, String.join은 구분자 -로 다시 이어 붙입니다.",
+    explanation: "split(\",\")은 쉼표를 구분자로 문자열을 잘라 red, green, blue 세 조각을 담은 배열을 만듭니다. 그래서 parts.length는 3입니다. String.join(\"-\", parts)는 배열 원소들을 하이픈으로 이어 붙여 red-green-blue를 만들므로 출력은 3 red-green-blue입니다. 쉼표가 그대로 남은 선택지는 join의 구분자를 잘못 본 경우이고, 길이가 2인 선택지는 구분자 개수와 조각 개수를 혼동한 경우이며, 구분자 없이 붙은 선택지는 join에 빈 구분자를 쓴 형태입니다. 함정: split의 인자는 정규표현식이라 마침표 같은 문자는 이스케이프가 필요하지만, 쉼표는 그대로 쓸 수 있습니다.",
   },
   {
     id: "q1055", subjectId: "practical", unit: "Java", kind: "practical",

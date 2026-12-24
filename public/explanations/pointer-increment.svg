@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">포인터 증가와 값 증가의 차이</title>
+  <desc id="desc">배열 5, 10, 15, 20에서 *p++는 값 5를 가져온 뒤 포인터가 다음 칸으로 이동하고, (*p)++는 포인터가 가리키는 값 10 자체를 11로 키웁니다.</desc>
+  <rect x="0" y="0" width="640" height="320" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="38" font-weight="bold">x = *p++  →  x는 5, p는 다음 칸으로</text>
+    <g>
+      <rect x="110" y="56" width="95" height="50" rx="8" fill="#3b8bff"/>
+      <text x="157" y="88" fill="#ffffff" font-weight="bold">5</text>
+      <rect x="215" y="56" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="262" y="88">10</text>
+      <rect x="320" y="56" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="367" y="88">15</text>
+      <rect x="425" y="56" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="472" y="88">20</text>
+      <text x="157" y="134" fill="#9aa7b8" font-size="18">p가 있던 곳</text>
+      <text x="262" y="134" fill="#3b8bff" font-weight="bold">p 이동 →</text>
+    </g>
+    <text x="320" y="184" font-weight="bold">y = (*p)++  →  y는 10, 값 자체가 11로</text>
+    <g>
+      <rect x="110" y="202" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="157" y="234">5</text>
+      <rect x="215" y="202" width="95" height="50" rx="8" fill="#3b8bff"/>
+      <text x="262" y="234" fill="#ffffff" font-weight="bold">10 → 11</text>
+      <rect x="320" y="202" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="367" y="234">15</text>
+      <rect x="425" y="202" width="95" height="50" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="472" y="234">20</text>
+      <text x="262" y="280" fill="#3b8bff" font-weight="bold">p는 그대로</text>
+    </g>
+    <text x="320" y="306" fill="#9aa7b8" font-size="18">괄호가 있으면 값 증가, 없으면 포인터 이동</text>
+  </g>
+</svg>
