@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="438" viewBox="0 0 640 438">
+<rect width="640" height="100%" fill="#ffffff"/>
+<text x="320" y="44" font-size="26" font-weight="bold" text-anchor="middle" fill="#112233">목재 분진 화재·건강장해 방지 순서</text>
+<rect x="40" y="70" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="109" r="22" fill="#3b8bff"/><text x="82" y="116" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="122" y="104" font-size="21" font-weight="bold" fill="#112233">점화원부터 치우기</text>
+<text x="122" y="132" font-size="19" fill="#334455">켜진 전기히터를 톱밥 더미에서 멀리 옮긴다</text>
+<rect x="40" y="162" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="201" r="22" fill="#3b8bff"/><text x="82" y="208" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="122" y="196" font-size="21" font-weight="bold" fill="#112233">집진·환기로 분진 빼내기</text>
+<text x="122" y="224" font-size="19" fill="#334455">발생 지점에서 분진을 빨아들여 농도를 낮춘다</text>
+<rect x="40" y="254" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="293" r="22" fill="#3b8bff"/><text x="82" y="300" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="122" y="288" font-size="21" font-weight="bold" fill="#112233">쌓인 톱밥 자주 치우기</text>
+<text x="122" y="316" font-size="19" fill="#334455">더미와 퇴적 분진을 제거해 연료 자체를 줄인다</text>
+<rect x="40" y="346" width="560" height="78" rx="12" fill="#fff1f1" stroke="#e5484d" stroke-width="2"/>
+<circle cx="82" cy="385" r="22" fill="#e5484d"/><text x="82" y="392" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">!</text>
+<text x="122" y="380" font-size="21" font-weight="bold" fill="#112233">방진마스크와 보안경 착용</text>
+<text x="122" y="408" font-size="19" fill="#334455">분진용 호흡용 보호구와 보안경을 쓴다</text>
+</svg>
