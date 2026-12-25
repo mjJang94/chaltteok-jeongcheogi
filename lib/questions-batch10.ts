@@ -482,7 +482,7 @@ export const BATCH10: Question[] = [
     code: "d = {x: x * x for x in range(1, 5) if x % 2 == 0}\nprint(d)\nprint(len(d))",
     options: ["{2: 4, 4: 16} / 2", "{1: 1, 2: 4, 3: 9, 4: 16} / 4", "{2: 4, 4: 16} / 4", "[4, 16] / 2"],
     answer: 0,
-    explanation: "딕셔너리 컴프리헨션에서 짝수인 2와 4만 남아 제곱값과 짝을 이룹니다. range(1, 5)는 5를 포함하지 않는 점도 함께 봐야 합니다.",
+    explanation: "딕셔너리 컴프리헨션은 range(1, 5)가 만드는 1, 2, 3, 4 중 if 조건 x % 2 == 0을 만족하는 짝수 2와 4만 골라, 키는 x, 값은 x의 제곱으로 짝짓습니다. 그래서 d는 {2: 4, 4: 16}이 되고 원소가 2개라 len(d)는 2입니다. 네 원소가 모두 들어간 선지는 조건을 무시한 경우, 길이가 4라는 선지는 range의 개수를 센 경우, 리스트 형태의 선지는 중괄호와 키-값 구조를 놓친 경우입니다. 함정: range(1, 5)는 끝값 5를 포함하지 않으며, 컴프리헨션의 if는 조건에 맞는 원소만 남깁니다.",
   },
   {
     id: "q1158", subjectId: "practical", unit: "Python", kind: "practical",
@@ -500,7 +500,7 @@ export const BATCH10: Question[] = [
     code: "SELECT dname FROM dept d\nWHERE EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.id)\nORDER BY d.id;",
     options: ["개발, 인사", "개발, 영업, 인사", "영업", "개발, 인사, 인사"],
     answer: 0,
-    explanation: "EXISTS는 조건에 맞는 행이 하나라도 있으면 참이 됩니다. 직원이 있는 개발과 인사만 남고, 직원이 2명인 인사도 한 번만 출력됩니다.",
+    explanation: "EXISTS는 서브쿼리 결과가 한 행이라도 있으면 참이 되는 존재 검사입니다. 개발(10)은 직원이 1명 있어 참, 영업(20)은 직원이 없어 거짓, 인사(30)는 직원이 2명 있어 참이므로, 부서번호 순으로 개발과 인사만 출력됩니다. 세 부서가 모두 나온다는 선지는 조건을 적용하지 않은 경우, 영업만 나온다는 선지는 조건을 반대로 본 경우, 인사가 두 번 나온다는 선지는 조인처럼 직원 수만큼 행이 늘어난다고 본 경우입니다. 함정: EXISTS는 몇 행이 맞는지가 아니라 존재 여부만 따지므로, 직원이 여러 명이어도 부서는 한 번만 출력됩니다. SELECT 1처럼 서브쿼리의 선택 목록은 결과에 영향을 주지 않는 점도 함께 기억하세요.",
   },
   {
     id: "q1160", subjectId: "practical", unit: "SQL", kind: "practical",

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="title desc">
+  <title id="title">파이썬 얕은 복사와 중첩 리스트 공유</title>
+  <desc id="desc">얕은 복사는 바깥 리스트만 새로 만들고 안쪽 리스트는 원본과 같은 객체를 가리키므로, 복사본에서 안쪽 값을 바꾸면 원본에도 그대로 반영됩니다.</desc>
+  <rect x="0" y="0" width="640" height="340" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="40" font-weight="bold">얕은 복사: 바깥만 새 리스트, 안쪽은 공유</text>
+    <rect x="60" y="70" width="200" height="60" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="160" y="96">원본 a</text>
+    <text x="160" y="120" fill="#9aa7b8" font-size="18">[1, 안쪽 리스트]</text>
+    <rect x="380" y="70" width="200" height="60" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="480" y="96">복사본 b</text>
+    <text x="480" y="120" fill="#9aa7b8" font-size="18">[1, 안쪽 리스트]</text>
+    <rect x="220" y="190" width="200" height="60" rx="10" fill="#3b8bff"/>
+    <text x="320" y="216" fill="#ffffff" font-weight="bold">같은 안쪽 리스트</text>
+    <text x="320" y="240" fill="#ffffff" font-size="18">[2, 3]</text>
+    <path d="M 200 130 L 290 188" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <path d="M 440 130 L 350 188" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#ffb454"/>
+      </marker>
+    </defs>
+    <text x="320" y="292" font-weight="bold">b에서 안쪽 값을 바꾸면 a에도 반영</text>
+    <text x="320" y="322" fill="#9aa7b8" font-size="18">깊은 복사는 안쪽까지 새로 만들어 분리</text>
+  </g>
+</svg>

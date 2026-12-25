@@ -437,7 +437,7 @@ export const BATCH11: Question[] = [
     code: "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\nint main() {\n    int x = 3, y = 7;\n    swap(&x, &y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
     options: ["7 3", "3 7", "3 3", "7 7"],
     answer: 0,
-    explanation: "주소를 전달하면 함수 안에서 원본 변수의 값을 직접 바꿀 수 있습니다. 값만 전달했다면 복사본만 바뀌어 x와 y는 그대로였을 것입니다.",
+    explanation: "swap(&x, &y)로 x와 y의 주소를 넘기면 포인터 a는 x를, b는 y를 가리킵니다. tmp에 *a인 3을 보관하고, *a에 *b인 7을 대입해 x를 7로 바꾸고, *b에 tmp인 3을 대입해 y를 3으로 바꾸므로 출력은 7 3입니다. 3 7은 주소를 넘기지 않고 값만 복사해 전달했을 때 원본이 그대로인 경우이고, 3 3과 7 7은 임시 변수 없이 한쪽을 덮어써 값이 유실된 경우입니다. 함정: C의 함수 호출은 값 전달이 원칙이라 원본 변경에는 주소 전달과 역참조가 필요하며, 임시 변수가 없으면 교환이 성립하지 않습니다.",
   },
   {
     id: "q1253", subjectId: "practical", unit: "C언어", kind: "practical",

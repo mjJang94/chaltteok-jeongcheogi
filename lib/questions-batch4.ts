@@ -22,7 +22,7 @@ export const BATCH4: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int x = 7;\n    int *p = &x;\n    int **pp = &p;\n    **pp += 5;\n    printf(\"%d %d\", x, *p);\n    return 0;\n}",
     options: ["7 12", "12 12", "12 7", "17 17"],
     answer: 1,
-    explanation: "이중 포인터 pp는 p의 주소, *pp는 p, **pp는 x 자체입니다. **pp에 5를 더하면 x가 12가 되어 둘 다 12로 출력됩니다.",
+    explanation: "포인터 p는 x의 주소를 담고, 이중 포인터 pp는 p의 주소를 담습니다. *pp는 pp가 가리키는 p 자체이고, **pp는 p를 거쳐 닿는 x 자체를 뜻합니다. 따라서 **pp += 5는 x에 5를 더하는 것과 같아 x는 7에서 12가 됩니다. *p도 같은 x를 가리키므로 printf는 12 12를 출력합니다. 7 12와 12 7은 둘 중 하나만 바뀐다고 본 경우이고, 17 17은 5를 두 번 더한 경우입니다. 함정: 별표 하나가 주소 한 단계를 벗겨 낸다고 생각하면, **pp가 결국 원래 변수에 닿는 구조를 놓치지 않습니다.",
   },
   {
     id: "q521", subjectId: "practical", unit: "C언어", kind: "practical", round: "2026년 3회",
@@ -59,7 +59,7 @@ export const BATCH4: Question[] = [
     code: "class Box {\n    int w, h;\n    Box(int w) { this(w, w); }\n    Box(int w, int h) { this.w = w; this.h = h; }\n    int area() { return w * h; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Box(3).area() + \" \" + new Box(3, 4).area());\n    }\n}",
     options: ["3 12", "9 12", "9 7", "6 12"],
     answer: 1,
-    explanation: "인자 1개짜리 생성자는 this(w, w)로 다른 생성자를 호출해 정사각형이 됩니다. 그래서 3×3=9와 3×4=12가 출력됩니다.",
+    explanation: "인자가 하나인 생성자는 this(w, w)로 인자가 두 개인 생성자를 다시 호출합니다. 그래서 new Box(3)은 w와 h가 모두 3으로 채워져 area()가 3×3=9를 돌려주고, new Box(3, 4)는 w=3, h=4라 3×4=12가 됩니다. 출력은 문자열로 이어 붙은 9 12입니다. 3 12는 한 변만으로 넓이를 구한 경우, 9 7은 곱셈 대신 덧셈을 한 경우, 6 12는 3+3으로 계산한 경우입니다. 함정: this(...)는 같은 클래스의 다른 생성자를 부르는 문법으로 생성자 첫 줄에만 쓸 수 있으며, 이 문제처럼 중복 코드를 줄이는 생성자 체이닝으로 자주 출제됩니다.",
   },
   // ── 2026년 3회 응용 세트: Python 2 ──
   {
@@ -99,7 +99,7 @@ export const BATCH4: Question[] = [
     code: "SELECT COUNT(*) FROM dept d\nLEFT JOIN emp e ON e.dept_id = d.id\nWHERE e.name IS NULL;",
     options: ["0", "1", "2", "3"],
     answer: 1,
-    explanation: "LEFT JOIN은 직원이 없는 인사 부서도 NULL로 채워 남깁니다. e.name IS NULL인 행은 인사 1개뿐이라 결과는 1입니다.",
+    explanation: "LEFT JOIN은 왼쪽 테이블인 dept의 모든 행을 남기고, 짝이 없는 행은 오른쪽 컬럼을 NULL로 채웁니다. 개발(10)은 김과, 영업(20)은 이와 박과 짝을 이루고, 인사(30)는 직원이 없어 e.name이 NULL인 행으로 남습니다. 여기에 WHERE e.name IS NULL 조건을 걸면 짝이 없는 인사 행 하나만 세어져 결과는 1입니다. 0은 LEFT JOIN이 짝 없는 행을 버린다고 본 경우, 2와 3은 직원 수나 부서 수를 잘못 센 경우입니다. 함정: '짝이 없는 왼쪽 행 찾기'는 LEFT JOIN 뒤 IS NULL 조건을 거는 대표 패턴이며, 내부 조인으로 바꾸면 이 행이 사라집니다.",
   },
   {
     id: "q528", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 3회",
@@ -190,7 +190,7 @@ export const BATCH4: Question[] = [
       "물리적 설계 → 논리적 설계 → 개념적 설계 → 요구사항 분석 → 구현",
     ],
     answer: 0,
-    explanation: "요구사항 분석 후 ERD를 그리는 개념적 설계, 테이블로 변환하는 논리적 설계, 저장 구조를 정하는 물리적 설계를 거쳐 구현합니다.",
+    explanation: "데이터베이스 설계는 요구사항 분석에서 시작해 개념적 설계, 논리적 설계, 물리적 설계, 구현 순으로 진행됩니다. 개념적 설계에서는 현실 세계를 개체와 관계로 추상화해 ER 다이어그램을 그리고, 논리적 설계에서는 이를 특정 DBMS와 무관한 테이블 구조로 바꾸며 정규화를 적용합니다. 물리적 설계에서는 인덱스나 저장 방식처럼 실제 저장 구조와 접근 경로를 정하고, 마지막 구현에서 DDL로 테이블을 만듭니다. 개념적 설계가 요구사항보다 앞설 수 없고, 물리적 설계가 논리적 설계보다 먼저일 수도 없으므로 나머지 선지는 순서가 뒤집힌 것입니다. 함정: ERD는 개념, 테이블 변환·정규화는 논리, 인덱스·저장 구조는 물리라는 키워드로 단계를 구분하세요.",
   },
   {
     id: "q537", subjectId: "practical", unit: "네트워크/OS", kind: "practical", round: "2026년 3회",
@@ -275,7 +275,7 @@ export const BATCH4: Question[] = [
       "대기 상태의 프로세스는 곧바로 실행 상태로 전이할 수 있다",
     ],
     answer: 3,
-    explanation: "대기 상태에서는 준비 상태를 거쳐야만 실행 상태로 갈 수 있습니다. CPU 할당(디스패치)은 준비 상태의 프로세스에게만 일어납니다.",
+    explanation: "프로세스는 준비, 실행, 대기 상태를 오가는데, 대기 상태에서는 곧바로 실행 상태로 갈 수 없는 것이 정답인 옳지 않은 설명입니다. 준비 상태의 프로세스가 CPU를 할당받는 디스패치를 거치면 실행 상태가 되고, 실행 중 입출력을 요청하면 대기 상태로 내려갑니다. 입출력이 끝나면 대기에서 준비 상태로 돌아가 CPU를 기다리는 줄 끝에 서며, 다시 디스패치되어야 실행됩니다. 즉 대기에서 실행으로 가는 직접 전이는 존재하지 않습니다. 함정: '대기→준비'는 입출력 완료, '준비→실행'은 디스패치, '실행→준비'는 시간 할당량 만료처럼 전이마다 원인이 정해져 있어 함께 묻기 좋습니다.",
   },
   {
     id: "q316", subjectId: "programming", unit: "운영체제", kind: "written",
@@ -404,7 +404,7 @@ export const BATCH4: Question[] = [
       "김 400, 최 200, 이 450, 박 500",
     ],
     answer: 0,
-    explanation: "김의 급여가 400으로 오르고 박이 추가되며, 급여 400 미만인 최(200)만 삭제됩니다. 김 400, 이 450, 박 500이 남습니다.",
+    explanation: "문장을 순서대로 실행하면 먼저 김의 급여가 300에서 100이 더해져 400이 되고, 박 500이 새로 삽입됩니다. 그다음 급여가 400 미만인 행을 삭제하는데, 최는 200이라 삭제되고 김은 정확히 400이라 '미만' 조건에 걸리지 않아 남습니다. 남은 행을 급여 순으로 정렬하면 김 400, 이 450, 박 500입니다. 김 300으로 시작하는 선지는 UPDATE를 반영하지 않은 경우, 이와 박만 남은 선지는 김까지 삭제됐다고 본 경우, 최가 남은 선지는 DELETE를 적용하지 않은 경우입니다. 함정: 경계값인 400이 미만 조건에 포함되는지를 확인하는 것이 이 문제의 핵심입니다.",
   },
   {
     id: "q548", subjectId: "practical", unit: "Java", kind: "practical",

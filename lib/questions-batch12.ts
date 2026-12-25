@@ -282,7 +282,7 @@ export const BATCH12: Question[] = [
     question: "정렬된 배열에서 중간 원소와 비교해 탐색 범위를 절반씩 줄여 나가는 이진 탐색의 시간 복잡도는?",
     options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"],
     answer: 0,
-    explanation: "이진 탐색은 한 번 비교할 때마다 범위가 절반으로 줄어 O(log n)입니다. 단, 배열이 정렬되어 있어야 한다는 전제가 핵심 함정입니다.",
+    explanation: "이진 탐색은 정렬된 배열의 중간 원소와 목표를 비교해, 목표가 더 작으면 왼쪽 절반, 더 크면 오른쪽 절반만 남기는 과정을 반복합니다. 한 번 비교할 때마다 탐색 범위가 절반으로 줄므로, 원소가 n개일 때 비교 횟수는 대략 log2 n에 비례해 시간 복잡도는 O(log n)입니다. 예를 들어 원소 1,024개도 약 10번 비교면 찾을 수 있습니다. O(n)은 처음부터 하나씩 찾는 선형 탐색, O(n log n)은 대표적인 정렬 알고리즘의 복잡도, O(1)은 해시처럼 한 번에 찾는 경우입니다. 함정: 이진 탐색은 배열이 정렬되어 있어야만 동작한다는 전제가 핵심이며, 정렬 비용은 별도로 든다는 점도 자주 묻습니다.",
   },
   {
     id: "q1294", subjectId: "programming", unit: "Java", kind: "written",
@@ -438,7 +438,7 @@ export const BATCH12: Question[] = [
     code: "#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[20] = \"abc\";\n    strcat(s, \"de\");\n    printf(\"%s %d\", s, (int)strlen(s));\n    return 0;\n}",
     options: ["abcde 5", "abc 3", "deabc 5", "abcde 6"],
     answer: 0,
-    explanation: "strcat은 문자열 뒤에 다른 문자열을 이어 붙여 abcde가 됩니다. strlen은 널 문자를 제외한 문자 수 5를 반환합니다.",
+    explanation: "strcat(s, \"de\")는 문자열 s의 끝인 널 문자 위치부터 \"de\"를 이어 붙이고 새 널 문자를 끝에 다시 씁니다. 처음 s가 \"abc\"이므로 결과는 \"abcde\"가 됩니다. strlen(s)는 널 문자를 세지 않고 실제 문자만 세므로 5를 반환해 출력은 abcde 5입니다. abc 3은 strcat이 동작하지 않았다고 본 경우, deabc 5는 붙이는 방향을 반대로 본 경우, abcde 6은 널 문자까지 길이에 포함한 경우입니다. 함정: strlen은 널 문자를 제외하지만, 배열 크기를 정할 때는 널 문자 자리까지 필요하므로 최소 6칸이 있어야 합니다.",
   },
   {
     id: "q1313", subjectId: "practical", unit: "C언어", kind: "practical",

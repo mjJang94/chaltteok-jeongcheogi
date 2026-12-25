@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="title desc">
+  <title id="title">슬라이딩 윈도우 흐름 제어</title>
+  <desc id="desc">윈도우 크기가 4이면 확인 응답을 기다리지 않고 패킷 1번부터 4번까지 연속으로 보낼 수 있고, 1번의 확인 응답이 오면 윈도우가 한 칸 이동해 5번까지 보낼 수 있습니다.</desc>
+  <rect x="0" y="0" width="640" height="340" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="40" font-weight="bold">윈도우 크기 4: 응답 없이 1~4번 연속 전송</text>
+    <g>
+      <rect x="70" y="60" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="110" y="94" fill="#ffffff" font-weight="bold">1</text>
+      <rect x="160" y="60" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="200" y="94" fill="#ffffff" font-weight="bold">2</text>
+      <rect x="250" y="60" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="290" y="94" fill="#ffffff" font-weight="bold">3</text>
+      <rect x="340" y="60" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="380" y="94" fill="#ffffff" font-weight="bold">4</text>
+      <rect x="430" y="60" width="80" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="470" y="94">5</text>
+      <rect x="520" y="60" width="80" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="560" y="94">6</text>
+      <rect x="62" y="52" width="366" height="70" rx="12" fill="none" stroke="#ffb454" stroke-width="3"/>
+      <text x="245" y="152" fill="#ffb454" font-weight="bold">전송 가능 윈도우</text>
+    </g>
+    <text x="320" y="200" font-weight="bold">1번 확인 응답 도착 → 윈도우 한 칸 이동</text>
+    <g>
+      <rect x="70" y="220" width="80" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="110" y="254" fill="#9aa7b8">1 완료</text>
+      <rect x="160" y="220" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="200" y="254" fill="#ffffff" font-weight="bold">2</text>
+      <rect x="250" y="220" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="290" y="254" fill="#ffffff" font-weight="bold">3</text>
+      <rect x="340" y="220" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="380" y="254" fill="#ffffff" font-weight="bold">4</text>
+      <rect x="430" y="220" width="80" height="54" rx="8" fill="#3b8bff"/>
+      <text x="470" y="254" fill="#ffffff" font-weight="bold">5</text>
+      <rect x="520" y="220" width="80" height="54" rx="8" fill="#232830" stroke="#4a5568"/>
+      <text x="560" y="254">6</text>
+      <rect x="152" y="212" width="366" height="70" rx="12" fill="none" stroke="#ffb454" stroke-width="3"/>
+      <text x="335" y="312" fill="#ffb454" font-weight="bold">이제 5번까지 전송 가능</text>
+    </g>
+  </g>
+</svg>
