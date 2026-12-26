@@ -57,7 +57,7 @@ export const BATCH5: Question[] = [
     code: "public class Main {\n    static int f() {\n        try {\n            return 1;\n        } finally {\n            System.out.print(\"F\");\n        }\n    }\n    public static void main(String[] args) {\n        System.out.print(f());\n    }\n}",
     options: ["1", "F1", "1F", "F"],
     answer: 1,
-    explanation: "finally 블록은 return으로 메서드를 빠져나가기 전에 반드시 실행됩니다. 그래서 F가 먼저 출력되고, 반환값 1이 이어서 출력됩니다.",
+    explanation: "자바에서 finally 블록은 try 블록이 return으로 끝나더라도 메서드를 빠져나가기 직전에 반드시 실행되는 구간입니다. 실행 순서를 따라가면, main이 f()를 호출하고, try 안에서 return 1이 준비되지만 실제로 반환되기 전에 finally가 실행되어 F가 먼저 출력됩니다. 그다음에야 반환값 1이 main으로 돌아가 출력되므로 최종 출력은 F1입니다. '1F'는 return이 finally보다 먼저 출력된다고 착각한 경우이고, '1'은 finally가 실행되지 않는다고 본 경우이며, 'F'는 반환값 출력을 빠뜨린 경우입니다. 예외가 발생하든, return으로 빠져나가든, break나 continue로 흐름이 바뀌든 finally는 실행된다는 점이 핵심입니다. 단, System.exit()로 JVM 자체를 종료하면 finally도 실행되지 않는 예외가 있으니 구분해 두세요. 이 문제처럼 출력 순서가 섞이는 형태가 단골 함정입니다.",
   },
   {
     id: "q607", subjectId: "practical", unit: "Python", kind: "practical", round: "2026년 2회",
@@ -261,7 +261,7 @@ export const BATCH5: Question[] = [
     question: "알고리즘을 캡슐화해 실행 중에 교체할 수 있게 하는 디자인 패턴은?",
     options: ["전략 패턴", "싱글톤 패턴", "어댑터 패턴", "데코레이터 패턴"],
     answer: 0,
-    explanation: "전략 패턴은 알고리즘군을 정의하고 교체 가능하게 합니다. 싱글톤은 인스턴스 제한, 어댑터는 인터페이스 변환, 데코레이터는 기능 동적 추가입니다.",
+    explanation: "전략 패턴은 정렬이나 결제처럼 서로 바꿔 쓸 수 있는 알고리즘들을 각각 별도의 클래스로 캡슐화해 두고, 실행 중에 상황에 맞는 알고리즘으로 교체할 수 있게 하는 패턴입니다. 예를 들어 결제 수단이 카드, 계좌이체, 간편결제로 늘어날 때, 각 결제 방식을 전략 객체로 만들어 두면 사용하는 쪽 코드를 바꾸지 않고 전략만 갈아 끼울 수 있습니다. 싱글톤 패턴은 인스턴스를 하나로 제한하는 패턴이고, 어댑터 패턴은 맞지 않는 인터페이스를 변환해 연결하는 패턴이며, 데코레이터 패턴은 객체에 기능을 겹겹이 덧붙이는 패턴입니다. '알고리즘 교체'가 핵심 표현이면 전략 패턴으로 판단하세요.",
   },
   {
     id: "q632", subjectId: "practical", unit: "DB", kind: "practical",
@@ -311,7 +311,7 @@ export const BATCH5: Question[] = [
     code: "abstract class Shape {\n    abstract String name();\n}\nclass Circle extends Shape {\n    String name() { return \"원\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        System.out.println(s.name());\n    }\n}",
     options: ["도형", "원", "컴파일 오류", "null"],
     answer: 1,
-    explanation: "추상 클래스는 직접 객체를 만들 수 없고, 자식 클래스가 추상 메서드를 구현해야 합니다. Circle의 name()이 실행되어 원이 출력됩니다.",
+    explanation: "추상 클래스는 abstract 메서드를 포함할 수 있어 직접 객체를 만들 수 없고, 자식 클래스가 그 메서드를 구현해야 비로소 객체를 만들 수 있습니다. 코드에서 Circle이 Shape를 상속받아 name()을 구현했으므로 new Circle()이 가능합니다. 변수 s의 타입은 Shape이지만 실제로 들어 있는 객체는 Circle이므로, s.name()을 호출하면 Circle이 구현한 name()이 실행되어 '원'이 출력됩니다. 이것이 다형성으로, 호출되는 메서드는 변수 타입이 아니라 실제 객체의 타입으로 결정됩니다. '도형'은 Shape 쪽 메서드가 실행된다고 착각한 경우이고, '컴파일 오류'는 추상 메서드 구현이 빠졌다고 본 경우이며, 'null'은 객체가 생성되지 않았다고 본 경우입니다.",
   },
   {
     id: "q638", subjectId: "practical", unit: "Python", kind: "practical",
@@ -329,7 +329,7 @@ export const BATCH5: Question[] = [
     code: "SELECT n FROM a EXCEPT SELECT n FROM b",
     options: ["1", "1, 4", "2, 3", "1, 2, 3, 4"],
     answer: 0,
-    explanation: "EXCEPT는 첫 번째 결과에서 두 번째와 겹치는 행을 제외합니다. 1,2,3에서 2,3을 빼면 1만 남습니다. 교집합은 INTERSECT입니다.",
+    explanation: "EXCEPT는 두 쿼리 결과의 차집합을 구하는 집합 연산으로, 앞쪽 결과에 있으면서 뒤쪽 결과에는 없는 행만 남깁니다. a의 1, 2, 3 중에서 b에도 있는 2와 3을 제외하면 1만 남습니다. b에만 있는 4는 앞쪽 결과에 없으므로 결과에 나타나지 않습니다. '1, 4'는 한쪽에만 있는 행을 모두 모은 경우이고, '2, 3'은 공통 행만 남기는 INTERSECT(교집합)의 결과이며, '1, 2, 3, 4'는 중복을 제거하고 합치는 UNION(합집합)의 결과입니다. 집합 연산 세 가지를 방향과 함께 구분하는 것이 핵심이며, EXCEPT는 앞뒤 순서를 바꾸면 결과가 달라집니다.",
   },
   {
     id: "q640", subjectId: "practical", unit: "Java", kind: "practical",

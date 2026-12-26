@@ -235,7 +235,7 @@ export const BATCH8: Question[] = [
     question: "다음 중 데이터 조작어(DML)에 속하지 않는 것은?",
     options: ["INSERT", "UPDATE", "DELETE", "CREATE"],
     answer: 3,
-    explanation: "CREATE는 테이블 같은 객체를 만드는 데이터 정의어(DDL)입니다. INSERT·UPDATE·DELETE·SELECT가 대표적인 DML입니다.",
+    explanation: "SQL 명령은 역할에 따라 데이터 정의어(DDL), 데이터 조작어(DML), 데이터 제어어(DCL)로 나뉩니다. DML은 테이블 안에 들어 있는 데이터를 다루는 명령으로, INSERT(삽입), UPDATE(수정), DELETE(삭제), SELECT(조회)가 대표적입니다. CREATE는 테이블이나 인덱스 같은 데이터베이스 객체 자체를 새로 만드는 명령이라 DDL에 속합니다. 예를 들어 CREATE TABLE은 그릇을 만드는 일이고, INSERT는 그 그릇에 내용을 담는 일이라고 구분하면 쉽습니다. 구조를 바꾸는 ALTER, 객체를 지우는 DROP도 DDL이며, 권한을 다루는 GRANT와 REVOKE는 DCL입니다. '데이터를 다루는가, 구조를 다루는가'로 판단하세요.",
   },
   {
     id: "q927", subjectId: "db", unit: "정규화", kind: "written",
@@ -511,7 +511,7 @@ export const BATCH8: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        String grade = score >= 90 ? \"A\" : score >= 80 ? \"B\" : \"C\";\n        System.out.println(grade);\n    }\n}",
     options: ["B", "A", "C", "컴파일 오류"],
     answer: 0,
-    explanation: "85는 90 이상이 아니므로 다음 조건인 80 이상을 검사해 참이 되어 B가 선택됩니다. 삼항 연산자를 겹칠 때는 앞 조건부터 차례로 평가됩니다.",
+    explanation: "삼항 연산자는 조건이 참이면 콜론 앞의 값을, 거짓이면 콜론 뒤의 값을 선택합니다. 코드에서는 삼항 연산자가 겹쳐 있는데, 바깥쪽 조건인 score >= 90부터 평가합니다. score가 85이므로 90 이상이 아니어서 거짓이 되고, 콜론 뒤의 식인 score >= 80 ? \"B\" : \"C\"가 평가됩니다. 85는 80 이상이라 참이므로 \"B\"가 grade에 저장되어 출력됩니다. 'A'는 첫 조건을 참으로 잘못 본 경우이고, 'C'는 두 번째 조건까지 거짓으로 본 경우이며, '컴파일 오류'는 삼항 연산자를 겹쳐 쓰는 것이 불가능하다고 착각한 경우입니다. 겹친 삼항 연산자는 앞 조건부터 차례로 검사하는 if-else 사다리와 같은 흐름으로 읽으면 됩니다.",
   },
   {
     id: "q956", subjectId: "practical", unit: "Java", kind: "practical",

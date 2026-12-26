@@ -22,7 +22,7 @@ export const BATCH12: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int x = 5;\n    int *p = &x;\n    *p = *p + 3;\n    printf(\"%d %d\", x, *p);\n    return 0;\n}",
     options: ["8 8", "5 8", "8 5", "5 5"],
     answer: 0,
-    explanation: "p는 x의 주소를 가리키므로 *p를 바꾸면 x 자체가 바뀝니다. x에 3을 더한 8이 되고, x와 *p는 같은 값을 읽으므로 둘 다 8입니다.",
+    explanation: "포인터 변수 p에는 x의 주소가 저장되어 있으므로, *p는 p가 가리키는 곳, 즉 x 자체를 의미합니다. 실행 순서를 보면 x는 처음에 5이고, *p = *p + 3은 x의 현재 값 5에 3을 더해 그 결과를 다시 x의 자리에 저장하므로 x는 8이 됩니다. printf에서 x를 읽으면 8, *p를 읽어도 같은 저장 공간을 읽으므로 역시 8이 출력됩니다. '5 8'은 *p만 바뀌고 x는 그대로라고 착각한 경우이고, '8 5'는 반대로 본 경우이며, '5 5'는 대입이 일어나지 않았다고 본 경우입니다. 포인터를 통해 값을 바꾸면 원본 변수가 함께 바뀐다는 점이 핵심이며, 이 원리가 함수에 포인터를 넘겨 호출한 쪽의 값을 수정하는 방식의 바탕입니다.",
   },
   {
     id: "q1263", subjectId: "practical", unit: "C언어", kind: "practical", round: "2024년 1회",
@@ -483,7 +483,7 @@ export const BATCH12: Question[] = [
     code: "s = \"information\"\nprint(s[2:5])\nprint(s[-3:])",
     options: ["for / ion", "inf / ion", "for / tio", "orm / ion"],
     answer: 0,
-    explanation: "s[2:5]는 인덱스 2부터 4까지인 for, s[-3:]은 뒤에서 세 글자인 ion입니다. 슬라이싱 끝 인덱스는 포함되지 않는 점이 핵심입니다.",
+    explanation: "파이썬 문자열 슬라이싱 s[시작:끝]은 시작 인덱스의 문자부터 끝 인덱스 바로 앞 문자까지를 가져옵니다. s가 \"information\"이면 인덱스는 i가 0, n이 1, f가 2, o가 3, r이 4, m이 5 순서입니다. s[2:5]는 인덱스 2, 3, 4에 해당하는 f, o, r를 가져와 \"for\"가 됩니다. 음수 인덱스는 뒤에서부터 세는데, s[-3:]은 뒤에서 세 번째 문자부터 끝까지라 i, o, n인 \"ion\"이 됩니다. 'inf'는 시작 위치를 잘못 센 경우이고, 'tio'는 끝 인덱스를 포함해 가져온 경우이며, 'orm'은 시작을 한 칸 뒤로 민 경우입니다. 끝 인덱스는 포함되지 않는다는 점이 슬라이싱의 핵심 함정입니다.",
   },
   {
     id: "q1318", subjectId: "practical", unit: "Python", kind: "practical",

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 396" role="img" aria-labelledby="title desc">
+  <title id="title">재귀 호출 스택과 반환 과정</title>
+  <desc id="desc">팩토리얼 재귀 호출은 종료 조건에 닿을 때까지 호출이 스택에 쌓이고, 종료 조건부터 거꾸로 반환되며 곱셈이 완성됩니다.</desc>
+  <rect x="0" y="0" width="640" height="396" rx="16" fill="#171b21"/>
+  <g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+    <text x="320" y="40" font-weight="bold">재귀: 호출은 쌓이고, 반환은 거꾸로 풀린다</text>
+    <text x="170" y="78" fill="#9aa7b8" font-size="18">호출 단계 (스택에 쌓임)</text>
+    <text x="470" y="78" fill="#9aa7b8" font-size="18">반환 단계 (위부터 풀림)</text>
+    <rect x="40" y="94" width="260" height="56" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="170" y="120">f(3) = 3 × f(2)</text>
+    <text x="170" y="144" fill="#9aa7b8" font-size="18">f(2) 결과를 기다림</text>
+    <path d="M 170 150 L 170 162" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="40" y="166" width="260" height="56" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="170" y="192">f(2) = 2 × f(1)</text>
+    <text x="170" y="216" fill="#9aa7b8" font-size="18">f(1) 결과를 기다림</text>
+    <path d="M 170 222 L 170 234" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="40" y="238" width="260" height="56" rx="10" fill="#3b8bff"/>
+    <text x="170" y="264" fill="#ffffff" font-weight="bold">f(1) = 1</text>
+    <text x="170" y="288" fill="#ffffff" font-size="18">종료 조건, 더 안 부름</text>
+    <rect x="340" y="94" width="260" height="56" rx="10" fill="#3b8bff"/>
+    <text x="470" y="120" fill="#ffffff" font-weight="bold">f(3) = 3 × 2 = 6</text>
+    <text x="470" y="144" fill="#ffffff" font-size="18">최종 결과</text>
+    <path d="M 470 162 L 470 150" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="340" y="166" width="260" height="56" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="470" y="192">f(2) = 2 × 1 = 2</text>
+    <text x="470" y="216" fill="#9aa7b8" font-size="18">f(3)으로 반환</text>
+    <path d="M 470 234 L 470 222" stroke="#ffb454" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="340" y="238" width="260" height="56" rx="10" fill="#232830" stroke="#4a5568"/>
+    <text x="470" y="264">f(1) = 1 반환</text>
+    <text x="470" y="288" fill="#9aa7b8" font-size="18">가장 먼저 풀림</text>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#ffb454"/>
+      </marker>
+    </defs>
+    <text x="320" y="338" font-weight="bold">종료 조건이 없으면 호출이 끝없이 쌓인다</text>
+    <text x="320" y="370" fill="#9aa7b8" font-size="18">스택 공간을 다 쓰면 스택 오버플로 오류</text>
+  </g>
+</svg>

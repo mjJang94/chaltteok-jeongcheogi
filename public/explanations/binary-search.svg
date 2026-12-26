@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 412" role="img" aria-labelledby="title desc">
+<title id="title">이진 탐색 구간 축소 과정</title>
+<desc id="desc">정렬된 배열에서 19를 찾을 때 가운데 값 15, 23과 차례로 비교해 구간을 절반씩 줄이고 세 번째 비교에서 19를 찾습니다.</desc>
+<rect x="0" y="0" width="640" height="412" rx="16" fill="#171b21"/>
+<g font-family="sans-serif" font-size="19" fill="#e6dcc6" text-anchor="middle">
+<text x="320" y="40" font-weight="bold">이진 탐색: 19 찾기, 구간이 절반씩 줄어든다</text>
+<text x="50" y="84" text-anchor="start" font-size="18">1단계: 가운데 15보다 19가 크다</text>
+<rect x="50" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="82" y="128" fill="#e6dcc6">3</text>
+<rect x="118" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="150" y="128" fill="#e6dcc6">7</text>
+<rect x="186" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="218" y="128" fill="#e6dcc6">11</text>
+<rect x="254" y="96" width="65" height="48" rx="8" fill="#ffb454" stroke="#ffb454"/>
+<text x="286" y="128" fill="#171b21" font-weight="bold">15</text>
+<rect x="322" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="354" y="128" fill="#e6dcc6">19</text>
+<rect x="390" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="422" y="128" fill="#e6dcc6">23</text>
+<rect x="458" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="490" y="128" fill="#e6dcc6">27</text>
+<rect x="526" y="96" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="558" y="128" fill="#e6dcc6">31</text>
+<text x="591" y="164" text-anchor="end" font-size="18" fill="#9aa7b8">왼쪽 절반 제외</text>
+<text x="50" y="196" text-anchor="start" font-size="18">2단계: 가운데 23보다 19가 작다</text>
+<rect x="50" y="208" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="82" y="240" fill="#5b6675">3</text>
+<rect x="118" y="208" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="150" y="240" fill="#5b6675">7</text>
+<rect x="186" y="208" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="218" y="240" fill="#5b6675">11</text>
+<rect x="254" y="208" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="286" y="240" fill="#5b6675">15</text>
+<rect x="322" y="208" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="354" y="240" fill="#e6dcc6">19</text>
+<rect x="390" y="208" width="65" height="48" rx="8" fill="#ffb454" stroke="#ffb454"/>
+<text x="422" y="240" fill="#171b21" font-weight="bold">23</text>
+<rect x="458" y="208" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="490" y="240" fill="#e6dcc6">27</text>
+<rect x="526" y="208" width="65" height="48" rx="8" fill="#232830" stroke="#4a5568"/>
+<text x="558" y="240" fill="#e6dcc6">31</text>
+<text x="591" y="276" text-anchor="end" font-size="18" fill="#9aa7b8">오른쪽 절반 제외</text>
+<text x="50" y="308" text-anchor="start" font-size="18">3단계: 가운데 19와 일치, 찾았다</text>
+<rect x="50" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="82" y="352" fill="#5b6675">3</text>
+<rect x="118" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="150" y="352" fill="#5b6675">7</text>
+<rect x="186" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="218" y="352" fill="#5b6675">11</text>
+<rect x="254" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="286" y="352" fill="#5b6675">15</text>
+<rect x="322" y="320" width="65" height="48" rx="8" fill="#3b8bff" stroke="#3b8bff"/>
+<text x="354" y="352" fill="#ffffff" font-weight="bold">19</text>
+<rect x="390" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="422" y="352" fill="#5b6675">23</text>
+<rect x="458" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="490" y="352" fill="#5b6675">27</text>
+<rect x="526" y="320" width="65" height="48" rx="8" fill="#171b21" stroke="#333a45"/>
+<text x="558" y="352" fill="#5b6675">31</text>
+<text x="591" y="388" text-anchor="end" font-size="18" fill="#9aa7b8">비교 3번으로 탐색 종료</text>
+</g>
+</svg>

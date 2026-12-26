@@ -23,6 +23,7 @@ export const BATCH16: Question[] = [
     options: ["3 -1", "4 2", "4 -1", "5 -1"],
     answer: 2,
     explanation: "이진 탐색은 정렬된 배열의 중간 원소와 키를 비교해 탐색 구간을 절반으로 줄입니다. 16을 찾을 때는 lo=0, hi=6이라 mid=3이고 a[3]=12보다 크므로 lo=4로 이동합니다. 다음 mid=(4+6)/2=5, a[5]=23보다 작으므로 hi=4가 되고, mid=4에서 a[4]=16을 찾아 인덱스 4를 반환합니다. 9를 찾을 때는 mid=3의 12보다 작아 hi=2, mid=1의 5보다 커서 lo=2, mid=2의 8보다 커서 lo=3이 되는데 이때 lo>hi라 종료 조건에 걸려 -1을 반환합니다. 인덱스를 1부터 세면 5가 되지만 C 배열은 0부터 시작하므로 틀리고, 없는 값을 가까운 위치로 반환하는 코드도 아닙니다. 함정은 mid 계산의 정수 나눗셈과 구간 경계를 mid-1, mid+1로 좁히는 부분입니다.",
+    explanationImage: { src: "/explanations/binary-search.svg", alt: "정렬된 배열에서 가운데 값과 비교해 탐색 구간을 절반씩 줄여 목표 값을 찾는 도식", caption: "가운데 값과 비교할 때마다 구간이 절반으로 줄어듭니다." },
   },
   {
     id: "q1503", subjectId: "practical", unit: "C언어", kind: "practical", round: "2022년 3회",
