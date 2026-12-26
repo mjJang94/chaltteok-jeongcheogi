@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="444" viewBox="0 0 640 444">
+<rect width="640" height="100%" fill="#ffffff"/>
+<text x="320" y="44" font-size="26" font-weight="bold" text-anchor="middle" fill="#112233">거푸집 해체 작업 안전 순서</text>
+<rect x="40" y="70" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="109" r="22" fill="#3b8bff"/><text x="82" y="116" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="122" y="104" font-size="21" font-weight="bold" fill="#112233">해체 구역 아래 출입 막기</text>
+<text x="122" y="132" font-size="19" fill="#334455">울타리와 감시인으로 낙하 구역을 통제한다</text>
+<rect x="40" y="162" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="201" r="22" fill="#3b8bff"/><text x="82" y="208" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="122" y="196" font-size="21" font-weight="bold" fill="#112233">안전한 작업발판에서 해체하기</text>
+<text x="122" y="224" font-size="19" fill="#334455">좁은 판자 위에서 무리하게 당기지 않는다</text>
+<rect x="40" y="254" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="293" r="22" fill="#3b8bff"/><text x="82" y="300" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="122" y="288" font-size="21" font-weight="bold" fill="#112233">해체한 자재는 바로 정리하기</text>
+<text x="122" y="316" font-size="19" fill="#334455">패널과 동바리를 기대어 쌓지 않는다</text>
+<rect x="40" y="346" width="560" height="78" rx="12" fill="#fff1f1" stroke="#e5484d" stroke-width="2"/>
+<circle cx="82" cy="385" r="22" fill="#e5484d"/><text x="82" y="392" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">!</text>
+<text x="122" y="380" font-size="21" font-weight="bold" fill="#112233">안전모 착용은 기본</text>
+<text x="122" y="408" font-size="19" fill="#334455">해체 순서를 지키고 동바리를 함부로 빼지 않는다</text>
+</svg>
