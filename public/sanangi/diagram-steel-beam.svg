@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="452" viewBox="0 0 640 452">
+<rect width="640" height="100%" fill="#ffffff"/>
+<text x="320" y="44" font-size="26" font-weight="bold" text-anchor="middle" fill="#112233">철골 보 위 작업 안전 순서</text>
+<rect x="40" y="70" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="109" r="22" fill="#3b8bff"/><text x="82" y="116" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="122" y="104" font-size="21" font-weight="bold" fill="#112233">안전대 고리를 먼저 체결하기</text>
+<text x="122" y="132" font-size="19" fill="#334455">착용만으로는 추락을 막지 못한다</text>
+<rect x="40" y="162" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="201" r="22" fill="#3b8bff"/><text x="82" y="208" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="122" y="196" font-size="21" font-weight="bold" fill="#112233">개구부에 덮개나 난간 설치하기</text>
+<text x="122" y="224" font-size="19" fill="#334455">덮개 없는 개구부는 추락 통로가 된다</text>
+<rect x="40" y="254" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="293" r="22" fill="#3b8bff"/><text x="82" y="300" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="122" y="288" font-size="21" font-weight="bold" fill="#112233">자재는 인양해 옮기고 손은 비우기</text>
+<text x="122" y="316" font-size="19" fill="#334455">들고 걸으면 균형과 발밑 확인이 어렵다</text>
+<rect x="40" y="346" width="560" height="78" rx="12" fill="#eaf3ff" stroke="#3b8bff" stroke-width="2"/>
+<circle cx="82" cy="385" r="22" fill="#3b8bff"/><text x="82" y="392" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="122" y="380" font-size="21" font-weight="bold" fill="#112233">아래 구역 출입 통제와 안전모 착용</text>
+<text x="122" y="408" font-size="19" fill="#334455">떨어지는 볼트와 공구로부터 지킨다</text>
+</svg>
