@@ -67,7 +67,7 @@ export const BATCH2: Question[] = [
     question: "테이블의 구조는 남기고 모든 데이터만 삭제하며, 롤백이 불가능한 명령은?",
     options: ["DELETE", "DROP", "TRUNCATE", "REVOKE"],
     answer: 2,
-    explanation: "TRUNCATE는 구조를 남기고 데이터만 지우며 DDL이라 롤백이 안 됩니다. DROP은 구조까지 삭제, DELETE는 조건 삭제와 롤백이 가능합니다.",
+    explanation: "TRUNCATE는 테이블 구조와 인덱스 같은 틀은 그대로 남기고 안의 데이터만 한 번에 비우는 DDL 명령이라, 행 단위로 기록을 남기지 않아 롤백으로 되돌릴 수 없다는 점이 핵심입니다. 예를 들어 임시 적재 테이블을 비우고 다시 채울 때 구조를 유지한 채 빠르게 비우는 용도로 씁니다. DELETE는 조건을 걸어 일부 행만 지울 수 있고 DML이라 롤백이 가능하며, DROP은 데이터와 구조까지 통째로 없애고, REVOKE는 사용자에게 준 권한을 회수하는 명령이라 데이터 삭제와 무관합니다. 시험에서는 구조 유지와 롤백 불가가 함께 나오면 TRUNCATE, 조건 삭제와 롤백 가능이면 DELETE, 구조까지 삭제면 DROP으로 세 명령을 한 묶음으로 구분하세요.",
   },
   {
     id: "q203", subjectId: "db", unit: "키", kind: "written",

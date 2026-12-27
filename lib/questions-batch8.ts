@@ -534,7 +534,7 @@ export const BATCH8: Question[] = [
       "['fig', 'apple', 'kiwi', 'banana']",
     ],
     answer: 0,
-    explanation: "길이가 짧은 순서대로 정렬하고, 길이가 같으면 사전순으로 정렬합니다. fig(3), kiwi(4), apple(5), banana(6) 순이 됩니다.",
+    explanation: "sorted에 key로 길이와 문자열 자체를 묶은 튜플을 주면, 파이썬은 먼저 튜플의 첫 원소인 길이를 비교하고 길이가 같을 때만 두 번째 원소인 문자열을 사전순으로 비교합니다. 각 단어의 길이는 banana 6, kiwi 4, apple 5, fig 3이므로 짧은 순서대로 fig, kiwi, apple, banana가 되며 길이가 같은 단어가 없어 사전순 비교는 실제로 쓰이지 않습니다. 사전순만 적용한 결과가 두 번째 선지, 길이 내림차순이 세 번째 선지이고, 네 번째 선지는 kiwi와 apple의 길이 순서를 뒤바꾼 경우입니다. 함정은 key가 튜플이면 앞 기준이 우선하고 뒤 기준은 동점일 때만 작동한다는 점이며, 원래 리스트는 바뀌지 않고 새 리스트가 반환된다는 점도 함께 기억하세요.",
   },
   {
     id: "q958", subjectId: "practical", unit: "Python", kind: "practical",

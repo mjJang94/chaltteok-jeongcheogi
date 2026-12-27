@@ -13,7 +13,7 @@ export const BATCH9: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    char s[] = \"abcde\";\n    char *p = s + 4;\n    while (p >= s) {\n        printf(\"%c\", *p);\n        p--;\n    }\n    return 0;\n}",
     options: ["edcba", "abcde", "edcb", "dcba"],
     answer: 0,
-    explanation: "p가 마지막 문자 e를 가리킨 상태에서 시작해 한 칸씩 앞으로 이동하며 출력하므로 역순인 edcba가 됩니다. p가 s보다 앞을 가리키면 반복이 끝납니다.",
+    explanation: "배열 s는 abcde 다섯 글자와 문자열 끝 표시를 담고, p는 s에 4를 더한 위치 즉 마지막 글자 e를 가리킨 상태에서 반복이 시작됩니다. 반복마다 *p를 출력한 뒤 p를 한 칸 앞으로 옮기므로 e, d, c, b, a 순서로 출력되고, a를 출력한 뒤 p가 s보다 앞을 가리키게 되면 p가 s 이상이라는 조건이 거짓이 되어 반복이 끝나 결과는 edcba입니다. abcde 선지는 정방향으로 읽은 경우, edcb 선지는 첫 글자 a를 빠뜨린 경우, dcba 선지는 시작 위치를 d로 잘못 잡은 경우입니다. 함정은 포인터 연산에서 s 더하기 4가 다섯 번째 원소를 가리킨다는 점과, 종료 조건이 등호를 포함해 s 위치의 a까지 출력한다는 점입니다.",
   },
   {
     id: "q1002", subjectId: "practical", unit: "C언어", kind: "practical", round: "2025년 1회",
@@ -349,7 +349,7 @@ export const BATCH9: Question[] = [
     question: "다음 중 암호화가 아니라 해시 함수에 해당하는 알고리즘은?",
     options: ["SHA-256", "AES", "RSA", "DES"],
     answer: 0,
-    explanation: "SHA-256은 입력값을 고정 길이 해시값으로 바꾸는 일방향 함수라 복호화가 불가능합니다. AES와 DES는 대칭키 암호, RSA는 비대칭키 암호입니다.",
+    explanation: "SHA-256은 입력값을 고정 길이의 해시값으로 바꾸는 일방향 해시 함수라, 원래 값을 되돌리는 복호화 과정이 없고 무결성 검증이나 비밀번호 저장처럼 같은 입력인지 비교하는 용도로 쓰입니다. 예를 들어 파일이 조금만 바뀌어도 해시값이 크게 달라져 변조 여부를 알아챌 수 있습니다. AES와 DES는 같은 키로 암호화와 복호화를 모두 하는 대칭키 암호이고, RSA는 공개키와 개인키 쌍을 쓰는 비대칭키 암호라 셋 모두 복호화가 가능한 암호 알고리즘입니다. 함정은 해시를 암호화의 한 종류로 착각하는 것인데, 시험에서는 복호화 가능 여부를 기준으로 해시와 암호를 가르고, SHA 계열은 해시, AES와 DES는 대칭키, RSA는 비대칭키로 묶어 기억하세요.",
   },
   {
     id: "q1038", subjectId: "system-mgmt", unit: "프로젝트 관리", kind: "written",
@@ -500,7 +500,7 @@ export const BATCH9: Question[] = [
     code: "class Animal {\n    void sound() { System.out.println(\"동물\"); }\n}\nclass Dog extends Animal {\n    void bark() { System.out.println(\"멍멍\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a instanceof Dog);\n        ((Dog) a).bark();\n    }\n}",
     options: ["true / 멍멍", "false / 멍멍", "true / 동물", "컴파일 오류"],
     answer: 0,
-    explanation: "실제 객체가 Dog이므로 instanceof 결과는 true입니다. bark는 Animal에 없는 메서드라 Dog로 다운캐스팅해야 호출할 수 있습니다.",
+    explanation: "자바에서 참조 변수 타입이 Animal이어도 실제 생성된 객체는 new Dog()이므로, instanceof는 변수 타입이 아니라 실제 객체의 타입을 검사해 true를 반환합니다. 다만 컴파일 시점에 a는 Animal 타입으로 취급되어 Animal에 선언된 sound만 바로 호출할 수 있고, Dog에만 있는 bark를 부르려면 실제 객체가 Dog임을 확인한 뒤 (Dog) a처럼 다운캐스팅해야 합니다. 그래서 출력은 true 다음에 멍멍이 됩니다. false로 본 선지는 실제 객체를 무시한 경우, 동물로 본 선지는 bark 대신 sound가 실행된다고 착각한 경우, 컴파일 오류 선지는 다운캐스팅이 있어 정상 컴파일되는 점을 놓친 경우입니다. 함정은 다형성에서 메서드 호출 가능 여부는 참조 타입이, instanceof와 오버라이딩 실행은 실제 객체가 결정한다는 구분입니다.",
   },
   {
     id: "q1056", subjectId: "practical", unit: "Java", kind: "practical",
@@ -536,7 +536,7 @@ export const BATCH9: Question[] = [
     code: "SELECT MAX(salary) FROM emp\nWHERE salary < (SELECT MAX(salary) FROM emp);",
     options: ["400", "500", "300", "450"],
     answer: 0,
-    explanation: "최대 급여 500보다 작은 값들 중에서 다시 최대를 구하므로 두 번째로 높은 급여인 400이 됩니다. 최대값이 두 명이어도 동점을 건너뛰는 방식입니다.",
+    explanation: "이 쿼리는 안쪽 서브쿼리로 전체 최대 급여를 먼저 구하고, 바깥 쿼리에서는 그 최대값보다 작은 급여들만 남긴 뒤 다시 MAX를 구하는 두 단계 구조라 사실상 두 번째로 높은 서로 다른 급여를 찾습니다. 급여가 500, 500, 400, 300이면 최대값은 500이고, 500보다 작은 값은 400과 300뿐이므로 그중 최대인 400이 결과가 됩니다. 500은 동점인 최대값을 그대로 다시 고른 경우, 300은 최소값을 고른 경우, 450은 평균처럼 계산한 경우라 모두 쿼리의 비교 조건과 맞지 않습니다. 함정은 최대 급여를 받는 사람이 두 명이어도 부등호가 엄격한 미만이라 두 명 모두 제외된다는 점이며, 두 번째로 높은 값을 묻는 전형적인 패턴으로 기억하세요.",
   },
   {
     id: "q1060", subjectId: "practical", unit: "SQL", kind: "practical",

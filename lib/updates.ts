@@ -17,6 +17,7 @@ export const BATCH_DATES: { date: string; fromIndex: number }[] = [
   { date: "2026-12-25", fromIndex: 704 },
   { date: "2026-12-26", fromIndex: 764 },
   { date: "2026-12-27", fromIndex: 824 },
+  { date: "2026-12-28", fromIndex: 884 },
 ];
 
 export function questionDate(index: number): string {

@@ -93,7 +93,7 @@ export const BATCH5: Question[] = [
     code: "SELECT CASE WHEN salary >= 400 THEN 'A' WHEN salary >= 300 THEN 'B' ELSE 'C' END AS grade, COUNT(*) FROM emp GROUP BY grade ORDER BY grade",
     options: ["A 1, B 1, C 1", "A 2, B 1", "B 2, C 1", "A 1, B 2"],
     answer: 0,
-    explanation: "450은 400 이상이라 A, 350은 300 이상이라 B, 250은 그 외라 C로 분류됩니다. CASE는 위에서부터 처음 만족하는 조건이 적용됩니다.",
+    explanation: "CASE는 위에서부터 조건을 차례로 검사해 처음 만족하는 THEN 값 하나만 선택하고 나머지는 보지 않으므로, 급여 구간이 겹쳐 보여도 먼저 걸린 등급이 확정됩니다. 급여 450은 400 이상이라 A, 350은 첫 조건에 걸리지 않고 300 이상이라 B, 250은 어느 조건에도 걸리지 않아 ELSE인 C가 되며, 등급별로 묶으면 A, B, C가 각각 한 명씩이라 결과는 A 1, B 1, C 1입니다. A 2, B 1은 350까지 A로 본 경우, B 2, C 1은 450을 B로 낮춘 경우, A 1, B 2는 250까지 B로 올린 경우입니다. 함정은 350이 300 이상이기도 하지만 이미 A 조건을 통과하지 못했기 때문에 B가 되는 순서 논리이며, GROUP BY는 분류가 끝난 뒤 같은 등급끼리 세는 단계입니다.",
   },
   {
     id: "q611", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 2회",
@@ -125,7 +125,7 @@ export const BATCH5: Question[] = [
     question: "같은 네트워크 안에서 IP 주소를 MAC 주소로 변환하는 프로토콜은?",
     options: ["DHCP", "ARP", "DNS", "ICMP"],
     answer: 1,
-    explanation: "ARP는 IP 주소에 대응하는 MAC 주소를 알아냅니다. DHCP는 IP 자동 할당, DNS는 도메인 변환, ICMP는 오류·상태 메시지 전달입니다.",
+    explanation: "ARP는 같은 네트워크 안에서 상대의 IP 주소는 알지만 실제 프레임 전송에 필요한 MAC 주소를 모를 때, 이 IP를 가진 장비가 누구인지 브로드캐스트로 묻고 응답으로 받은 MAC 주소를 알아내는 프로토콜입니다. 예를 들어 192.168.0.10으로 보내려는데 MAC을 모르면 ARP 요청을 전체에 뿌리고, 해당 장비가 자기 MAC을 알려 주면 그 주소로 프레임을 보냅니다. DHCP는 장비가 IP 주소 자체를 자동으로 받아 오는 절차이고, DNS는 도메인 이름을 IP 주소로 바꾸며, ICMP는 오류 보고와 진단 메시지를 담당합니다. 함정은 변환의 방향인데, 도메인에서 IP는 DNS, IP에서 MAC은 ARP, 반대로 MAC에서 IP를 찾는 것은 RARP로 구분하세요.",
   },
   {
     id: "q615", subjectId: "practical", unit: "네트워크/OS", kind: "practical", round: "2026년 2회",
