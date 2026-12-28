@@ -61,7 +61,7 @@ export default function RootLayout({
                   자체 제작 콘텐츠입니다. 무단 복제와 배포를 금지합니다.
                 </p>
                 <address className="mt-3 leading-6 not-italic">
-                  상호: 도검이 · 대표자: 장민종 · 사업자등록번호:
+                  상호: 도겸 · 대표자: 장민종 · 사업자등록번호:
                   783-12-03274
                   <br />
                   사업장 주소: 서울특별시 도봉구 해등로25길 41, 702동 7층
