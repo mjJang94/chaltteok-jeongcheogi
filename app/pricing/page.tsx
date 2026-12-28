@@ -3,7 +3,7 @@ import { Fragment } from "react";
 const TIERS = [
   {
     name: "Free",
-    price: "0원",
+    price: "무료",
     priceNote: "무료",
     desc: "맛보기로 시작해요",
     features: [
@@ -123,8 +123,10 @@ export default function PricingPage() {
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">요금제</h1>
       <p className="mt-2 text-muted">
-        필기와 실기를 각각 구매해요. 어느 패스든 해당 회차 실기 시험일
-        밤 11시 59분 59초까지 사용할 수 있어요.
+        필기와 실기를 각각 구매해요. Starter와 Premium은 월 구독이 아닌
+        회차별 단건 결제 상품이며, 자동 갱신되지 않아요. 어느 패스든 해당
+        회차 실기 시험일 밤 11시 59분 59초까지 사용할 수 있고, 표시 금액은
+        부가세를 포함한 최종 결제 금액이에요.
       </p>
       <div className="mt-8 grid gap-3.5 md:grid-cols-3">
         {TIERS.map((t) => (
@@ -173,7 +175,7 @@ export default function PricingPage() {
               <th className="w-28 px-3 py-4 text-center font-extrabold">
                 Free
                 <span className="block text-xs font-semibold text-faint">
-                  0원
+                  무료
                 </span>
               </th>
               <th className="w-28 px-3 py-4 text-center font-extrabold">

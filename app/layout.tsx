@@ -67,8 +67,8 @@ export default function RootLayout({
                   사업장 주소: 서울특별시 도봉구 해등로25길 41, 702동 7층
                   701호(쌍문동, 한양아파트)
                   <br />
-                  전화: 010-2385-3522 · 이메일: jangminjong94@gmail.com ·
-                  호스팅 제공자: Vercel Inc.
+                  전화: <a href="tel:01023853522" className="hover:text-ink">010-2385-3522</a> · 이메일: jangminjong94@gmail.com ·
+                  통신판매업 신고번호: 신고 예정 · 호스팅 제공자: Vercel Inc.
                 </address>
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   <a href="/terms" className="font-bold hover:text-ink">
