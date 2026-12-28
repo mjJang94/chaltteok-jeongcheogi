@@ -108,7 +108,7 @@ export const BATCH2: Question[] = [
     question: "페이지 교체 알고리즘 중 가장 오랫동안 사용되지 않은 페이지를 교체하는 것은?",
     options: ["FIFO", "LRU", "LFU", "OPT"],
     answer: 1,
-    explanation: "LRU(Least Recently Used)입니다. FIFO는 먼저 들어온 것, LFU는 사용 빈도가 가장 적은 것, OPT는 앞으로 가장 오래 안 쓸 것을 교체합니다.",
+    explanation: "LRU는 마지막으로 사용된 시점이 가장 오래된 페이지를 교체 대상으로 삼습니다. 최근에 쓴 페이지는 곧 다시 쓸 가능성이 높다는 지역성 가정에 기대는 방식입니다.\n\n예를 들어 프레임에 A, B, C가 있고 참조 순서가 A, B, C, A였다면 가장 오래 안 쓴 것은 B이므로 새 페이지가 들어올 때 B가 밀려납니다. FIFO는 사용 여부와 상관없이 먼저 들어온 순서만 보고, LFU는 누적 사용 횟수가 가장 적은 페이지를 고르며, OPT는 미래에 가장 오래 안 쓸 페이지를 고릅니다.\n\n함정은 LRU와 LFU의 구분입니다. '오랫동안 사용되지 않은'은 마지막 사용 시점을 보는 LRU이고, '사용 빈도가 가장 적은'은 LFU입니다.",
   },
   {
     id: "q302", subjectId: "programming", unit: "운영체제", kind: "written",

@@ -21,7 +21,7 @@ export const BATCH5: Question[] = [
     code: "#include <stdio.h>\nint f() {\n    static int n = 0;\n    n += 2;\n    return n;\n}\nint main() {\n    printf(\"%d \", f());\n    printf(\"%d\", f());\n    return 0;\n}",
     options: ["2 2", "2 4", "4 4", "0 2"],
     answer: 1,
-    explanation: "static 지역 변수는 함수 호출이 끝나도 값이 유지됩니다. 첫 호출에서 2, 두 번째 호출에서 누적되어 4가 됩니다. 일반 지역 변수였다면 매번 2가 됩니다.",
+    explanation: "static 지역 변수는 함수가 호출될 때 새로 만들어지는 일반 지역 변수와 달리, 프로그램이 시작될 때 한 번 초기화되고 함수 호출이 끝나도 값이 그대로 유지됩니다. f 안의 n은 처음 한 번만 0으로 초기화됩니다.\n\n첫 호출에서는 n이 0에서 2가 되어 2를 반환합니다. 호출이 끝나도 n의 2가 남아 있으므로, 두 번째 호출에서는 초기화를 건너뛰고 2에 2를 더해 4를 반환합니다. 그래서 출력은 2 4입니다. 2 2는 일반 지역 변수처럼 매번 0부터 시작한다고 본 경우이고, 0 2는 더하기 전에 반환한다고 본 경우이며, 4 4는 두 호출이 같은 값을 낸다고 본 경우입니다.\n\n함정은 static 지역 변수의 범위와 수명이 다르다는 점입니다. 이름은 함수 안에서만 쓸 수 있지만, 값은 프로그램이 끝날 때까지 살아남습니다.",
   },
   {
     id: "q603", subjectId: "practical", unit: "C언어", kind: "practical", round: "2026년 2회",
@@ -48,7 +48,7 @@ export const BATCH5: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        String s = \"Java\";\n        String t = s;\n        s = s.concat(\"21\");\n        System.out.println(s + \" \" + t);\n    }\n}",
     options: ["Java21 Java", "Java Java21", "Java21 Java21", "Java Java"],
     answer: 0,
-    explanation: "String은 불변이라 concat은 새 문자열을 만들어 반환합니다. s에 다시 대입했으므로 s는 \"Java21\", t는 원래 \"Java\" 그대로입니다.",
+    explanation: "자바의 String은 한 번 만들어지면 내용을 바꿀 수 없는 불변 객체입니다. concat은 원래 문자열을 수정하는 것이 아니라 이어 붙인 새 문자열을 만들어 반환합니다.\n\n처음에 s와 t는 모두 \"Java\"를 가리킵니다. s = s.concat(\"21\")은 \"Java21\"이라는 새 객체를 만들어 s에만 다시 대입하므로, s는 \"Java21\"이 되고 t는 여전히 원래 \"Java\"를 가리킵니다. 출력은 Java21 Java입니다. Java21 Java21은 t까지 함께 바뀐다고 본 경우인데, 이는 두 변수가 같은 객체를 가리키면 한쪽 대입이 다른 쪽에도 반영된다는 착각입니다. 대입은 변수가 가리키는 대상을 바꿀 뿐 객체 자체를 바꾸지 않습니다.\n\n함정은 재대입을 빼먹는 경우입니다. s.concat(\"21\");만 쓰고 결과를 받지 않으면 새 문자열은 버려지고 s는 \"Java\" 그대로 남습니다.",
   },
   {
     id: "q606", subjectId: "practical", unit: "Java", kind: "practical", round: "2026년 2회",
@@ -66,7 +66,7 @@ export const BATCH5: Question[] = [
     code: "d = {\"a\": 1, \"b\": 3}\nprint(d.get(\"b\"), d.get(\"d\", 0))",
     options: ["3 0", "3 None", "None 0", "KeyError 발생"],
     answer: 0,
-    explanation: "get은 키가 있으면 값을, 없으면 지정한 기본값을 반환합니다. b는 3, 없는 키 d는 기본값 0이 됩니다. 대괄호 접근이었다면 KeyError가 발생합니다.",
+    explanation: "딕셔너리의 get은 키가 있으면 그 값을, 없으면 두 번째 인자로 지정한 기본값을 반환합니다. 키가 없어도 오류를 내지 않는 안전한 조회 방식입니다.\n\nd에는 \"a\"가 1, \"b\"가 3으로 들어 있습니다. d.get(\"b\")는 3을 반환하고, d.get(\"d\", 0)은 \"d\"라는 키가 없으므로 기본값 0을 반환해 출력은 3 0입니다. 3 None은 기본값을 지정하지 않았을 때의 결과이고, KeyError 발생은 d[\"d\"]처럼 대괄호로 직접 접근했을 때 일어나는 일입니다. None 0은 첫 조회부터 실패했다고 본 경우입니다.\n\n함정은 get과 대괄호 접근의 차이입니다. 없는 키를 대괄호로 찾으면 KeyError가 발생하지만, get은 기본값이 없으면 None을, 있으면 그 기본값을 돌려줍니다.",
   },
   {
     id: "q608", subjectId: "practical", unit: "Python", kind: "practical", round: "2026년 2회",
@@ -75,7 +75,7 @@ export const BATCH5: Question[] = [
     code: "a = [[1, 2], [3]]\nb = a.copy()\nb[0][0] = 9\nprint(a, b)",
     options: ["[[1, 2], [3]] [[9, 2], [3]]", "[[9, 2], [3]] [[9, 2], [3]]", "[[1, 2], [3]] [[1, 2], [3]]", "[[9, 2], [3]] [[1, 2], [3]]"],
     answer: 1,
-    explanation: "copy()는 얕은 복사라 내부 리스트는 원본과 공유됩니다. b[0][0]을 바꾸면 a의 내부 리스트도 함께 바뀝니다. 깊은 복사는 copy.deepcopy가 필요합니다.",
+    explanation: "copy()는 바깥 리스트만 새로 만드는 얕은 복사입니다. 새 리스트 b는 만들어지지만, 그 안에 들어 있는 내부 리스트 [1, 2]와 [3]은 원본 a와 같은 객체를 그대로 공유합니다.\n\nb[0][0] = 9는 b의 첫 번째 내부 리스트의 첫 원소를 바꾸는 연산인데, 이 내부 리스트는 a[0]과 동일한 객체이므로 a 쪽에서도 [[9, 2], [3]]으로 보입니다. 따라서 a와 b 모두 [[9, 2], [3]]이 출력됩니다. a만 원래대로 남는 선지는 내부까지 복사됐다고 본 경우이고, 둘 다 원래대로인 선지는 대입이 반영되지 않았다고 본 경우입니다.\n\n함정은 복사의 깊이입니다. 바깥 껍데기만 복사하는 얕은 복사와 내부 객체까지 모두 복사하는 깊은 복사는 다릅니다. 중첩 구조를 완전히 분리하려면 copy.deepcopy를 써야 합니다.",
   },
   {
     id: "q609", subjectId: "practical", unit: "SQL", kind: "practical", round: "2026년 2회",
@@ -109,7 +109,7 @@ export const BATCH5: Question[] = [
     question: "웹 페이지에 악성 스크립트를 삽입해 다른 사용자의 브라우저에서 실행되게 하는 공격은?",
     options: ["SQL 인젝션", "XSS(크로스 사이트 스크립팅)", "CSRF", "버퍼 오버플로"],
     answer: 1,
-    explanation: "XSS는 입력값을 검증·인코딩하지 않아 스크립트가 그대로 실행되는 공격입니다. SQL 인젝션은 쿼리 조작, CSRF는 사용자의 인증 상태를 악용한 요청 위조입니다.",
+    explanation: "XSS는 공격자가 웹 페이지에 악성 스크립트를 심어 두고, 그 페이지를 연 다른 사용자의 브라우저에서 스크립트가 실행되게 하는 공격입니다. 입력값을 검증하거나 인코딩하지 않고 화면에 그대로 출력할 때 발생합니다.\n\n예를 들어 게시판 댓글에 스크립트 태그를 넣어 두면, 글을 읽는 사람들의 브라우저에서 그 코드가 실행되어 쿠키가 탈취되거나 화면이 조작될 수 있습니다. SQL 인젝션은 입력으로 데이터베이스 쿼리를 조작하는 공격이라 실행 장소가 서버 쪽이고, CSRF는 로그인된 사용자의 인증 상태를 이용해 원치 않는 요청을 보내게 하는 공격이며, 버퍼 오버플로는 메모리 경계를 넘겨 쓰는 공격입니다.\n\n함정은 실행 위치입니다. 스크립트가 피해자의 브라우저에서 실행되면 XSS, 쿼리가 데이터베이스에서 조작되면 SQL 인젝션으로 구분하세요.",
   },
   {
     id: "q613", subjectId: "practical", unit: "보안/신기술", kind: "practical", round: "2026년 2회",
@@ -338,6 +338,6 @@ export const BATCH5: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        int season = 2;\n        switch (season) {\n            case 1: System.out.println(\"봄\"); break;\n            case 2: System.out.println(\"여름\"); break;\n            case 3: System.out.println(\"가을\"); break;\n            default: System.out.println(\"겨울\");\n        }\n    }\n}",
     options: ["봄", "여름", "가을", "겨울"],
     answer: 1,
-    explanation: "switch에서 case 2에 해당해 여름이 출력되고 break로 빠져나옵니다. break가 없으면 아래 case까지 실행되는 fall-through가 발생합니다.",
+    explanation: "switch는 주어진 값과 일치하는 case부터 실행을 시작합니다. season이 2이므로 case 2의 \"여름\"이 출력되고, 바로 뒤의 break가 switch를 빠져나가게 하므로 나머지 case는 실행되지 않습니다.\n\n봄은 season이 1일 때, 가을은 3일 때, 겨울은 어느 case와도 맞지 않아 default로 갈 때 출력됩니다. 이 문제에서는 값이 2로 고정되어 있어 여름만 나옵니다.\n\n함정은 break를 빠뜨렸을 때입니다. break가 없으면 일치한 case 아래의 문장까지 계속 실행되는 fall-through가 일어나, 여름 다음에 가을과 겨울까지 출력될 수 있습니다. 의도적으로 여러 case를 묶을 때만 break를 생략합니다.",
   },
 ];
