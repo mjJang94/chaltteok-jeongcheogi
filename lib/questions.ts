@@ -8,6 +8,8 @@ export type Question = {
   frequency: "자주 나와요" | "가끔 나와요" | "드물게 나와요";
   verified: boolean; // 코딩 문제는 실행 검증 완료 여부
   question: string;
+  // SQL 문제의 테이블 데이터는 문장 속 나열 대신 표로 보여준다.
+  tables?: { name: string; columns: string[]; rows: string[][] }[];
   code?: string;
   options: string[];
   answer: number; // 0-based

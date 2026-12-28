@@ -81,7 +81,8 @@ export const BATCH17: Question[] = [
   {
     id: "q1609", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 2회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('kim', 100), ('lee', 200)으로 들어 있다. 정수끼리 나누면 정수 몫을 반환하는 환경에서 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "정수끼리 나누면 정수 몫을 반환하는 환경에서 아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["kim", "100"], ["lee", "200"]]}],
     code: "SELECT name, salary / 3, ROUND(CAST(salary AS REAL) / 3, 1)\nFROM emp\nORDER BY name;",
     options: ["kim-33.3-33, lee-66.7-66", "kim-33-33, lee-66-66", "kim-33-33.3, lee-66-66.7", "kim-34-33.3, lee-67-66.7"],
     answer: 2,
@@ -90,7 +91,8 @@ export const BATCH17: Question[] = [
   {
     id: "q1610", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 2회",
     difficulty: "어려움", frequency: "가끔 나와요", verified: true,
-    question: "sales 테이블에 (month, amount) 값이 (1, 100), (2, 150), (3, 120)으로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "sales", "columns": ["month", "amount"], "rows": [["1", "100"], ["2", "150"], ["3", "120"]]}],
     code: "SELECT month, amount,\n       amount - LAG(amount) OVER (ORDER BY month) AS diff\nFROM sales\nORDER BY month;",
     options: ["1, 100, NULL / 2, 150, 50 / 3, 120, -30", "1, 100, 0 / 2, 150, 50 / 3, 120, -30", "1, 100, -50 / 2, 150, 30 / 3, 120, NULL", "1, 100, NULL / 2, 150, -50 / 3, 120, 30"],
     answer: 0,
@@ -499,7 +501,8 @@ export const BATCH17: Question[] = [
   {
     id: "q1659", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('kim', 300), ('lee', 500), ('park', 200)일 때 다음 문장들을 순서대로 실행한 뒤의 조회 결과는?",
+    question: "아래 표를 보고 다음 문장들을 순서대로 실행한 뒤의 조회 결과는?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["kim", "300"], ["lee", "500"], ["park", "200"]]}],
     code: "UPDATE emp SET salary = salary + 50 WHERE salary < 400;\nDELETE FROM emp WHERE name = 'park';\nSELECT name, salary FROM emp ORDER BY name;",
     options: ["kim 300, lee 500", "kim 350, lee 550, park 250", "kim 350, lee 500", "kim 350, lee 500, park 250"],
     answer: 2,

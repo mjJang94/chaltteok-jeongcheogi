@@ -99,7 +99,8 @@ export const BATCH14: Question[] = [
   {
     id: "q1391", subjectId: "practical", unit: "SQL", kind: "practical", round: "2023년 2회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('kim', 300), ('lee', 500), ('park', 400), ('choi', 200)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["kim", "300"], ["lee", "500"], ["park", "400"], ["choi", "200"]]}],
     code: "SELECT name FROM emp ORDER BY salary DESC LIMIT 2 OFFSET 1;",
     options: ["lee, park", "park, kim", "kim, choi", "lee, park, kim"],
     answer: 1,
@@ -506,7 +507,8 @@ export const BATCH14: Question[] = [
   {
     id: "q1440", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "쉬움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, bonus) 값이 ('kim', 100), ('lee', NULL), ('park', 50)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["name", "bonus"], "rows": [["kim", "100"], ["lee", "NULL"], ["park", "50"]]}],
     code: "SELECT name, COALESCE(bonus, 0) FROM emp ORDER BY name;",
     options: ["kim 100, lee 0, park 50", "kim 100, park 50", "kim 100, lee NULL, park 50", "kim 0, lee 100, park 50"],
     answer: 0,

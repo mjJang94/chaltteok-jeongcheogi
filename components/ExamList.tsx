@@ -8,6 +8,7 @@ import { SUBJECTS } from "@/lib/subjects";
 import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
 import ExplanationImage from "./ExplanationImage";
+import QuestionTables from "./QuestionTables";
 import TierBadge from "./TierBadge";
 import Mochi from "./Mochi";
 import { withFingerprint } from "@/lib/fingerprint";
@@ -483,6 +484,7 @@ export default function ExamList({
                   <p className="text-[15px] font-semibold leading-relaxed break-words whitespace-pre-line sm:text-[16px]">
                     {withFingerprint(q.question, q.id)}
                   </p>
+                  {q.tables && <QuestionTables tables={q.tables} />}
                   {q.code && (
                     <pre className="mt-4 max-w-full overflow-x-auto rounded-2xl bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#f0e6d2] sm:p-4 sm:text-[13.5px]">
                       {q.code}

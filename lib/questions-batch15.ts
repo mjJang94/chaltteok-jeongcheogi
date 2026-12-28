@@ -82,7 +82,8 @@ export const BATCH15: Question[] = [
   {
     id: "q1449", subjectId: "practical", unit: "SQL", kind: "practical", round: "2023년 1회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (id, name, manager_id) 값이 (1, '사장', NULL), (2, '김팀장', 1), (3, '이대리', 2), (4, '박사원', 2)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["id", "name", "manager_id"], "rows": [["1", "사장", "NULL"], ["2", "김팀장", "1"], ["3", "이대리", "2"], ["4", "박사원", "2"]]}],
     code: "SELECT e.name, m.name\nFROM emp e JOIN emp m ON e.manager_id = m.id\nORDER BY e.id;",
     options: ["김팀장-사장, 이대리-김팀장, 박사원-김팀장", "사장-NULL, 김팀장-사장, 이대리-김팀장, 박사원-김팀장", "이대리-김팀장, 박사원-김팀장", "김팀장-사장, 이대리-사장, 박사원-사장"],
     answer: 0,
@@ -91,7 +92,8 @@ export const BATCH15: Question[] = [
   {
     id: "q1450", subjectId: "practical", unit: "SQL", kind: "practical", round: "2023년 1회",
     difficulty: "어려움", frequency: "가끔 나와요", verified: true,
-    question: "sales 테이블에 (id, customer, amount) 값이 (1, 'A', 100), (2, 'B', 50), (3, 'A', 200), (4, 'A', 30)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "sales", "columns": ["id", "customer", "amount"], "rows": [["1", "A", "100"], ["2", "B", "50"], ["3", "A", "200"], ["4", "A", "30"]]}],
     code: "SELECT id, SUM(amount) OVER (PARTITION BY customer ORDER BY id)\nFROM sales\nORDER BY id;",
     options: ["1-380, 2-380, 3-380, 4-380", "1-100, 2-50, 3-330, 4-330", "1-100, 2-50, 3-300, 4-330", "1-100, 2-150, 3-350, 4-380"],
     answer: 2,
@@ -496,7 +498,8 @@ export const BATCH15: Question[] = [
   {
     id: "q1499", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "쉬움", frequency: "자주 나와요", verified: true,
-    question: "member 테이블에 (name, age) 값이 ('kim', 20), ('lee', 30)일 때 다음 문장들을 순서대로 실행한 뒤 조회 결과는?",
+    question: "아래 표를 보고 다음 문장들을 순서대로 실행한 뒤 조회 결과는?",
+    tables: [{"name": "member", "columns": ["name", "age"], "rows": [["kim", "20"], ["lee", "30"]]}],
     code: "ALTER TABLE member ADD COLUMN point INT DEFAULT 100;\nINSERT INTO member (name, age) VALUES ('park', 25);\nSELECT name, point FROM member ORDER BY name;",
     options: ["kim 100, lee 100, park NULL", "kim 100, lee 100, park 100", "kim NULL, lee NULL, park 100", "park 100"],
     answer: 1,
@@ -505,7 +508,8 @@ export const BATCH15: Question[] = [
   {
     id: "q1500", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('kim', 300), ('lee', 500), ('park', 200)이고 bonus 테이블이 비어 있을 때 다음 문장들을 순서대로 실행한 뒤 조회 결과는?",
+    question: "bonus 테이블은 비어 있다. 아래 표를 보고 다음 문장들을 순서대로 실행한 뒤 조회 결과는?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["kim", "300"], ["lee", "500"], ["park", "200"]]}],
     code: "INSERT INTO bonus SELECT name, salary FROM emp WHERE salary >= 300;\nSELECT COUNT(*), SUM(salary) FROM bonus;",
     options: ["2 800", "3 1000", "2 500", "1 500"],
     answer: 0,

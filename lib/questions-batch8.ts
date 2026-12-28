@@ -90,7 +90,8 @@ export const BATCH8: Question[] = [
   {
     id: "q910", subjectId: "practical", unit: "SQL", kind: "practical", round: "2025년 2회",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "dept 테이블에 (10,'개발'), (20,'영업'), (30,'인사')가 있고 emp 테이블에 (dept_id, salary) 값이 (10,300), (20,200)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept_id", "salary"], "rows": [["10", "300"], ["20", "200"]]}],
     code: "SELECT d.dname, COUNT(e.dept_id) FROM dept d\nLEFT JOIN emp e ON e.dept_id = d.id AND e.salary >= 300\nGROUP BY d.dname ORDER BY d.id;",
     options: ["개발 1, 영업 0, 인사 0", "개발 1", "개발 1, 영업 1, 인사 0", "개발 1, 영업 0"],
     answer: 0,
@@ -99,7 +100,8 @@ export const BATCH8: Question[] = [
   {
     id: "q911", subjectId: "practical", unit: "SQL", kind: "practical", round: "2025년 2회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('김',500), ('이',500), ('박',400)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["김", "500"], ["이", "500"], ["박", "400"]]}],
     code: "SELECT name FROM emp\nWHERE salary = (SELECT MAX(salary) FROM emp)\nORDER BY name;",
     options: ["김, 이", "김", "김, 이, 박", "박"],
     answer: 0,

@@ -90,7 +90,8 @@ export const BATCH9: Question[] = [
   {
     id: "q1010", subjectId: "practical", unit: "SQL", kind: "practical", round: "2025년 1회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발',300), ('개발',500), ('영업',400), ('영업',200), ('인사',600)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["개발", "500"], ["영업", "400"], ["영업", "200"], ["인사", "600"]]}],
     code: "SELECT COUNT(*) FROM emp\nWHERE salary BETWEEN 300 AND 500\n  AND dept IN ('개발', '영업');",
     options: ["3", "2", "4", "5"],
     answer: 0,
@@ -99,7 +100,8 @@ export const BATCH9: Question[] = [
   {
     id: "q1011", subjectId: "practical", unit: "SQL", kind: "practical", round: "2025년 1회",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "student 테이블에 (name, score) 값이 ('김',90), ('이',90), ('박',80)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "student", "columns": ["name", "score"], "rows": [["김", "90"], ["이", "90"], ["박", "80"]]}],
     code: "SELECT name, RANK() OVER (ORDER BY score DESC) AS rnk\nFROM student\nORDER BY score DESC, name ASC;",
     options: ["김 1, 이 1, 박 3", "김 1, 이 1, 박 2", "김 1, 이 2, 박 3", "박 1, 김 2, 이 2"],
     answer: 0,
@@ -541,7 +543,8 @@ export const BATCH9: Question[] = [
   {
     id: "q1060", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "가끔 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발',300), ('개발',500), ('영업',200), ('영업',400), ('인사',600)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["개발", "500"], ["영업", "200"], ["영업", "400"], ["인사", "600"]]}],
     code: "SELECT dept, MAX(salary) - MIN(salary) AS diff\nFROM emp\nGROUP BY dept\nORDER BY diff DESC, dept ASC;",
     options: ["개발 200, 영업 200, 인사 0", "인사 0, 개발 200, 영업 200", "개발 500, 영업 400, 인사 600", "영업 200, 개발 200, 인사 0"],
     answer: 0,

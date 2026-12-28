@@ -505,7 +505,8 @@ export const BATCH13: Question[] = [
   {
     id: "q1380", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발', 300), ('개발', 500), ('개발', NULL), ('영업', 200), ('영업', 200), ('인사', 900)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["개발", "500"], ["개발", "NULL"], ["영업", "200"], ["영업", "200"], ["인사", "900"]]}],
     code: "SELECT dept, AVG(salary)\nFROM emp\nGROUP BY dept\nHAVING AVG(salary) >= 400\nORDER BY dept;",
     options: ["개발 266.7, 인사 900", "개발 400, 영업 200, 인사 900", "인사 900", "개발 400, 인사 900"],
     answer: 3,

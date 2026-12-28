@@ -81,7 +81,8 @@ export const BATCH12: Question[] = [
   {
     id: "q1269", subjectId: "practical", unit: "SQL", kind: "practical", round: "2024년 1회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 (10, 300), (10, 500), (20, 400)이 있을 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["10", "300"], ["10", "500"], ["20", "400"]]}],
     code: "SELECT dept, AVG(salary) FROM emp\nGROUP BY dept\nORDER BY dept;",
     options: ["10 400, 20 400", "10 800, 20 400", "10 300, 20 400", "400"],
     answer: 0,

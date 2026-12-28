@@ -537,7 +537,8 @@ export const BATCH7: Question[] = [
   {
     id: "q860", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발',300), ('영업',400), ('영업',600), ('인사',700)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["영업", "400"], ["영업", "600"], ["인사", "700"]]}],
     code: "SELECT COUNT(*) FROM emp\nWHERE dept = '개발' OR dept = '영업' AND salary >= 500;",
     options: ["1", "2", "3", "4"],
     answer: 1,

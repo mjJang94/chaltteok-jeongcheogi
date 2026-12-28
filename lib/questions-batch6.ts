@@ -547,7 +547,8 @@ export const BATCH6: Question[] = [
   {
     id: "q760", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (id, name, mgr) 값이 (1,'김',NULL), (2,'이',1), (3,'박',1)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["id", "name", "mgr"], "rows": [["1", "김", "NULL"], ["2", "이", "1"], ["3", "박", "1"]]}],
     code: "SELECT e.name, m.name FROM emp e\nJOIN emp m ON e.mgr = m.id\nORDER BY e.id;",
     options: ["이 김, 박 이", "김 이, 김 박", "이 김, 박 김", "이 박, 박 이"],
     answer: 2,

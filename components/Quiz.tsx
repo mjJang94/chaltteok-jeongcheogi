@@ -4,6 +4,7 @@ import { recordAttempt } from "@/lib/pendingAttempts";
 
 import ReportButton from "./ReportButton";
 import ExplanationImage from "./ExplanationImage";
+import QuestionTables from "./QuestionTables";
 import { withFingerprint } from "@/lib/fingerprint";
 
 import { useState } from "react";
@@ -56,6 +57,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
       </div>
 
       <p className="text-lg font-bold tracking-tight">{withFingerprint(item.question, item.id)}</p>
+      {item.tables && <QuestionTables tables={item.tables} />}
       {item.code && (
         <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre rounded-2xl border border-line bg-[#0d0b08] p-3.5 font-mono text-[12.5px] leading-relaxed text-[#e8dfca] sm:p-4 sm:text-[13.5px]">
           {item.code}

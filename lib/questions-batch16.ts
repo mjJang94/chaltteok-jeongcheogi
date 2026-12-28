@@ -83,7 +83,8 @@ export const BATCH16: Question[] = [
   {
     id: "q1509", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 3회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "orders 테이블에 (dept, amount) 값이 ('A',100), ('A',300), ('B',200), ('B',50), ('A',NULL) 로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "orders", "columns": ["dept", "amount"], "rows": [["A", "100"], ["A", "300"], ["B", "200"], ["B", "50"], ["A", "NULL"]]}],
     code: "SELECT dept, SUM(CASE WHEN amount >= 200 THEN amount ELSE 0 END), COUNT(*)\nFROM orders\nGROUP BY dept\nORDER BY dept;",
     options: ["A-400-3, B-250-2", "A-300-3, B-200-1", "A-300-2, B-200-2", "A-300-3, B-200-2"],
     answer: 3,
@@ -92,7 +93,8 @@ export const BATCH16: Question[] = [
   {
     id: "q1510", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 3회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "dept 테이블에 (id, name) 값이 (1,'영업'), (2,'개발'), (3,'인사') 로, emp 테이블에 (id, dept_id) 값이 (1,1), (2,1), (3,2), (4,NULL) 로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "dept", "columns": ["id", "name"], "rows": [["1", "영업"], ["2", "개발"], ["3", "인사"]]}, {"name": "emp", "columns": ["id", "dept_id"], "rows": [["1", "1"], ["2", "1"], ["3", "2"], ["4", "NULL"]]}],
     code: "SELECT d.name, COUNT(e.id), COUNT(*)\nFROM dept d LEFT JOIN emp e ON e.dept_id = d.id\nGROUP BY d.name\nORDER BY d.id;",
     options: ["영업-2-2, 개발-1-1, 인사-1-1", "영업-2-2, 개발-1-1, 인사-0-1", "영업-2-2, 개발-1-1, 인사-0-0", "영업-2-2, 개발-1-1"],
     answer: 1,
@@ -101,7 +103,8 @@ export const BATCH16: Question[] = [
   {
     id: "q1511", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 3회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "cust 테이블에 (id, name) 값이 (1,'kim'), (2,'lee'), (3,'park') 로, ord2 테이블에 (cust_id, amount) 값이 (1,500), (1,100), (2,50), (3,900) 로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "cust", "columns": ["id", "name"], "rows": [["1", "kim"], ["2", "lee"], ["3", "park"]]}, {"name": "ord2", "columns": ["cust_id", "amount"], "rows": [["1", "500"], ["1", "100"], ["2", "50"], ["3", "900"]]}],
     code: "SELECT c.name\nFROM cust c\nWHERE EXISTS (\n    SELECT 1 FROM ord2 o\n    WHERE o.cust_id = c.id AND o.amount >= 500\n)\nORDER BY c.id;",
     options: ["kim, kim, park", "park", "kim, lee, park", "kim, park"],
     answer: 3,
@@ -499,7 +502,8 @@ export const BATCH16: Question[] = [
   {
     id: "q1559", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "dept 테이블에 (id, name) 값이 (1, '개발'), (2, '영업')이고, emp 테이블에 (id, name, dept_id) 값이 (1, '민수', 1), (2, '영희', 2), (3, '철수', 3), (4, '지민', 1)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "dept", "columns": ["id", "name"], "rows": [["1", "개발"], ["2", "영업"]]}, {"name": "emp", "columns": ["id", "name", "dept_id"], "rows": [["1", "민수", "1"], ["2", "영희", "2"], ["3", "철수", "3"], ["4", "지민", "1"]]}],
     code: "SELECT name\nFROM emp\nWHERE dept_id IN (SELECT id FROM dept WHERE name = '개발')\nORDER BY id;",
     options: ["민수, 영희, 지민", "민수, 지민", "민수, 철수, 지민", "지민"],
     answer: 1,

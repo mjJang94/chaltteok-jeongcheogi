@@ -99,7 +99,8 @@ export const BATCH10: Question[] = [
   {
     id: "q1111", subjectId: "practical", unit: "SQL", kind: "practical", round: "2024년 3회",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발',300), ('개발',500), ('영업',200), ('영업',200), ('인사',600)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["개발", "500"], ["영업", "200"], ["영업", "200"], ["인사", "600"]]}],
     code: "SELECT dept FROM emp\nGROUP BY dept\nHAVING SUM(salary) > 700\nORDER BY dept;",
     options: ["개발", "개발, 인사", "인사", "개발, 영업, 인사"],
     answer: 0,
@@ -505,7 +506,8 @@ export const BATCH10: Question[] = [
   {
     id: "q1160", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (dept, salary) 값이 ('개발',300), ('개발',500), ('영업',200), ('영업',400)일 때 다음 쿼리의 결과는?",
+    question: "아래 표를 보고 다음 쿼리의 결과는?",
+    tables: [{"name": "emp", "columns": ["dept", "salary"], "rows": [["개발", "300"], ["개발", "500"], ["영업", "200"], ["영업", "400"]]}],
     code: "SELECT dept FROM emp\nGROUP BY dept\nHAVING AVG(salary) > (SELECT AVG(salary) FROM emp)\nORDER BY dept;",
     options: ["개발", "영업", "개발, 영업", "결과 없음"],
     answer: 0,

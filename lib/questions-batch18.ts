@@ -81,7 +81,8 @@ export const BATCH18: Question[] = [
 {
     id: "q1709", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 1회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, bonus, months) 값이 ('kim', 100, 4), ('lee', 90, 0)으로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["name", "bonus", "months"], "rows": [["kim", "100", "4"], ["lee", "90", "0"]]}],
     code: "SELECT name, bonus / NULLIF(months, 0) AS per_month\nFROM emp\nORDER BY name;",
     options: ["kim-25, lee-0", "kim-25, lee-NULL", "kim-25, lee-90", "오류 발생"],
     answer: 1,
@@ -90,7 +91,8 @@ export const BATCH18: Question[] = [
 {
     id: "q1710", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 1회",
     difficulty: "어려움", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, dept, salary) 값이 ('kim','개발',300), ('lee','개발',500), ('park','영업',200)으로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["name", "dept", "salary"], "rows": [["kim", "개발", "300"], ["lee", "개발", "500"], ["park", "영업", "200"]]}],
     code: "SELECT name, salary,\n       SUM(salary) OVER (PARTITION BY dept) AS dept_total\nFROM emp\nORDER BY name;",
     options: ["kim-300-1000 / lee-500-1000 / park-200-1000", "개발-800 / 영업-200", "kim-300-800 / lee-500-800 / park-200-200", "kim-300-300 / lee-500-500 / park-200-200"],
     answer: 2,
@@ -99,7 +101,8 @@ export const BATCH18: Question[] = [
 {
     id: "q1711", subjectId: "practical", unit: "SQL", kind: "practical", round: "2022년 1회",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (id, name, mgr) 값이 (1,'kim',NULL), (2,'lee',1), (3,'park',1), (4,'choi',2)로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["id", "name", "mgr"], "rows": [["1", "kim", "NULL"], ["2", "lee", "1"], ["3", "park", "1"], ["4", "choi", "2"]]}],
     code: "SELECT e.name, m.name AS manager\nFROM emp e JOIN emp m ON e.mgr = m.id\nORDER BY e.id;",
     options: ["lee-kim / park-kim / choi-lee", "kim-NULL / lee-kim / park-kim / choi-lee", "lee-kim / park-kim", "kim-lee / kim-park / lee-choi"],
     answer: 0,
@@ -498,7 +501,8 @@ export const BATCH18: Question[] = [
 {
     id: "q1759", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "보통", frequency: "자주 나와요", verified: true,
-    question: "emp 테이블에 (name, salary) 값이 ('kim', 300), ('lee', 500)으로 들어 있다. 다음 문장들을 순서대로 실행한 뒤의 조회 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 문장들을 순서대로 실행한 뒤의 조회 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["name", "salary"], "rows": [["kim", "300"], ["lee", "500"]]}],
     code: "CREATE VIEW high_emp AS\nSELECT name, salary FROM emp WHERE salary >= 400;\nINSERT INTO emp VALUES ('park', 450);\nSELECT name, salary FROM high_emp ORDER BY salary;",
     options: ["park-450, lee-500", "lee-500", "kim-300, park-450, lee-500", "park-450"],
     answer: 0,
@@ -507,7 +511,8 @@ export const BATCH18: Question[] = [
 {
     id: "q1760", subjectId: "practical", unit: "SQL", kind: "practical",
     difficulty: "어려움", frequency: "가끔 나와요", verified: true,
-    question: "emp 테이블에 (name, dept, salary) 값이 ('kim', '개발', 300), ('lee', '개발', 500), ('park', '영업', 200), ('choi', '영업', 400)으로 들어 있다. 다음 SQL의 실행 결과로 옳은 것은?",
+    question: "아래 표를 보고 다음 SQL의 실행 결과로 옳은 것은?",
+    tables: [{"name": "emp", "columns": ["name", "dept", "salary"], "rows": [["kim", "개발", "300"], ["lee", "개발", "500"], ["park", "영업", "200"], ["choi", "영업", "400"]]}],
     code: "SELECT name FROM emp e\nWHERE salary > (SELECT AVG(salary) FROM emp WHERE dept = e.dept)\nORDER BY name;",
     options: ["choi, lee, park", "kim, park", "lee", "choi, lee"],
     answer: 3,
