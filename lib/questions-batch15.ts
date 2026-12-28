@@ -359,7 +359,7 @@ export const BATCH15: Question[] = [
   },
   {
     id: "q1483", subjectId: "practical", unit: "SW 개발", kind: "practical",
-    difficulty: "보통", frequency: "가끔 나와요", verified: false,
+    difficulty: "보통", frequency: "드물게 나와요", verified: false,
     question: "새 버전을 전체 사용자에게 한 번에 공개하지 않고, 소수 사용자에게 먼저 배포해 오류율과 성능을 확인한 뒤 문제가 없을 때 점차 비율을 늘려 가는 배포 방식은?",
     options: ["카나리 배포", "롤링 배포", "블루 그린 배포", "빅뱅 배포"],
     answer: 0,

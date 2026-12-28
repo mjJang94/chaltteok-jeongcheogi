@@ -375,7 +375,7 @@ export const BATCH10: Question[] = [
   },
   {
     id: "q1145", subjectId: "practical", unit: "SW 개발", kind: "practical",
-    difficulty: "보통", frequency: "가끔 나와요", verified: false,
+    difficulty: "보통", frequency: "드물게 나와요", verified: false,
     question: "새 기능을 코드에는 배포해 두되, 설정값으로 켜고 끌 수 있게 해 일부 사용자에게만 먼저 공개하거나 문제가 생기면 즉시 끌 수 있게 하는 기법은?",
     options: ["피처 플래그", "블루-그린 배포", "카나리 릴리스", "롤백"],
     answer: 0,

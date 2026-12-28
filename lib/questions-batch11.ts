@@ -172,7 +172,7 @@ export const BATCH11: Question[] = [
   },
   {
     id: "q1220", subjectId: "practical", unit: "SW 개발", kind: "practical", round: "2024년 2회",
-    difficulty: "보통", frequency: "가끔 나와요", verified: false,
+    difficulty: "보통", frequency: "드물게 나와요", verified: false,
     question: "운영 환경과 똑같은 두 개의 환경을 준비해, 새 버전을 한쪽에 배포하고 검증이 끝나면 트래픽을 그쪽으로 한 번에 전환하며 문제가 생기면 즉시 되돌리는 배포 방식은?",
     options: ["블루-그린 배포", "카나리 릴리스", "롤링 배포", "피처 플래그"],
     answer: 0,

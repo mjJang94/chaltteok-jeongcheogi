@@ -380,7 +380,7 @@ export const BATCH18: Question[] = [
   },
 {
     id: "q1745", subjectId: "practical", unit: "SW 설계", kind: "practical",
-    difficulty: "보통", frequency: "가끔 나와요", verified: false,
+    difficulty: "보통", frequency: "드물게 나와요", verified: false,
     question: "오래된 모놀리식 시스템을 한 번에 교체하지 않고, 앞단에 라우팅 계층을 두어 기능 단위로 새 시스템으로 하나씩 옮기며, 옮긴 기능부터 새 시스템이 처리하게 하는 점진적 교체 방식은?",
     options: ["블루-그린 배포", "스트랭글러 패턴", "카나리 배포", "빅뱅 재작성"],
     answer: 1,
