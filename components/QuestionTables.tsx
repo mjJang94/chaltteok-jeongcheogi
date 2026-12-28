@@ -16,9 +16,9 @@ export default function QuestionTables({
             {table.name}
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-[13.5px]">
+            <table className="w-full border-collapse text-center text-[13.5px]">
               <thead>
-                <tr className="bg-card2 text-left">
+                <tr className="bg-card2">
                   {table.columns.map((column) => (
                     <th
                       key={column}
