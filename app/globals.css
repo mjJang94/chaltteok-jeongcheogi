@@ -180,7 +180,7 @@ body {
 
 @page {
   size: A4;
-  margin: 15mm;
+  margin: 0;
 }
 
 @media print {
@@ -203,7 +203,13 @@ body {
   }
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 0;
+  }
+  /* 페이지마다 상하좌우 패딩이 들어가도록 문서 패딩을 페이지 조각마다 복제한다.
+     인쇄 대화상자의 여백 설정과 무관하게 모든 페이지에 같은 패딩이 유지된다. */
+  .summary-doc {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   /* 코드 블록(어두운 배경+밝은 글자)과 틴트 박스가 배경 그래픽
      설정과 무관하게 그대로 찍히도록 강제한다. */
