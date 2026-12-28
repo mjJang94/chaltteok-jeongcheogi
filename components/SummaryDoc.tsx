@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CONCEPTS } from "@/lib/concepts";
 import { CHEATSHEET } from "@/lib/cheatsheet";
 import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
@@ -26,7 +25,6 @@ function Hideable({ text, hide }: { text: string; hide: boolean }) {
 export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
   const [hideMode, setHideMode] = useState(false);
   const isCoding = kind === "coding";
-  const categories = isCoding ? [] : Array.from(new Set(CONCEPTS.map((c) => c.category)));
   const today = new Date().toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "long",
@@ -41,9 +39,8 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
             <TierBadge tier="Premium" />
           </h1>
           <p className="mt-2 text-muted">
-            시험 직전에 외울 핵심과 함정 포인트만 모았어요. PDF로 저장해서
-            오프라인에서도 보세요. 개념이 추가될 때마다 요약본도 함께
-            늘어나요.
+            시험 직전에 외울 핵심만 엄선했어요. PDF로 저장해서 오프라인에서도
+            보세요.
           </p>
         </div>
         <button
@@ -73,7 +70,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
             찰떡정처기 {isCoding ? "코딩" : "이론"} 요약본
           </h2>
           <p className="mt-2 text-sm text-muted print:text-[#6b7684]">
-            {isCoding ? `코딩 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 코딩").length}개 영역` : `이론 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 이론").length}개 영역 · 핵심 개념 ${CONCEPTS.length}개`} · {today} 기준 · 자체 제작 요약
+            {isCoding ? `코딩 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 코딩").length}개 영역` : `이론 핵심 ${CHEATSHEET.filter((s) => s.group === "실기 이론").length}개 영역`} · {today} 기준 · 자체 제작 요약
           </p>
         </header>
 
@@ -81,19 +78,11 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
         <nav className="mt-6 rounded-3xl bg-bg2 p-5 print:bg-[#faf6ec]">
           <b className="tracking-tight">목차</b>
           <ol className="mt-2 grid gap-1 text-sm text-muted print:text-[#6b7684] sm:grid-cols-2">
-            {Array.from(new Set(CHEATSHEET.map((sec) => sec.group))).map(
-              (group) => (
-                <li key={group}>
-                  ★ {group} 치트시트 (
-                  {CHEATSHEET.filter((sec) => sec.group === group).length}개
-                  영역)
-                </li>
-              )
-            )}
-            {categories.map((cat, i) => (
-              <li key={cat}>
-                {i + 1}. {cat} (
-                {CONCEPTS.filter((c) => c.category === cat).length}개 개념)
+            {CHEATSHEET.filter(
+              (sec) => sec.group === (isCoding ? "실기 코딩" : "실기 이론")
+            ).map((sec, i) => (
+              <li key={sec.id}>
+                {i + 1}. {sec.title}
               </li>
             ))}
           </ol>
@@ -170,58 +159,6 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
                 )}
               </div>
             ))}
-          </div>
-        ))}
-
-        {categories.map((cat, ci) => (
-          <div key={cat} className="mt-10 print:break-before-page">
-            <h3 className="flex items-baseline gap-2 text-2xl font-extrabold tracking-tight">
-              <span className="text-gold">{ci + 1}</span> {cat}
-            </h3>
-            <div className="mt-4 grid gap-4">
-              {CONCEPTS.filter((c) => c.category === cat).map((c) => {
-                const trap = c.sections.find((s) =>
-                  s.heading.includes("함정")
-                );
-                return (
-                  <div
-                    key={c.slug}
-                    className="break-inside-avoid rounded-3xl border border-line bg-bg2 p-5 print:border-[#e8dfc9] print:bg-white"
-                  >
-                    <b className="text-lg tracking-tight">{c.title}</b>
-                    <p className="mt-1 text-sm leading-relaxed text-muted print:text-[#6b7684]">
-                      {c.summary}
-                    </p>
-                    <div className="mt-3 rounded-2xl bg-goldsoft p-4 print:bg-[#fdf3dd]">
-                      <p className="text-xs font-extrabold tracking-wide text-gold">
-                        시험 직전 체크
-                      </p>
-                      <ul className="mt-1.5 grid gap-1.5">
-                        {c.keyPoints.map((k) => (
-                          <li
-                            key={k}
-                            className="flex gap-2 text-[15px] font-semibold leading-relaxed"
-                          >
-                            <span className="text-gold">✓</span>
-                            <Hideable text={k} hide={hideMode} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    {trap && (
-                      <div className="mt-3 rounded-2xl bg-coral/10 p-4 print:bg-[#fdeeea]">
-                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-coral/20 px-2.5 py-1 text-xs font-extrabold leading-none text-coral">
-                          함정 포인트
-                        </span>
-                        <p className="mt-2 text-sm leading-relaxed text-muted print:text-[#6b7684]">
-                          {trap.body}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
           </div>
         ))}
 
