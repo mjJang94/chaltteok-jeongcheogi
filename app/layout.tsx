@@ -60,6 +60,16 @@ export default function RootLayout({
                   찰떡 · 문제와 해설, 이론 정리는 출제 경향 분석 기반
                   자체 제작 콘텐츠입니다. 무단 복제와 배포를 금지합니다.
                 </p>
+                <address className="mt-3 leading-6 not-italic">
+                  상호: 도검이 · 대표자: 장민종 · 사업자등록번호:
+                  783-12-03274
+                  <br />
+                  사업장 주소: 서울특별시 도봉구 해등로25길 41, 702동 7층
+                  701호(쌍문동, 한양아파트)
+                  <br />
+                  전화: 010-2385-3522 · 이메일: jangminjong94@gmail.com ·
+                  호스팅 제공자: Vercel Inc.
+                </address>
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   <a href="/terms" className="font-bold hover:text-ink">
                     이용약관
