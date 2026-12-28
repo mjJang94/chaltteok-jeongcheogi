@@ -179,7 +179,8 @@ body {
 }
 
 @page {
-  margin: 14mm;
+  size: A4;
+  margin: 15mm;
 }
 
 @media print {
@@ -202,7 +203,7 @@ body {
   }
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 15mm;
   }
   /* 코드 블록(어두운 배경+밝은 글자)과 틴트 박스가 배경 그래픽
      설정과 무관하게 그대로 찍히도록 강제한다. */
