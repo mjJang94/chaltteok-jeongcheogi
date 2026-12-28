@@ -5,6 +5,7 @@ import { recordAttempt } from "@/lib/pendingAttempts";
 import ReportButton from "./ReportButton";
 import ExplanationImage from "./ExplanationImage";
 import QuestionTables from "./QuestionTables";
+import ExplanationText from "./ExplanationText";
 import { withFingerprint } from "@/lib/fingerprint";
 
 import { useState } from "react";
@@ -94,8 +95,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
               ? "정답이에요! 합격에 찰싹 붙었어요."
               : `아쉬워요. 정답은 ${MARKS[item.answer]}번이에요.`}
           </b>
-          <br />
-          {withFingerprint(item.explanation, item.id)}
+          <ExplanationText text={withFingerprint(item.explanation, item.id)} />
           {item.explanationImage && (
             <ExplanationImage image={item.explanationImage} />
           )}

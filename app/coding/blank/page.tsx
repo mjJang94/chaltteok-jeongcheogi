@@ -6,6 +6,7 @@ import { BLANKS } from "@/lib/blanks";
 import { normalizeAnswer } from "@/lib/grade";
 import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
+import ExplanationText from "@/components/ExplanationText";
 
 const LANGS = ["전체", "C언어", "Java", "Python", "SQL"];
 
@@ -126,7 +127,8 @@ export default function BlankPage() {
                       정답은 {b.answers[0][0]} 이에요
                     </p>
                   )}
-                  <b className="text-gold">해설</b> {b.explanation}
+                  <b className="text-gold">해설</b>
+                  <ExplanationText text={b.explanation} />
                 </div>
               )}
             </article>

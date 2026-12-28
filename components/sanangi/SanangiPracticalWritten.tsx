@@ -5,6 +5,7 @@ import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_PRACTICAL_WRITTEN } from "@/lib/sanangi/data";
 import { toUserText } from "@/lib/sanangi/displayText";
 import ExplanationDiagram from "@/components/sanangi/ExplanationDiagram";
+import ExplanationText from "@/components/ExplanationText";
 
 // 산안기 실기 필답형: 서술 답안 입력 후 모범답안·채점 요소를 보여주고
 // 스스로 체크하는 자체 채점 방식. 채점 기준은 서비스 자체 학습용 기준임을 표시한다.
@@ -131,12 +132,9 @@ export default function SanangiPracticalWritten() {
             {question.explanation && (
               <div className="rounded-2xl bg-card2 p-4 sm:p-5">
                 <p className="font-extrabold text-gold">해설</p>
-                <p className="mt-1.5 whitespace-pre-wrap text-[15px] leading-relaxed text-muted">
-                  {withFingerprint(
-                    question.explanation,
-                    `sanangi:${question.id}`
-                  )}
-                </p>
+                <div className="text-[15px] text-muted">
+                  <ExplanationText text={withFingerprint(question.explanation, `sanangi:${question.id}`)} />
+                </div>
                 {question.explanationDiagram && (
                   <ExplanationDiagram diagram={question.explanationDiagram} />
                 )}

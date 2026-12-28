@@ -9,6 +9,7 @@ import { gradeWritten, isWritable } from "@/lib/grade";
 import ReportButton from "./ReportButton";
 import ExplanationImage from "./ExplanationImage";
 import QuestionTables from "./QuestionTables";
+import ExplanationText from "./ExplanationText";
 import TierBadge from "./TierBadge";
 import Mochi from "./Mochi";
 import { withFingerprint } from "@/lib/fingerprint";
@@ -567,7 +568,8 @@ export default function ExamList({
 
                   {isAnswered && (
                     <div className="animate-fade-up mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
-                      <b className="text-gold">해설</b> {withFingerprint(q.explanation, q.id)}
+                      <b className="text-gold">해설</b>
+                      <ExplanationText text={withFingerprint(q.explanation, q.id)} />
                       {q.explanationImage && (
                         <ExplanationImage image={q.explanationImage} />
                       )}

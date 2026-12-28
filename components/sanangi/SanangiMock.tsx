@@ -5,6 +5,7 @@ import { SANANGI } from "@/lib/exams/registry";
 import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_WRITTEN } from "@/lib/sanangi/data";
 import ExplanationDiagram from "@/components/sanangi/ExplanationDiagram";
+import ExplanationText from "@/components/ExplanationText";
 import { recordAttempt } from "@/lib/pendingAttempts";
 
 // 산안기 필기 모의고사(객관식). 풀이 기록은 exam_id=sanangi로 DB에 저장하고
@@ -201,7 +202,7 @@ export default function SanangiMock({
                 {option.text}
                 {revealed && option.explanation && (
                   <span className="mt-1.5 block text-sm font-medium text-muted">
-                    {option.explanation}
+                    <ExplanationText text={option.explanation} />
                   </span>
                 )}
               </button>
@@ -218,9 +219,9 @@ export default function SanangiMock({
             >
               {myPick === question.answer ? "정답이에요" : "아쉬워요, 오답이에요"}
             </p>
-            <p className="mt-1.5 whitespace-pre-wrap text-[15px] leading-relaxed text-muted">
-              {withFingerprint(question.explanation, `sanangi:${question.id}`)}
-            </p>
+            <div className="text-[15px] text-muted">
+              <ExplanationText text={withFingerprint(question.explanation, `sanangi:${question.id}`)} />
+            </div>
             {question.explanationDiagram && (
               <ExplanationDiagram diagram={question.explanationDiagram} />
             )}

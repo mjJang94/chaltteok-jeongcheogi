@@ -5,6 +5,7 @@ import { withFingerprint } from "@/lib/fingerprint";
 import { SANANGI_PRACTICAL_TASK } from "@/lib/sanangi/data";
 import { toUserText } from "@/lib/sanangi/displayText";
 import ExplanationDiagram from "@/components/sanangi/ExplanationDiagram";
+import ExplanationText from "@/components/ExplanationText";
 
 // 산안기 실기 작업형: AI 생성 현장 이미지 + 상황 설명을 보고
 // 재해 유형과 위험요인·안전조치 쌍을 쓰는 문제. 채점 기준은 자체 학습용 기준 표시.
@@ -196,12 +197,9 @@ export default function SanangiPracticalTask() {
             {question.explanation && (
               <div className="rounded-2xl bg-card2 p-4 sm:p-5">
                 <p className="font-extrabold text-gold">해설</p>
-                <p className="mt-1.5 whitespace-pre-wrap text-[15px] leading-relaxed text-muted">
-                  {withFingerprint(
-                    question.explanation,
-                    `sanangi:${question.id}`
-                  )}
-                </p>
+                <div className="text-[15px] text-muted">
+                  <ExplanationText text={withFingerprint(question.explanation, `sanangi:${question.id}`)} />
+                </div>
                 {question.explanationDiagram && (
                   <ExplanationDiagram diagram={question.explanationDiagram} />
                 )}
