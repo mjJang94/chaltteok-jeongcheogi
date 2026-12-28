@@ -11,11 +11,14 @@ export default function ReminderSetting() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("reminder") ?? "null");
-      if (saved) {
-        setTime(saved.time);
-        setEnabled(saved.enabled);
-      }
-      if ("Notification" in window) setPermission(Notification.permission);
+      const permission = "Notification" in window ? Notification.permission : null;
+      requestAnimationFrame(() => {
+        if (saved) {
+          setTime(saved.time);
+          setEnabled(saved.enabled);
+        }
+        if (permission) setPermission(permission);
+      });
     } catch {}
   }, []);
 

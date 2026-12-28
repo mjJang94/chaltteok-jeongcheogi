@@ -43,7 +43,8 @@ export default function Kanban({ stats }: { stats: UnitStat[] }) {
           if (saved) setBoard(JSON.parse(saved));
         } catch {}
       });
-    setDdays({ written: dday(EXAM.writtenStart), practical: dday(EXAM.practical) });
+    const nextDdays = { written: dday(EXAM.writtenStart), practical: dday(EXAM.practical) };
+    requestAnimationFrame(() => setDdays(nextDdays));
   }, []);
 
   function move(unitId: string, col: ColumnId) {

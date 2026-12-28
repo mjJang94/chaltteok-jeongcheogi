@@ -22,7 +22,7 @@ export default function ExamDayPopup() {
     if (!found) return;
     if (now.getHours() < 13) return;
     if (localStorage.getItem(`exam-popup-${key}`)) return;
-    setLabel(found);
+    requestAnimationFrame(() => setLabel(found));
   }, []);
 
   if (!label) return null;

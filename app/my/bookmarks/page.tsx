@@ -13,9 +13,10 @@ export default function BookmarksPage() {
 
   useEffect(() => {
     try {
-      setIds(JSON.parse(localStorage.getItem("bookmarks") ?? "[]"));
+      const saved = JSON.parse(localStorage.getItem("bookmarks") ?? "[]");
+      requestAnimationFrame(() => setIds(saved));
     } catch {
-      setIds([]);
+      requestAnimationFrame(() => setIds([]));
     }
   }, []);
 

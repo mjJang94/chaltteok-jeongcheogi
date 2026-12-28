@@ -64,9 +64,9 @@ async function Stats() {
     .groupBy(sql`1`);
 
   const byDate = new Map(dayRows.map((r) => [r.date, r]));
-  const todayKey = new Date(Date.now() + 9 * 3600 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  const todayKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+  }).format(new Date());
   const firstKey =
     dayRows.length > 0
       ? dayRows.map((r) => r.date).sort()[0]

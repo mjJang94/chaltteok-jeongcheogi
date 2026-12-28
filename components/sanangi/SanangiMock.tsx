@@ -28,7 +28,7 @@ export default function SanangiMock({
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setPicked(JSON.parse(saved));
+      if (saved) { const parsed = JSON.parse(saved); requestAnimationFrame(() => setPicked(parsed)); }
     } catch {
       // 저장값이 깨졌으면 무시하고 새로 시작
     }

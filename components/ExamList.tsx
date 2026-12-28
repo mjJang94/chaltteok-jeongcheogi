@@ -77,12 +77,15 @@ export default function ExamList({
       const raw = localStorage.getItem(progressKey);
       if (raw) {
         const saved = JSON.parse(raw);
-        setPicked(saved.picked ?? {});
-        setWritten(saved.written ?? {});
-        setInputs(saved.inputs ?? {});
-        if (saved.writeMode) setWriteMode(true);
+        requestAnimationFrame(() => {
+          setPicked(saved.picked ?? {});
+          setWritten(saved.written ?? {});
+          setInputs(saved.inputs ?? {});
+          if (saved.writeMode) setWriteMode(true);
+        });
       }
-      setBookmarks(JSON.parse(localStorage.getItem("bookmarks") ?? "[]"));
+      const savedBookmarks = JSON.parse(localStorage.getItem("bookmarks") ?? "[]");
+      requestAnimationFrame(() => setBookmarks(savedBookmarks));
     } catch {}
     restored.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -294,7 +297,6 @@ export default function ExamList({
     })).filter((g) => g.items.length > 0);
   }, [order, groupBySubject]);
 
-  let numbering = 0;
 
   return (
     <div>
@@ -392,7 +394,7 @@ export default function ExamList({
         </p>
       )}
 
-      {groups.map((g) => (
+      {groups.map((g, gi) => (
         <div key={g.subject?.id ?? "all"} className="mb-8">
           {g.subject && (
             <h2 className="mb-4 text-xl font-extrabold tracking-tight">
@@ -403,9 +405,11 @@ export default function ExamList({
             </h2>
           )}
           <div className="grid gap-4">
-            {g.items.map((q) => {
-              numbering += 1;
-              const num = numbering;
+            {g.items.map((q, qi) => {
+              const num =
+                groups.slice(0, gi).reduce((sum, x) => sum + x.items.length, 0) +
+                qi +
+                1;
               const my = picked[q.id];
               const myWritten = written[q.id];
               const isAnswered = my !== undefined || myWritten !== undefined;

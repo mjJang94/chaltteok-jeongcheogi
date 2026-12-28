@@ -20,11 +20,10 @@ export default function ContinueCard() {
       const summaries = JSON.parse(
         localStorage.getItem("exam-progress-summary") ?? "{}"
       ) as Record<string, Summary>;
-      setItems(
-        Object.values(summaries)
-          .sort((a, b) => b.updatedAt - a.updatedAt)
-          .slice(0, 3)
-      );
+      const next = Object.values(summaries)
+        .sort((a, b) => b.updatedAt - a.updatedAt)
+        .slice(0, 3);
+      requestAnimationFrame(() => setItems(next));
     } catch {}
   }, []);
 

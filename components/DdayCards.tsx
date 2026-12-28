@@ -7,10 +7,11 @@ export default function DdayCards() {
   const [values, setValues] = useState<{ written: number; practical: number } | null>(null);
 
   useEffect(() => {
-    setValues({
+    const next = {
       written: dday(EXAM.writtenStart),
       practical: dday(EXAM.practical),
-    });
+    };
+    requestAnimationFrame(() => setValues(next));
   }, []);
 
   return (

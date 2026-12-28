@@ -22,7 +22,7 @@ export function applyTheme(theme: Theme) {
 function useTheme(): [Theme, (t: Theme) => void] {
   const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => {
-    setTheme(currentTheme());
+    requestAnimationFrame(() => setTheme(currentTheme()));
     const onChange = (e: Event) =>
       setTheme((e as CustomEvent<Theme>).detail);
     window.addEventListener("chaltteok-theme", onChange);

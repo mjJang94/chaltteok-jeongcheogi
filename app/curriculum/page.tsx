@@ -21,7 +21,8 @@ export default function CurriculumPage() {
 
   useEffect(() => {
     try {
-      setDone(JSON.parse(localStorage.getItem("curriculum-done") ?? "{}"));
+      const saved = JSON.parse(localStorage.getItem("curriculum-done") ?? "{}");
+      requestAnimationFrame(() => setDone(saved));
     } catch {}
   }, []);
 

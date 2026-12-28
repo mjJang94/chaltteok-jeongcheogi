@@ -56,7 +56,8 @@ export default function FlashcardsPage() {
 
   useEffect(() => {
     try {
-      setKnown(JSON.parse(localStorage.getItem("flash-known") ?? "[]"));
+      const saved = JSON.parse(localStorage.getItem("flash-known") ?? "[]");
+      requestAnimationFrame(() => setKnown(saved));
     } catch {}
   }, []);
 
