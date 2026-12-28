@@ -130,7 +130,7 @@ export default function PricingPage() {
         {TIERS.map((t) => (
           <div
             key={t.name}
-            className={`rounded-3xl border p-6 ${
+            className={`flex h-full flex-col rounded-3xl border p-6 ${
               t.highlight
                 ? "border-gold bg-gradient-to-br from-goldsoft to-card"
                 : "border-line bg-card"
@@ -144,7 +144,7 @@ export default function PricingPage() {
               {t.priceNote}
             </span>
             <span className="mt-1 block text-sm text-muted">{t.desc}</span>
-            <ul className="mt-5 space-y-2 text-[14.5px]">
+            <ul className="mb-6 mt-5 space-y-2 text-[14.5px]">
               {t.features.map((f) => (
                 <li key={f} className="flex gap-2">
                   <span className="text-gold">✓</span>
@@ -154,7 +154,7 @@ export default function PricingPage() {
             </ul>
             <button
               disabled
-              className="mt-6 w-full cursor-not-allowed rounded-2xl border-[1.5px] border-line py-3.5 font-extrabold text-faint"
+              className="mt-auto w-full cursor-not-allowed rounded-2xl border-[1.5px] border-line py-3.5 font-extrabold text-faint"
             >
               정식 오픈 준비 중
             </button>
