@@ -117,6 +117,7 @@ export default function CbtPage() {
         <ExamList
           key={`${subject}-${round}`}
           questions={set}
+          subjectBreakdown
           setLabel="필기 CBT"
         />
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { recordAttempt } from "@/lib/pendingAttempts";
+import Link from "next/link";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Question } from "@/lib/questions";
@@ -11,6 +12,10 @@ import ExplanationImage from "./ExplanationImage";
 import QuestionTables from "./QuestionTables";
 import ExplanationText from "./ExplanationText";
 import TierBadge from "./TierBadge";
+import RelatedConcepts from "./RelatedConcepts";
+import QuizSettingsBar from "./QuizSettingsBar";
+import { useQuizSettings } from "@/lib/quizSettings";
+import { relatedConcepts } from "@/lib/conceptMatch";
 import Mochi from "./Mochi";
 import { withFingerprint } from "@/lib/fingerprint";
 
@@ -37,6 +42,8 @@ export default function ExamList({
   const [writeMode, setWriteMode] = useState(false);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [written, setWritten] = useState<Record<string, boolean>>({});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [settings] = useQuizSettings();
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [timeUp, setTimeUp] = useState(false);
@@ -81,6 +88,7 @@ export default function ExamList({
           setPicked(saved.picked ?? {});
           setWritten(saved.written ?? {});
           setInputs(saved.inputs ?? {});
+          setRevealed(saved.revealed ?? {});
           if (saved.writeMode) setWriteMode(true);
         });
       }
@@ -97,6 +105,7 @@ export default function ExamList({
     const answeredCount = new Set([
       ...Object.keys(picked),
       ...Object.keys(written),
+      ...Object.keys(revealed),
     ]).size;
     try {
       if (answeredCount === 0) {
@@ -104,7 +113,7 @@ export default function ExamList({
       } else {
         localStorage.setItem(
           progressKey,
-          JSON.stringify({ picked, written, inputs, writeMode })
+          JSON.stringify({ picked, written, inputs, writeMode, revealed })
         );
       }
       const summaries = JSON.parse(
@@ -123,7 +132,7 @@ export default function ExamList({
       }
       localStorage.setItem("exam-progress-summary", JSON.stringify(summaries));
     } catch {}
-  }, [picked, written, inputs, writeMode, progressKey, questions.length, setLabel]);
+  }, [picked, written, inputs, writeMode, revealed, progressKey, questions.length, setLabel]);
 
   // 실전 타이머
   useEffect(() => {
@@ -150,6 +159,7 @@ export default function ExamList({
   const answeredIds = new Set([
     ...Object.keys(picked),
     ...Object.keys(written),
+    ...Object.keys(revealed),
   ]);
   const answered = answeredIds.size;
   const correct = order.filter(
@@ -163,6 +173,7 @@ export default function ExamList({
     setPicked({});
     setWritten({});
     setInputs({});
+    setRevealed({});
     setRemaining(null);
     setTimeUp(false);
   }
@@ -179,7 +190,7 @@ export default function ExamList({
   }
 
   function pick(q: Question, idx: number) {
-    if (timeUp || picked[q.id] !== undefined || written[q.id] !== undefined)
+    if (timeUp || picked[q.id] !== undefined || written[q.id] !== undefined || revealed[q.id])
       return;
     setPicked((prev) => ({ ...prev, [q.id]: idx }));
     recordAttempt({ questionId: q.id, picked: idx });
@@ -187,11 +198,21 @@ export default function ExamList({
 
   function submitWritten(q: Question) {
     const input = inputs[q.id] ?? "";
-    if (timeUp || !input.trim() || written[q.id] !== undefined) return;
+    if (timeUp || !input.trim() || written[q.id] !== undefined || revealed[q.id]) return;
     setWritten((prev) => ({ ...prev, [q.id]: gradeWritten(q, input) }));
     recordAttempt({ questionId: q.id, answerText: input });
   }
 
+  // 정답 먼저 보기: 풀이 기록에는 남기지 않고 해설만 연다.
+  function reveal(q: Question) {
+    if (revealed[q.id] || picked[q.id] !== undefined || written[q.id] !== undefined) return;
+    if (
+      settings.confirmReveal &&
+      !window.confirm("정답과 해설을 먼저 볼까요? 이 문제는 맞힌 것으로 세지 않아요.")
+    )
+      return;
+    setRevealed((prev) => ({ ...prev, [q.id]: true }));
+  }
 
   const [shared, setShared] = useState(false);
 
@@ -298,8 +319,71 @@ export default function ExamList({
   }, [order, groupBySubject]);
 
 
+  // 다음 한 걸음: 가장 약한 단원을 찾아 그 단원 문제와 관련 개념으로 바로 연결한다.
+  const unitStats = useMemo(() => {
+    const map = new Map<string, { unit: string; kind: string; total: number; correct: number; firstWrong?: Question }>();
+    for (const q of order) {
+      const answeredQ = picked[q.id] !== undefined || written[q.id] !== undefined || revealed[q.id];
+      if (!answeredQ) continue;
+      const key = `${q.kind}:${q.unit}`;
+      const row = map.get(key) ?? { unit: q.unit, kind: q.kind, total: 0, correct: 0 };
+      row.total += 1;
+      if (picked[q.id] === q.answer || written[q.id] === true) row.correct += 1;
+      else if (!row.firstWrong) row.firstWrong = q;
+      map.set(key, row);
+    }
+    return [...map.values()].sort(
+      (a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total
+    );
+  }, [order, picked, written, revealed]);
+  const weakest = unitStats.find((u) => u.correct < u.total);
+  const weakestConcept = weakest?.firstWrong
+    ? relatedConcepts(weakest.firstWrong, 1)[0]
+    : undefined;
+
+  const nextStep = weakest ? (
+    <div className="mx-auto mt-5 max-w-md rounded-2xl bg-card px-5 py-4 text-left">
+      <p className="text-xs font-extrabold text-gold">다음 한 걸음</p>
+      <p className="mt-1 font-bold">
+        {weakest.unit} 단원이 가장 약해요 ({weakest.total}문제 중 {weakest.correct}문제 정답)
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link
+          href={`/unit?unit=${encodeURIComponent(weakest.unit)}&kind=${weakest.kind}`}
+          className="rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
+        >
+          {weakest.unit} 문제 더 풀기
+        </Link>
+        {weakestConcept && (
+          <Link
+            href={`/theory/concept/${weakestConcept.slug}`}
+            className="rounded-full bg-goldsoft px-4 py-2 text-sm font-extrabold text-gold hover:opacity-80"
+          >
+            {weakestConcept.title} 개념 정리
+          </Link>
+        )}
+      </div>
+    </div>
+  ) : answered > 0 ? (
+    <div className="mx-auto mt-5 max-w-md rounded-2xl bg-card px-5 py-4 text-left">
+      <p className="text-xs font-extrabold text-gold">다음 한 걸음</p>
+      <p className="mt-1 font-bold">전부 맞혔어요. 한 단계 어려운 세트로 가볼까요?</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link
+          href={order[0]?.kind === "practical" ? "/past" : "/mock/final"}
+          className="rounded-full bg-gold px-4 py-2 text-sm font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
+        >
+          {order[0]?.kind === "practical" ? "실기 기출 응용 풀기" : "파이널 모의고사 풀기"}
+        </Link>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <div>
+      <div className="mb-3">
+        <QuizSettingsBar />
+      </div>
       {/* 상단 고정 채점 바 */}
       <div className="sticky top-16 z-10 mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg2/95 px-4 py-3 backdrop-blur sm:gap-3 sm:px-5 sm:py-3.5 md:top-4">
         <b className="text-[15px]">
@@ -412,7 +496,8 @@ export default function ExamList({
                 1;
               const my = picked[q.id];
               const myWritten = written[q.id];
-              const isAnswered = my !== undefined || myWritten !== undefined;
+              const isRevealed = !!revealed[q.id] && my === undefined && myWritten === undefined;
+              const isAnswered = my !== undefined || myWritten !== undefined || isRevealed;
               const isCorrect =
                 my === q.answer || myWritten === true;
               const writable = writeMode && isWritable(q);
@@ -441,6 +526,7 @@ export default function ExamList({
                     <span className="rounded-full bg-bg2 px-2.5 py-1 text-xs font-bold text-muted">
                       {q.unit}
                     </span>
+                    {!settings.hideDifficulty && (
                     <span
                       className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
                         q.difficulty === "쉬움"
@@ -452,6 +538,7 @@ export default function ExamList({
                     >
                       난이도 {q.difficulty}
                     </span>
+                    )}
                     {q.frequency === "자주 나와요" && (
                       <span className="rounded-full bg-coral/15 px-2.5 py-1 text-xs font-extrabold text-coral">
                         자주 출제
@@ -476,11 +563,11 @@ export default function ExamList({
                     </button>
                     {isAnswered && (
                       <span className="animate-pop flex items-center gap-1.5">
-                        <Mochi size={30} mood={isCorrect ? "happy" : "sad"} />
+                        <Mochi size={30} mood={isRevealed ? "default" : isCorrect ? "happy" : "sad"} />
                         <span
-                          className={`text-sm font-extrabold ${isCorrect ? "text-leaf" : "text-coral"}`}
+                          className={`text-sm font-extrabold ${isRevealed ? "text-muted" : isCorrect ? "text-leaf" : "text-coral"}`}
                         >
-                          {isCorrect ? "정답" : "오답"}
+                          {isRevealed ? "정답 확인" : isCorrect ? "정답" : "오답"}
                         </span>
                       </span>
                     )}
@@ -528,7 +615,7 @@ export default function ExamList({
                           채점
                         </button>
                       </div>
-                      {myWritten !== undefined && !isCorrect && (
+                      {(isRevealed || (myWritten !== undefined && !isCorrect)) && (
                         <p className="mt-2.5 text-sm font-bold text-coral">
                           정답은 {q.options[q.answer]} 이에요
                         </p>
@@ -545,7 +632,7 @@ export default function ExamList({
                         {q.options.map((opt, idx) => {
                           let cls =
                             "border-line bg-bg2 hover:border-gold text-ink";
-                          if (my !== undefined) {
+                          if (my !== undefined || isRevealed) {
                             if (idx === q.answer)
                               cls = "border-leaf bg-leaf/10 text-ink";
                             else if (idx === my)
@@ -570,6 +657,14 @@ export default function ExamList({
                     </>
                   )}
 
+                  {!isAnswered && !timeUp && (
+                    <button
+                      onClick={() => reveal(q)}
+                      className="mt-3 cursor-pointer text-[13px] font-bold text-faint underline-offset-2 hover:text-muted hover:underline"
+                    >
+                      정답 먼저 보기
+                    </button>
+                  )}
                   {isAnswered && (
                     <div className="animate-fade-up mt-4 rounded-2xl bg-bg2 p-4 text-sm leading-relaxed text-muted">
                       <b className="text-gold">해설</b>
@@ -577,6 +672,7 @@ export default function ExamList({
                       {q.explanationImage && (
                         <ExplanationImage image={q.explanationImage} />
                       )}
+                      <RelatedConcepts question={q} />
                       <ReportButton questionId={q.id} />
                     </div>
                   )}
@@ -599,6 +695,7 @@ export default function ExamList({
           <p className="mt-2 text-muted">
             {order.length}문제 중 {answered}문제 풀고 {correct}문제 정답
           </p>
+          {nextStep}
           <button
             onClick={reset}
             className="mt-5 cursor-pointer rounded-2xl bg-gold px-6 py-3 font-extrabold text-[#ffffff] hover:bg-[#5b9bff]"
@@ -621,6 +718,28 @@ export default function ExamList({
             {order.length}문제 중 {correct}문제 정답
             {score >= 60 ? " · 합격선 통과!" : " · 60점까지 조금만 더!"}
           </p>
+          {subjectBreakdown &&
+            (() => {
+              const failed = SUBJECTS.filter((sub) => sub.kind === "written").some(
+                (sub) => {
+                  const items = order.filter((q) => q.subjectId === sub.id);
+                  if (items.length === 0) return false;
+                  const got = items.filter(
+                    (q) => picked[q.id] === q.answer || written[q.id] === true
+                  ).length;
+                  return Math.round((got / items.length) * 100) < 40;
+                }
+              );
+              return (
+                <p className={`mt-1 text-sm font-extrabold ${score >= 60 && !failed ? "text-leaf" : "text-coral"}`}>
+                  {score >= 60 && !failed
+                    ? "합격 판정: 평균과 과목별 기준을 모두 넘었어요"
+                    : failed
+                      ? "불합격 판정: 40점 미만 과목이 있어 과락이에요"
+                      : "불합격 판정: 평균 60점에 못 미쳤어요"}
+                </p>
+              );
+            })()}
           {subjectBreakdown && (
             <div className="mx-auto mt-5 grid max-w-md gap-2 text-left">
               {SUBJECTS.filter((sub) => sub.kind === "written").map((sub) => {
@@ -631,16 +750,31 @@ export default function ExamList({
                 ).length;
                 const subScore = Math.round((got / items.length) * 100);
                 return (
-                  <div
-                    key={sub.id}
-                    className="flex items-center justify-between rounded-2xl bg-card px-4 py-3"
-                  >
-                    <span className="font-bold">
-                      {sub.no} {sub.name}
-                    </span>
-                    <b className={subScore < 40 ? "text-coral" : "text-leaf"}>
-                      {subScore}점{subScore < 40 ? " 과락" : ""}
-                    </b>
+                  <div key={sub.id} className="rounded-2xl bg-card px-4 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold">
+                        {sub.no} {sub.name}
+                        <span className="ml-2 text-xs font-bold text-faint">
+                          {items.length}문제 중 {got}문제 정답
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5">
+                        {subScore < 40 && (
+                          <span className="rounded-full bg-coral/15 px-2 py-0.5 text-xs font-extrabold text-coral">
+                            과락
+                          </span>
+                        )}
+                        <b className={subScore < 40 ? "text-coral" : "text-leaf"}>
+                          {subScore}점
+                        </b>
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-bg2">
+                      <div
+                        className={`h-full rounded-full ${subScore < 40 ? "bg-coral" : "bg-leaf"}`}
+                        style={{ width: `${subScore}%` }}
+                      />
+                    </div>
                   </div>
                 );
               })}
@@ -649,6 +783,7 @@ export default function ExamList({
               </p>
             </div>
           )}
+          {nextStep}
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <button
               onClick={shareResult}

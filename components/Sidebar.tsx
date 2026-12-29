@@ -73,6 +73,7 @@ const MENU2 = [
   { href: "/curriculum", label: "실기 공부 커리큘럼", icon: ICONS.calendar },
   { href: "/search", label: "문제 검색", icon: ICONS.search },
   { href: "/weak", label: "약점 맞춤", icon: ICONS.target },
+  { href: "/hardest", label: "오답률 TOP", icon: ICONS.chart },
   { href: "/review", label: "망각곡선 복습", icon: ICONS.repeat },
   { href: "/flashcards", label: "실기 플래시카드", icon: ICONS.layers },
   { href: "/my", label: "내 기록", icon: ICONS.chart },

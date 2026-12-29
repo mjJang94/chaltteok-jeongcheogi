@@ -6,6 +6,9 @@ import ReportButton from "./ReportButton";
 import ExplanationImage from "./ExplanationImage";
 import QuestionTables from "./QuestionTables";
 import ExplanationText from "./ExplanationText";
+import RelatedConcepts from "./RelatedConcepts";
+import QuizSettingsBar from "./QuizSettingsBar";
+import { useQuizSettings } from "@/lib/quizSettings";
 import { withFingerprint } from "@/lib/fingerprint";
 
 import { useState } from "react";
@@ -19,18 +22,34 @@ export default function Quiz({ questions }: { questions: Question[] }) {
   const [picked, setPicked] = useState<number[]>(
     () => new Array(questions.length).fill(-1)
   );
+  const [revealed, setRevealed] = useState<boolean[]>(
+    () => new Array(questions.length).fill(false)
+  );
+  const [settings] = useQuizSettings();
   const item = questions[cur];
   const subject = SUBJECTS.find((s) => s.id === item.subjectId);
   const done = picked.filter((p) => p !== -1).length;
   const right = picked.filter((p, i) => p === questions[i].answer).length;
 
   function pick(i: number) {
-    if (picked[cur] !== -1) return;
+    if (picked[cur] !== -1 || revealed[cur]) return;
     const next = [...picked];
     next[cur] = i;
     setPicked(next);
     // 로그인 상태면 서버에 풀이 기록 저장 (오답노트·약점 분석용)
     recordAttempt({ questionId: item.id, picked: i });
+  }
+
+  function reveal() {
+    if (picked[cur] !== -1 || revealed[cur]) return;
+    if (
+      settings.confirmReveal &&
+      !window.confirm("정답과 해설을 먼저 볼까요? 이 문제는 맞힌 것으로 세지 않아요.")
+    )
+      return;
+    const next = [...revealed];
+    next[cur] = true;
+    setRevealed(next);
   }
 
   function move(d: number) {
@@ -40,12 +59,16 @@ export default function Quiz({ questions }: { questions: Question[] }) {
 
   return (
     <div className="min-w-0 rounded-3xl border border-line bg-card p-4 sm:p-7">
+      <div className="mb-4">
+        <QuizSettingsBar />
+      </div>
       <div className="mb-4 flex flex-wrap gap-2">
         <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-bold text-gold">
           {item.kind === "written" ? "필기" : "실기"} · {subject?.name} · {item.unit}
         </span>
         <span className="rounded-full bg-card2 px-3 py-1 text-xs font-bold text-muted">
-          {item.frequency} · 난이도 {item.difficulty}
+          {item.frequency}
+          {!settings.hideDifficulty && ` · 난이도 ${item.difficulty}`}
         </span>
         {item.verified && (
           <span className="rounded-full bg-leaf/15 px-3 py-1 text-xs font-bold text-leaf">
@@ -69,7 +92,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         {item.options.map((opt, i) => {
           let cls =
             "rounded-2xl border-[1.5px] border-line bg-bg2 px-4 py-3.5 text-left text-[15.5px] transition hover:border-gold";
-          if (picked[cur] !== -1) {
+          if (picked[cur] !== -1 || revealed[cur]) {
             if (i === item.answer)
               cls += " border-leaf bg-leaf/10 font-bold hover:border-leaf";
             else if (i === picked[cur])
@@ -79,7 +102,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
             <button
               key={i}
               className={cls}
-              disabled={picked[cur] !== -1}
+              disabled={picked[cur] !== -1 || revealed[cur]}
               onClick={() => pick(i)}
             >
               {MARKS[i]} {opt}
@@ -88,17 +111,28 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         })}
       </div>
 
-      {picked[cur] !== -1 && (
+      {picked[cur] === -1 && !revealed[cur] && (
+        <button
+          onClick={reveal}
+          className="mt-3 cursor-pointer text-[13px] font-bold text-faint underline-offset-2 hover:text-muted hover:underline"
+        >
+          정답 먼저 보기
+        </button>
+      )}
+      {(picked[cur] !== -1 || revealed[cur]) && (
         <div className="mt-4 rounded-2xl border border-line bg-bg2 p-4 text-[14.5px] text-ink">
           <b className="text-gold">
-            {picked[cur] === item.answer
-              ? "정답이에요! 합격에 찰싹 붙었어요."
-              : `아쉬워요. 정답은 ${MARKS[item.answer]}번이에요.`}
+            {revealed[cur] && picked[cur] === -1
+              ? `정답은 ${MARKS[item.answer]}번이에요. 해설을 읽고 다음 문제로 가세요.`
+              : picked[cur] === item.answer
+                ? "정답이에요! 합격에 찰싹 붙었어요."
+                : `아쉬워요. 정답은 ${MARKS[item.answer]}번이에요.`}
           </b>
           <ExplanationText text={withFingerprint(item.explanation, item.id)} />
           {item.explanationImage && (
             <ExplanationImage image={item.explanationImage} />
           )}
+          <RelatedConcepts question={item} />
           <ReportButton questionId={item.id} />
         </div>
       )}

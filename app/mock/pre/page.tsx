@@ -23,6 +23,7 @@ export default function PreMockPage() {
         key={examType}
         questions={set}
         groupBySubject
+        subjectBreakdown
         timeLimitSec={examType === "sangi" ? 1320 : 1800}
         setLabel="사전 모의고사"
       />
