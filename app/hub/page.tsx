@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Mochi from "@/components/Mochi";
+import { GATING_ENABLED } from "@/lib/gating";
 import { EXAMS } from "@/lib/exams/registry";
 import { QUESTIONS } from "@/lib/questions";
 import {
@@ -46,7 +47,7 @@ export default function HubPage() {
           이용권은 종목별로 따로 관리돼요.
         </p>
         <span className="mt-4 inline-block rounded-full bg-goldsoft px-3 py-1.5 text-xs font-bold text-gold sm:text-[13px]">
-          체험기간 무료 공개 중
+          {GATING_ENABLED ? "무료로 시작할 수 있어요" : "체험기간 무료 공개 중"}
         </span>
       </div>
 

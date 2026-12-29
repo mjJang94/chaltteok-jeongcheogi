@@ -1,9 +1,10 @@
 // 무료 경계 게이팅 설정.
 //
-// 기본값은 꺼짐(체험기간: 전부 공개)이다. 상용화 시점에 Vercel 환경변수
-// NEXT_PUBLIC_GATING_ENABLED=1 을 설정하고 재배포하면 아래 경계가 켜진다.
-// 결제 수단이 붙기 전에는 절대 켜지 않는다. 끄려면 변수를 지우거나 0으로
-// 바꾸고 재배포하면 즉시 체험 상태로 돌아간다.
+// 기본값은 켜짐이다(2026-12-29 결정). 결제 수단이 없어도 일반 사용자는
+// Free 경계로 사용할 수 있고, 유료 티어는 결제 연동 전까지 어드민 수동
+// 부여로만 열린다. 시장 소개는 결제 후라 지금 켜져 있어도 유입 영향이 없다.
+// 끄려면 Vercel 환경변수 NEXT_PUBLIC_GATING_ENABLED=0 으로 바꾸고 재배포하면
+// 전부 공개(체험) 상태로 돌아간다.
 //
 // 경계 설계 (2026-12-29 결정): 감자 방식(콘텐츠 일부 공개 + 도구 잠금)과
 // 문어 방식(일일 풀이 한도)을 둘 다 적용한다. 요금제 표(app/pricing)와
@@ -25,7 +26,7 @@ export const TIER_LABEL: Record<Tier, string> = {
 
 /** 게이팅 활성화 여부. 빌드 시점에 인라인되므로 변경 후 재배포가 필요하다. */
 export const GATING_ENABLED =
-  process.env.NEXT_PUBLIC_GATING_ENABLED === "1";
+  process.env.NEXT_PUBLIC_GATING_ENABLED !== "0";
 
 /** Free 한도 수치. 요금제 표와 일치시킬 것. */
 export const FREE_LIMITS = {
@@ -55,7 +56,7 @@ export type GatedFeature = keyof typeof FEATURE_TIER;
 
 /**
  * 현재 티어로 기능을 쓸 수 있는지 판정한다.
- * 게이팅이 꺼져 있으면(체험기간) 항상 true다.
+ * 게이팅이 꺼져 있으면(전부 공개 상태) 항상 true다.
  */
 export function canUse(tier: Tier, feature: GatedFeature): boolean {
   if (!GATING_ENABLED) return true;

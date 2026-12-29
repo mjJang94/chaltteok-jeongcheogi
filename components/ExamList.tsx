@@ -446,7 +446,7 @@ export default function ExamList({
           >
             실전 타이머 시작 ({Math.round(timeLimitSec / 60)}분)
             <span className="ml-1.5 rounded-full bg-goldsoft px-2 py-0.5 text-[11px] font-extrabold text-gold">
-              체험기간 무료 · Starter부터
+              Starter부터
             </span>
           </button>
         )}

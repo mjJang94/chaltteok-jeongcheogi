@@ -182,3 +182,27 @@ export async function deleteReport(formData: FormData) {
   revalidatePath("/admin");
   backToAdmin(formData, "report-done", "reports");
 }
+
+// 어드민 자기 계정 티어 전환. 각 티어 화면을 테스트하기 위한 것으로,
+// 쿠키에 저장되고 어드민 계정일 때만 적용된다(lib/entitlement.ts).
+// value: bypass(우회, 쿠키 삭제) | free | starter | premium
+export async function setAdminTierOverride(formData: FormData) {
+  const admin = await getAdminUser();
+  if (!admin) redirect("/admin");
+  const value = String(formData.get("tier") ?? "");
+  const { cookies } = await import("next/headers");
+  const { ADMIN_TIER_COOKIE } = await import("@/lib/entitlement");
+  const store = await cookies();
+  if (value === "free" || value === "starter" || value === "premium") {
+    store.set(ADMIN_TIER_COOKIE, value, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  } else {
+    store.delete(ADMIN_TIER_COOKIE);
+  }
+  revalidatePath("/admin");
+  backToAdmin(formData, "tier-ok", "my-tier");
+}

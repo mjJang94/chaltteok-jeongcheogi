@@ -9,8 +9,11 @@ import { attempts } from "@/lib/db/schema";
 import Mochi from "@/components/Mochi";
 import StatsChart, { type DayStat } from "@/components/StatsChart";
 import MochiLoading from "@/components/MochiLoading";
+import { getTier } from "@/lib/entitlement";
+import { GATING_ENABLED, TIER_LABEL } from "@/lib/gating";
 
 async function Stats() {
+  const { tier, isAdmin, adminOverride } = await getTier();
   const { userId } = await auth();
   if (!userId || !db) {
     return (
@@ -111,7 +114,13 @@ async function Stats() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <b className="text-lg">내 이용권</b>
           <span className="rounded-full bg-goldsoft px-3 py-1 text-xs font-extrabold text-gold">
-            체험기간 무료 이용 중
+            {isAdmin
+              ? adminOverride
+                ? `관리자 · ${TIER_LABEL[adminOverride]} 테스트 중`
+                : "관리자 · 제한 우회 중"
+              : GATING_ENABLED
+                ? `${TIER_LABEL[tier]} 이용 중`
+                : "체험기간 무료 이용 중"}
           </span>
         </div>
         <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
@@ -121,7 +130,11 @@ async function Stats() {
           </div>
           <div>
             <span className="block text-muted">이용권 만료일</span>
-            <b>정식 오픈 후 표시돼요</b>
+            <b>
+              {tier === "free" && GATING_ENABLED
+                ? "패스 구매 후 표시돼요"
+                : "정식 오픈 후 표시돼요"}
+            </b>
           </div>
           <div>
             <span className="block text-muted">이용 방식</span>

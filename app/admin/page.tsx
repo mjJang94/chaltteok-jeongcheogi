@@ -10,7 +10,14 @@ import { attempts, entitlements, reports } from "@/lib/db/schema";
 import { ALL_QUESTIONS } from "@/lib/questions";
 import { SANANGI_QUESTIONS } from "@/lib/sanangi/data";
 import MochiLoading from "@/components/MochiLoading";
-import { deleteReport, grantEntitlement, revokeEntitlement } from "./actions";
+import {
+  deleteReport,
+  grantEntitlement,
+  revokeEntitlement,
+  setAdminTierOverride,
+} from "./actions";
+import { getTier } from "@/lib/entitlement";
+import { TIER_LABEL } from "@/lib/gating";
 import ConfirmButton from "./ConfirmButton";
 
 export const metadata = {
@@ -54,6 +61,9 @@ const RESULT_MESSAGE: Record<string, { text: string; error?: boolean }> = {
     error: true,
   },
   "revoke-ok": { text: "이용권을 회수했어요." },
+  "tier-ok": {
+    text: "내 계정 요금제를 바꿨어요. 사이트 화면에서 바로 확인할 수 있어요.",
+  },
   "report-done": { text: "오류 신고를 처리 완료로 지웠어요." },
   "report-invalid": { text: "처리하지 못했어요. 새로고침 후 다시 시도해주세요.", error: true },
   "report-nodb": {
@@ -567,6 +577,8 @@ async function AdminContent({
     entitlementTotalPages
   );
 
+  const myTier = await getTier();
+
   const cards: [string, string][] = [
     ["전체 풀이", `${totalAttempts.toLocaleString()}개`],
     ["전체 정답률", rate === null ? "아직 없어요" : `${rate}%`],
@@ -594,6 +606,50 @@ async function AdminContent({
         {admin.email} 계정으로 보고 있어요.
         {!db && " 기록 저장소가 아직 연결되지 않아 숫자는 비어 있어요."}
       </p>
+
+      <Section title="내 계정 요금제" id="my-tier">
+        {params.msg === "tier-ok" && <ResultBanner msg={params.msg} />}
+        <p className="mb-3 text-sm text-muted">
+          어드민 계정은 요금제 제한을 우회해요. 아래에서 티어를 바꾸면 그
+          티어 화면을 그대로 테스트할 수 있고, 우회로 돌리면 다시 전부
+          열려요. 지금 적용 중:{" "}
+          <b className="text-ink">
+            {myTier.adminOverride
+              ? `${TIER_LABEL[myTier.adminOverride]} (테스트 중)`
+              : "우회 (전부 열림)"}
+          </b>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ["bypass", "우회 (전부 열림)"],
+              ["free", "Free로 보기"],
+              ["starter", "Starter로 보기"],
+              ["premium", "Premium으로 보기"],
+            ] as const
+          ).map(([value, label]) => {
+            const active =
+              value === "bypass"
+                ? myTier.adminOverride === null
+                : myTier.adminOverride === value;
+            return (
+              <form key={value} action={setAdminTierOverride}>
+                <input type="hidden" name="back" value={back} />
+                <input type="hidden" name="tier" value={value} />
+                <button
+                  className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
+                    active
+                      ? "bg-ink text-bg"
+                      : "bg-card text-muted hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </button>
+              </form>
+            );
+          })}
+        </div>
+      </Section>
 
       <div className="mt-6 grid grid-cols-2 gap-3.5 lg:grid-cols-5">
         {cards.map(([label, value]) => (

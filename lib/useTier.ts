@@ -29,7 +29,7 @@ function load(): Promise<Omit<TierState, "loaded">> {
 /**
  * 클라이언트 요금제 판정 훅.
  * 게이팅이 꺼져 있으면 네트워크 요청 없이 즉시 전부 열린 상태로 답한다.
- * 켜져 있으면 /api/entitlement를 한 번만 불러 캐시한다.
+ * 켜져 있으면(기본값) /api/entitlement를 한 번만 불러 캐시한다.
  * loaded가 false인 동안에는 잠금 화면을 그리지 말 것(깜빡임 방지).
  */
 export function useTier(): TierState {
