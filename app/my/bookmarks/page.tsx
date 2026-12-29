@@ -7,8 +7,12 @@ import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
 import EmptyState from "@/components/EmptyState";
 import TierBadge from "@/components/TierBadge";
+import GateNotice from "@/components/GateNotice";
+import { useTier } from "@/lib/useTier";
+import { canUse, FREE_LIMITS } from "@/lib/gating";
 
 export default function BookmarksPage() {
+  const { tier, loaded } = useTier();
   const [ids, setIds] = useState<string[] | null>(null);
 
   useEffect(() => {
@@ -20,7 +24,12 @@ export default function BookmarksPage() {
     }
   }, []);
 
-  const questions = QUESTIONS.filter((q) => ids?.includes(q.id));
+  const allQuestions = QUESTIONS.filter((q) => ids?.includes(q.id));
+  // 게이팅 켜짐 + Free: 최근 저장한 10개까지만 보여준다 (요금제 표와 동일).
+  const limited = loaded && !canUse(tier, "bookmarksFull");
+  const questions = limited
+    ? allQuestions.slice(-FREE_LIMITS.recentItems)
+    : allQuestions;
 
   return (
     <section className="py-10">
@@ -40,7 +49,18 @@ export default function BookmarksPage() {
           desc="문제를 풀다가 헷갈리면 북마크 버튼을 눌러보세요."
         />
       ) : (
-        <ExamList questions={questions} allowWriteMode setLabel="북마크" />
+        <>
+          {limited && allQuestions.length > questions.length && (
+            <div className="mb-6">
+              <GateNotice
+                requiredTier="starter"
+                title={`북마크 전체 ${allQuestions.length}개`}
+                desc={`Free에서는 최근 ${FREE_LIMITS.recentItems}개까지 보여줘요. Starter부터 북마크 전체를 모아 다시 풀 수 있어요.`}
+              />
+            </div>
+          )}
+          <ExamList questions={questions} allowWriteMode setLabel="북마크" />
+        </>
       )}
     </section>
   );

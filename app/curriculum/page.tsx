@@ -5,10 +5,14 @@ import TierBadge from "@/components/TierBadge";
 import UnitRoadmap from "@/components/UnitRoadmap";
 import Link from "next/link";
 import { EXAM_ROUNDS, buildPlan, type PlanDay } from "@/lib/studyPlan";
+import GateNotice from "@/components/GateNotice";
+import { useTier } from "@/lib/useTier";
+import { canUse } from "@/lib/gating";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 export default function CurriculumPage() {
+  const { tier, signedIn, loaded } = useTier();
   const [roundId, setRoundId] = useState(EXAM_ROUNDS[0].id);
   const round = EXAM_ROUNDS.find((r) => r.id === roundId)!;
   const plan = useMemo(() => buildPlan(round.examDate), [round.examDate]);
@@ -57,6 +61,23 @@ export default function CurriculumPage() {
         y++;
       }
     }
+  }
+
+  if (loaded && !canUse(tier, "curriculum")) {
+    return (
+      <section className="py-10">
+        <h1 className="text-3xl font-extrabold tracking-tight">
+          공부 커리큘럼
+          <TierBadge tier="Starter" />
+        </h1>
+        <GateNotice
+          requiredTier="starter"
+          title="시험일까지 일자별 공부 순서"
+          desc="실기 시험일까지 남은 기간에 맞춰 코딩 기초부터 이론, 기출 실전, 파이널 정리까지 일자별 순서를 짜드려요."
+          signedIn={signedIn}
+        />
+      </section>
+    );
   }
 
   return (

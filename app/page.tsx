@@ -13,6 +13,8 @@ import HabitCard from "@/components/HabitCard";
 import { QUESTIONS } from "@/lib/questions";
 import { dailyQuestions } from "@/lib/daily";
 import { SUBJECTS } from "@/lib/subjects";
+import { getTier } from "@/lib/entitlement";
+import { FREE_LIMITS, GATING_ENABLED } from "@/lib/gating";
 
 const CARD_GROUPS = [
   {
@@ -221,5 +223,13 @@ export default function Home() {
 // 오늘의 문제는 날짜마다 바뀌므로 요청 시점에 뽑는다
 async function DailyQuiz() {
   await connection();
-  return <Quiz questions={dailyQuestions()} />;
+  const all = dailyQuestions();
+  // 게이팅 켜짐 + Free: 오늘의 문제는 하루 5문제까지 (요금제 표와 동일).
+  if (GATING_ENABLED) {
+    const { tier } = await getTier();
+    if (tier === "free") {
+      return <Quiz questions={all.slice(0, FREE_LIMITS.dailyQuestions)} />;
+    }
+  }
+  return <Quiz questions={all} />;
 }

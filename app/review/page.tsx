@@ -10,10 +10,24 @@ import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
 import TierBadge from "@/components/TierBadge";
 import EmptyState from "@/components/EmptyState";
+import GateNotice from "@/components/GateNotice";
+import { getTier } from "@/lib/entitlement";
+import { canUse } from "@/lib/gating";
 
 const STAGE_LABEL = ["틀린 문제 복습", "3일 뒤 복습", "7일 뒤 복습", "14일 뒤 마지막 복습"];
 
 async function ReviewContent() {
+  const { tier, signedIn } = await getTier();
+  if (!canUse(tier, "reviewSchedule")) {
+    return (
+      <GateNotice
+        requiredTier="premium"
+        title="망각곡선 자동 복습"
+        desc="틀린 문제를 1일, 3일, 7일, 14일 간격으로 다시 출제해요. 맞힐수록 간격이 길어져요."
+        signedIn={signedIn}
+      />
+    );
+  }
   const { userId } = await auth();
   if (!userId || !db) {
     return (

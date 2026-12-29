@@ -9,6 +9,9 @@ import { ALL_QUESTIONS as QUESTIONS, type Question } from "@/lib/questions";
 import { SUBJECTS } from "@/lib/subjects";
 import Quiz from "@/components/Quiz";
 import MochiLoading from "@/components/MochiLoading";
+import GateNotice from "@/components/GateNotice";
+import { getTier } from "@/lib/entitlement";
+import { canUse, FREE_LIMITS } from "@/lib/gating";
 
 function kstDate(d: Date): string {
   return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -66,7 +69,13 @@ async function WrongContent({
   }
 
   const params = await searchParams;
-  const items = await loadWrong(userId);
+  const { tier } = await getTier();
+  const allItems = await loadWrong(userId);
+  // 게이팅 켜짐 + Free: 최근 10개까지만 보여준다 (요금제 표와 동일).
+  const limited = !canUse(tier, "wrongNoteFull");
+  const items = limited
+    ? allItems.slice(0, FREE_LIMITS.recentItems)
+    : allItems;
 
   if (items.length === 0) {
     return (
@@ -133,6 +142,16 @@ async function WrongContent({
           전체 다시 풀기
         </Link>
       </div>
+
+      {limited && allItems.length > items.length && (
+        <div className="mb-8">
+          <GateNotice
+            requiredTier="starter"
+            title={`오답노트 전체 ${allItems.length}개`}
+            desc={`Free에서는 최근 ${FREE_LIMITS.recentItems}개까지 보여줘요. Starter부터 오답 전체를 날짜별로 모아 다시 풀 수 있어요.`}
+          />
+        </div>
+      )}
 
       {[...groups.entries()].map(([date, list]) => (
         <div key={date} className="mb-8">

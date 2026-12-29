@@ -14,6 +14,7 @@ import ExplanationText from "./ExplanationText";
 import TierBadge from "./TierBadge";
 import RelatedConcepts from "./RelatedConcepts";
 import QuizSettingsBar from "./QuizSettingsBar";
+import DailyLimitNotice, { useDailyLimit } from "./DailyLimitNotice";
 import { useQuizSettings } from "@/lib/quizSettings";
 import { relatedConcepts } from "@/lib/conceptMatch";
 import Mochi from "./Mochi";
@@ -44,6 +45,7 @@ export default function ExamList({
   const [written, setWritten] = useState<Record<string, boolean>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [settings] = useQuizSettings();
+  const dailyLimit = useDailyLimit();
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [timeUp, setTimeUp] = useState(false);
@@ -191,6 +193,7 @@ export default function ExamList({
   }
 
   function pick(q: Question, idx: number) {
+    if (dailyLimit.exceeded) return;
     if (timeUp || picked[q.id] !== undefined || written[q.id] !== undefined || revealed[q.id])
       return;
     setPicked((prev) => ({ ...prev, [q.id]: idx }));
@@ -198,6 +201,7 @@ export default function ExamList({
   }
 
   function submitWritten(q: Question) {
+    if (dailyLimit.exceeded) return;
     const input = inputs[q.id] ?? "";
     if (timeUp || !input.trim() || written[q.id] !== undefined || revealed[q.id]) return;
     setWritten((prev) => ({ ...prev, [q.id]: gradeWritten(q, input) }));
@@ -382,6 +386,7 @@ export default function ExamList({
 
   return (
     <div>
+      <DailyLimitNotice />
       <div className="mb-3">
         <QuizSettingsBar />
       </div>

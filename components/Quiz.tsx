@@ -8,6 +8,7 @@ import QuestionTables from "./QuestionTables";
 import ExplanationText from "./ExplanationText";
 import RelatedConcepts from "./RelatedConcepts";
 import QuizSettingsBar from "./QuizSettingsBar";
+import DailyLimitNotice, { useDailyLimit } from "./DailyLimitNotice";
 import { useQuizSettings } from "@/lib/quizSettings";
 import { withFingerprint } from "@/lib/fingerprint";
 
@@ -26,6 +27,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
     () => new Array(questions.length).fill(false)
   );
   const [settings] = useQuizSettings();
+  const dailyLimit = useDailyLimit();
   const [optionsShown, setOptionsShown] = useState(false);
   const item = questions[cur];
   const subject = SUBJECTS.find((s) => s.id === item.subjectId);
@@ -33,6 +35,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
   const right = picked.filter((p, i) => p === questions[i].answer).length;
 
   function pick(i: number) {
+    if (dailyLimit.exceeded) return;
     if (picked[cur] !== -1 || revealed[cur]) return;
     const next = [...picked];
     next[cur] = i;
@@ -61,6 +64,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
 
   return (
     <div className="min-w-0 rounded-3xl border border-line bg-card p-4 sm:p-7">
+      <DailyLimitNotice />
       <div className="mb-4">
         <QuizSettingsBar />
       </div>

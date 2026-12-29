@@ -6,9 +6,23 @@ import { db } from "@/lib/db";
 import { attempts } from "@/lib/db/schema";
 import Kanban, { type UnitStat } from "@/components/Kanban";
 import MochiLoading from "@/components/MochiLoading";
+import GateNotice from "@/components/GateNotice";
+import { getTier } from "@/lib/entitlement";
+import { canUse } from "@/lib/gating";
 
-// 체험기간: 전원 공개. 요금제 활성화 시 Starter 이상 전용으로 잠글 것.
+// 게이팅 꺼짐(체험기간)에는 전원 공개. 켜지면 Starter 이상 전용.
 async function Board() {
+  const { tier, signedIn } = await getTier();
+  if (!canUse(tier, "planKanban")) {
+    return (
+      <GateNotice
+        requiredTier="starter"
+        title="공부 진행 상황 칸반"
+        desc="시험일까지 세부 단원별로 어디까지 공부했는지 칸반으로 관리하고, 단원별 정답률을 카드에서 확인해요."
+        signedIn={signedIn}
+      />
+    );
+  }
   const { userId } = await auth();
   let stats: UnitStat[] = [];
   if (userId && db) {

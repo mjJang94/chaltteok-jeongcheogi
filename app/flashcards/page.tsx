@@ -6,6 +6,9 @@ import { CONCEPTS } from "@/lib/concepts";
 import { isWritable } from "@/lib/grade";
 import { withFingerprint } from "@/lib/fingerprint";
 import TierBadge from "@/components/TierBadge";
+import GateNotice from "@/components/GateNotice";
+import { useTier } from "@/lib/useTier";
+import { canUse } from "@/lib/gating";
 import Mochi from "@/components/Mochi";
 import EmptyState from "@/components/EmptyState";
 import { useExamType } from "@/lib/exam";
@@ -72,6 +75,7 @@ function wrongConceptCards(): Card[] {
 const CATEGORIES = ["전체", ...Array.from(new Set(ALL.map((c) => c.category)))];
 
 export default function FlashcardsPage() {
+  const { tier, signedIn, loaded } = useTier();
   const [examType] = useExamType();
   const [cat, setCat] = useState("전체");
   const [deck, setDeck] = useState<Card[]>(ALL);
@@ -134,6 +138,23 @@ export default function FlashcardsPage() {
   }
 
   const card = deck[idx];
+
+  if (loaded && !canUse(tier, "flashcards")) {
+    return (
+      <section className="py-10">
+        <h1 className="text-3xl font-extrabold tracking-tight">
+          플래시카드 암기
+          <TierBadge tier="Starter" />
+        </h1>
+        <GateNotice
+          requiredTier="starter"
+          title="플래시카드 암기 모드"
+          desc="카드를 뒤집으며 아는지 모르는지 표시하고, 틀린 문제의 개념은 간격 반복 카드로 다시 나와요."
+          signedIn={signedIn}
+        />
+      </section>
+    );
+  }
 
   return (
     <section className="py-10">

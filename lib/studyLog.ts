@@ -96,3 +96,9 @@ export function studyStreak(log: StudyLog): number {
   }
   return streak;
 }
+
+/** 오늘(KST) 이 기기에서 푼 문제 수. Free 일일 풀이 한도 판정에 쓴다. */
+export function todaySolvedCount(): number {
+  const log = loadStudyLog();
+  return (log.days[todayKstKey()] ?? []).length;
+}

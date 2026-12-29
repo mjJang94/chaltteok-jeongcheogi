@@ -8,8 +8,22 @@ import { weakUnits, weakSet, predict } from "@/lib/weak";
 import ExamList from "@/components/ExamList";
 import MochiLoading from "@/components/MochiLoading";
 import TierBadge from "@/components/TierBadge";
+import GateNotice from "@/components/GateNotice";
+import { getTier } from "@/lib/entitlement";
+import { canUse } from "@/lib/gating";
 
 async function WeakContent() {
+  const { tier, signedIn } = await getTier();
+  if (!canUse(tier, "weakAnalysis")) {
+    return (
+      <GateNotice
+        requiredTier="premium"
+        title="약점 분석과 맞춤 출제"
+        desc="푼 기록을 분석해 약점 단원과 예상 점수를 보여주고, 약한 단원만 골라 맞춤 문제를 출제해요."
+        signedIn={signedIn}
+      />
+    );
+  }
   const { userId } = await auth();
   if (!userId || !db) {
     return (

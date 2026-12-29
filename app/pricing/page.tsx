@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { GATING_ENABLED } from "@/lib/gating";
 
 const TIERS = [
   {
@@ -8,6 +9,7 @@ const TIERS = [
     desc: "맛보기로 시작해요",
     features: [
       "오늘의 문제 하루 5문제",
+      "하루 총 30문제까지 풀이",
       "과목별 맛보기 문제",
       "오답노트 최근 10개",
       "모의고사 월 1회",
@@ -56,7 +58,8 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
   {
     category: "문제 풀기",
     rows: [
-      ["오늘의 문제", "하루 5문제", true, true],
+      ["오늘의 문제", "하루 5문제", "10문제 전부", "10문제 전부"],
+      ["하루 풀이 한도", "30문제", "무제한", "무제한"],
       ["과목별 문제", "맛보기", true, true],
       ["단원별 퀴즈", false, true, true],
       ["랜덤 실전 문제", false, true, true],
@@ -86,7 +89,7 @@ const COMPARISON: { category: string; rows: [string, Cell, Cell, Cell][] }[] = [
       ["약점 맞춤 출제", false, false, true],
       ["점수 예측·합격 가능성", false, false, true],
       ["망각곡선 자동 복습", false, false, true],
-      ["암기 요약본 PDF", false, false, true],
+      ["암기 요약본 PDF", "미리보기", "미리보기", true],
       ["플래시카드 암기 모드", false, true, true],
       ["코드 빈칸 채우기", false, true, true],
     ],
@@ -226,8 +229,9 @@ export default function PricingPage() {
         </table>
       </div>
       <p className="mt-5 text-sm text-muted">
-        지금은 무료로 모든 기능을 써볼 수 있어요. 유료 패스는 정식 오픈 때
-        열려요.
+        {GATING_ENABLED
+          ? "Free는 하루 30문제까지 풀 수 있고, 오답노트와 북마크는 최근 10개까지 보여줘요. 패스를 구매하면 해당 회차 실기 시험일까지 제한이 풀려요."
+          : "지금은 무료로 모든 기능을 써볼 수 있어요. 유료 패스는 정식 오픈 때 열려요."}
       </p>
     </section>
   );
