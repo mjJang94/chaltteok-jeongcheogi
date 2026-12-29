@@ -22,7 +22,7 @@ export const BATCH8: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d %d\", a[1][2], *(*(a + 1) + 1));\n    return 0;\n}",
     options: ["6 5", "3 5", "6 4", "5 6"],
     answer: 0,
-    explanation: "a[1][2]는 두 번째 행의 세 번째 값인 6입니다. *(a+1)은 두 번째 행을 가리키고 거기에 1을 더한 위치를 역참조하면 a[1][1]인 5가 됩니다.",
+    explanation: "2차원 배열 a는 첫 행이 1, 2, 3이고 둘째 행이 4, 5, 6입니다. 인덱스는 0부터 시작하므로 a[1][2]는 둘째 행의 세 번째 값인 6입니다.\n\n포인터 표기 *(*(a + 1) + 1)도 같은 원리로 읽습니다. a + 1은 둘째 행을 가리키고, *(a + 1)은 그 행의 시작 위치이며, 여기에 1을 더한 뒤 역참조하면 a[1][1]인 5가 됩니다.\n\n오답인 3 5는 a[1][2]를 첫 행으로 잘못 읽은 경우이고, 6 4는 열 인덱스를 0으로 본 경우이며, 5 6은 두 값의 순서를 바꾼 경우입니다. 함정은 a[i][j]와 *(*(a + i) + j)가 완전히 같은 표현이라는 점을 이용해, 포인터 식을 배열 인덱스로 바꿔 읽는 것입니다.",
   },
   {
     id: "q903", subjectId: "practical", unit: "C언어", kind: "practical", round: "2025년 2회",
@@ -58,7 +58,7 @@ export const BATCH8: Question[] = [
     code: "class Parent {\n    Parent() { System.out.print(\"P\"); }\n}\nclass Child extends Parent {\n    Child() { System.out.print(\"C\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Child();\n    }\n}",
     options: ["PC", "CP", "C", "P"],
     answer: 0,
-    explanation: "자식 객체를 만들면 부모 생성자가 먼저 실행된 뒤 자식 생성자가 실행됩니다. 명시하지 않아도 부모의 기본 생성자가 자동으로 호출되므로 PC 순서로 출력됩니다.",
+    explanation: "자식 객체를 생성하면 자식 생성자 본문이 실행되기 전에 부모 생성자가 먼저 호출됩니다. 코드에 super()를 쓰지 않아도 부모의 기본 생성자가 자동으로 호출되므로, Parent 생성자의 P가 먼저 출력됩니다.\n\n그다음 Child 생성자 본문이 실행되어 C가 이어서 출력되므로 결과는 PC입니다. 예를 들어 부모 필드를 초기화한 뒤에야 자식이 그 값을 쓸 수 있어야 하므로, 이 순서는 객체 생성의 기본 규칙입니다.\n\n오답인 CP는 자식이 먼저 실행된다고 본 경우이고, C만 있는 선지는 부모 생성자 호출을 빠뜨린 경우이며, P만 있는 선지는 자식 생성자가 실행되지 않는다고 본 경우입니다. 함정은 상속 관계에서 생성 순서는 부모에서 자식으로, 즉 위에서 아래로 진행된다는 점입니다.",
   },
   {
     id: "q907", subjectId: "practical", unit: "Python", kind: "practical", round: "2025년 2회",
@@ -554,7 +554,7 @@ export const BATCH8: Question[] = [
     code: "CREATE TABLE score (name TEXT, point INT);\nINSERT INTO score VALUES ('김', 80), ('이', 90), ('박', 70);\nUPDATE score SET point = point + 10 WHERE point < 80;\nSELECT name, point FROM score ORDER BY point DESC;",
     options: ["이 100, 김 80, 박 80", "이 90, 김 80, 박 80", "이 90, 김 90, 박 80", "박 80, 김 80, 이 90"],
     answer: 1,
-    explanation: "80점 미만인 박(70점)만 10점이 올라 80점이 되고, 김과 이는 그대로입니다. 점수 내림차순으로 정렬하면 이 90점, 김 80점, 박 80점 순이 됩니다.",
+    explanation: "먼저 김 80, 이 90, 박 70 세 행이 입력되고, UPDATE는 point < 80 조건에 맞는 행만 point를 10 올립니다. 80점 미만은 박의 70뿐이므로 박만 80점이 되고, 김 80과 이 90은 조건에 맞지 않아 그대로입니다.\n\n그다음 ORDER BY point DESC로 점수 내림차순 정렬하면 이 90이 맨 앞에 오고, 80점인 김과 박이 뒤에 옵니다. 따라서 조회 결과는 이 90, 김 80, 박 80입니다.\n\n오답인 이 100, 김 80, 박 80은 조건과 무관하게 점수가 오른 것으로 본 경우이고, 이 90, 김 90, 박 80은 80점인 김까지 올린 경우이며, 박부터 나오는 오름차순 선지는 DESC를 반대로 읽은 경우입니다. 함정은 미만(<)이라 80점 자체는 포함되지 않는다는 점과, DESC가 큰 값부터 정렬한다는 점입니다.",
   },
   {
     id: "q960", subjectId: "practical", unit: "SQL", kind: "practical",

@@ -13,7 +13,7 @@ export type SheetSection = {
 };
 
 // 요약본 최종 수정일. 치트시트를 고칠 때 함께 갱신한다.
-export const CHEATSHEET_UPDATED = "2026-12-29";
+export const CHEATSHEET_UPDATED = "2026-12-30";
 
 export const CHEATSHEET: SheetSection[] = [
   {
@@ -255,6 +255,8 @@ export const CHEATSHEET: SheetSection[] = [
       "로킹 단위가 크면 병행성 감소·관리 쉬움, 작으면 반대",
       "교착 상태 조건: 상호 배제, 점유와 대기, 비선점, 순환 대기",
       "회복 기법: 로그 기반(REDO/UNDO), 체크포인트, 그림자 페이징",
+      "무결성 3종: 개체(기본키 NULL·중복 불가), 참조(외래키는 참조 기본키와 일치하거나 NULL), 도메인(값의 범위·형식, CHECK)",
+      "참조 처리: CASCADE 함께 삭제, SET NULL 외래키 비우기, RESTRICT 삭제 차단",
     ],
   },
   {
@@ -343,6 +345,7 @@ export const CHEATSHEET: SheetSection[] = [
       "팩토리 메서드: 객체 생성을 서브클래스에 위임",
       "옵서버: 상태 변화 시 등록된 객체에 자동 통보",
       "UML 관계: 연관, 집합(빈 마름모), 합성(찬 마름모), 일반화(삼각 화살표), 의존(점선 화살표)",
+      "객체지향 4대 특징: 캡슐화(데이터·메서드 묶기+정보 은닉), 상속(재사용·확장), 다형성(같은 호출이 객체마다 다르게), 추상화(필요한 특징만 모델링)",
     ],
   },
   {
