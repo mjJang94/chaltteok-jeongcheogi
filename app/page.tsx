@@ -9,6 +9,7 @@ import Quiz from "@/components/Quiz";
 import DdayCards from "@/components/DdayCards";
 import ContinueCard from "@/components/ContinueCard";
 import ReviewCard from "@/components/ReviewCard";
+import HabitCard from "@/components/HabitCard";
 import { QUESTIONS } from "@/lib/questions";
 import { dailyQuestions } from "@/lib/daily";
 import { SUBJECTS } from "@/lib/subjects";
@@ -86,6 +87,8 @@ export default function Home() {
           <DdayCards />
         </div>
       </section>
+
+      <HabitCard />
 
       <section>
         <h2 className="mb-4 text-2xl font-extrabold tracking-tight">

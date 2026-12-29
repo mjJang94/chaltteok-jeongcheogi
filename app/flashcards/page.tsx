@@ -9,6 +9,13 @@ import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
 import EmptyState from "@/components/EmptyState";
 import { useExamType } from "@/lib/exam";
+import { relatedConcepts } from "@/lib/conceptMatch";
+import { loadPending } from "@/lib/pendingAttempts";
+import {
+  loadStudyLog,
+  dueConceptSlugs,
+  gradeConceptCard,
+} from "@/lib/studyLog";
 
 type Card = {
   id: string;
@@ -17,6 +24,7 @@ type Card = {
   back: string;
   detail?: string;
   hard?: boolean;
+  conceptSlug?: string;
 };
 
 // 이론 문제(짧은 정답)와 개념 핵심 체크로 플래시카드를 만든다
@@ -33,6 +41,7 @@ function buildCards(): Card[] {
   }));
   const fromConcepts: Card[] = CONCEPTS.map((c) => ({
     id: `c-${c.slug}`,
+    conceptSlug: c.slug,
     category: c.category,
     front: `${c.title}에서 시험 직전 꼭 확인할 핵심은?`,
     back: c.keyPoints.join(" · "),
@@ -42,6 +51,24 @@ function buildCards(): Card[] {
 }
 
 const ALL = buildCards();
+
+// 틀린 문제의 관련 개념 카드: 기기 로그 일정(오늘 복습분) + 비로그인 오답 기록에서 모은다
+function wrongConceptCards(): Card[] {
+  const slugs = new Set(dueConceptSlugs(loadStudyLog()));
+  for (const p of loadPending()) {
+    if ((p.examId ?? "jeongcheogi") !== "jeongcheogi") continue;
+    const q = QUESTIONS.find((x) => x.id === p.questionId);
+    if (!q) continue;
+    const correct =
+      typeof p.answerText === "string"
+        ? p.answerText.trim() === q.options[q.answer].trim()
+        : p.picked === q.answer;
+    if (!correct) {
+      for (const c of relatedConcepts(q)) slugs.add(c.slug);
+    }
+  }
+  return ALL.filter((c) => c.conceptSlug && slugs.has(c.conceptSlug));
+}
 const CATEGORIES = ["전체", ...Array.from(new Set(ALL.map((c) => c.category)))];
 
 export default function FlashcardsPage() {
@@ -53,11 +80,16 @@ export default function FlashcardsPage() {
   const [known, setKnown] = useState<string[]>([]);
   const [unknown, setUnknown] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const [mode, setMode] = useState<"all" | "wrong">("all");
+  const [wrongCount, setWrongCount] = useState(0);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("flash-known") ?? "[]");
-      requestAnimationFrame(() => setKnown(saved));
+      requestAnimationFrame(() => {
+        setKnown(saved);
+        setWrongCount(wrongConceptCards().length);
+      });
     } catch {}
   }, []);
 
@@ -77,6 +109,9 @@ export default function FlashcardsPage() {
 
   function answer(know: boolean) {
     const card = deck[idx];
+    if (mode === "wrong" && card.conceptSlug) {
+      gradeConceptCard(card.conceptSlug, know);
+    }
     if (know) {
       const next = Array.from(new Set([...known, card.id]));
       setKnown(next);
@@ -112,6 +147,40 @@ export default function FlashcardsPage() {
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
+        <button
+          onClick={() => {
+            setMode("all");
+            start(pool);
+          }}
+          className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
+            mode === "all" ? "bg-ink text-bg" : "bg-card text-muted hover:text-ink"
+          }`}
+        >
+          전체 카드
+        </button>
+        <button
+          onClick={() => {
+            const cards = wrongConceptCards();
+            setWrongCount(cards.length);
+            setMode("wrong");
+            start(cards);
+          }}
+          className={`cursor-pointer rounded-full px-4 py-2 text-sm font-bold ${
+            mode === "wrong"
+              ? "bg-coral text-[#ffffff]"
+              : "bg-card text-muted hover:text-ink"
+          }`}
+        >
+          오답 개념 {wrongCount}장
+        </button>
+      </div>
+      <p className="mt-2 text-sm text-muted">
+        오답 개념은 틀린 문제와 연결된 개념만 모아 간격 반복으로 다시
+        보여줘요. 알면 간격이 길어지고, 모르면 내일 다시 나와요.
+      </p>
+
+      {mode === "all" && (
+      <div className="mt-4 flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
           <button
             key={c}
@@ -129,6 +198,7 @@ export default function FlashcardsPage() {
           </button>
         ))}
       </div>
+      )}
 
       {finished ? (
         <div className="animate-pop mt-8 rounded-3xl border border-gold/40 bg-goldsoft p-7 text-center">
@@ -150,7 +220,9 @@ export default function FlashcardsPage() {
               </button>
             )}
             <button
-              onClick={() => start(pool)}
+              onClick={() =>
+                start(mode === "wrong" ? wrongConceptCards() : pool)
+              }
               className="cursor-pointer rounded-2xl bg-card px-6 py-3 font-extrabold text-ink hover:bg-card2"
             >
               처음부터 다시
@@ -159,7 +231,19 @@ export default function FlashcardsPage() {
         </div>
       ) : !card ? (
         <div className="mt-8">
-          <EmptyState title="이 카테고리 카드는 준비 중이에요" />
+          <EmptyState
+          title={
+            mode === "wrong"
+              ? "오늘 복습할 오답 개념이 없어요"
+              : "이 카테고리 카드는 준비 중이에요"
+          }
+          desc={
+            mode === "wrong"
+              ? "문제를 풀다가 틀리면 관련 개념 카드가 여기에 쌓여요."
+              : undefined
+          }
+          mood="happy"
+        />
         </div>
       ) : (
         <>

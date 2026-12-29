@@ -12,6 +12,9 @@ export type SheetSection = {
   notes?: string[];
 };
 
+// 요약본 최종 수정일. 치트시트를 고칠 때 함께 갱신한다.
+export const CHEATSHEET_UPDATED = "2026-12-29";
+
 export const CHEATSHEET: SheetSection[] = [
   {
     id: "c-basic",

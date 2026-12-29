@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CHEATSHEET } from "@/lib/cheatsheet";
+import { CHEATSHEET, CHEATSHEET_UPDATED } from "@/lib/cheatsheet";
 import TierBadge from "@/components/TierBadge";
 import Mochi from "@/components/Mochi";
 
@@ -25,11 +25,8 @@ function Hideable({ text, hide }: { text: string; hide: boolean }) {
 export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
   const [hideMode, setHideMode] = useState(false);
   const isCoding = kind === "coding";
-  const today = new Date().toLocaleDateString("ko-KR", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const [uy, um, ud] = CHEATSHEET_UPDATED.split("-").map(Number);
+  const updatedLabel = `${uy}년 ${um}월 ${ud}일`;
   return (
     <section className="py-10 print:py-0">
       <div className="flex flex-wrap items-end gap-3 print:hidden">
@@ -70,7 +67,7 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
             찰떡정처기 {isCoding ? "코딩" : "이론"} 요약본
           </h2>
           <p className="mt-2 text-sm text-muted print:text-[#6b7684]">
-            {isCoding ? `코딩 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 코딩").length}개 영역` : `이론 핵심 ${CHEATSHEET.filter((s) => s.group === "실기 이론").length}개 영역`} · {today} 기준 · 자체 제작 요약
+            {isCoding ? `코딩 치트시트 ${CHEATSHEET.filter((s) => s.group === "실기 코딩").length}개 영역` : `이론 핵심 ${CHEATSHEET.filter((s) => s.group === "실기 이론").length}개 영역`} · 최종 수정 {updatedLabel} · 자체 제작 요약
           </p>
         </header>
 
