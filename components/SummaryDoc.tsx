@@ -79,7 +79,12 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
               (sec) => sec.group === (isCoding ? "실기 코딩" : "실기 이론")
             ).map((sec, i) => (
               <li key={sec.id}>
-                {i + 1}. {sec.title}
+                <a
+                  href={`#summary-${sec.id}`}
+                  className="hover:text-gold hover:underline print:text-inherit print:no-underline"
+                >
+                  {i + 1}. {sec.title}
+                </a>
               </li>
             ))}
           </ol>
@@ -91,9 +96,15 @@ export default function SummaryDoc({ kind }: { kind: "coding" | "theory" }) {
               <span className="text-gold">★</span> {group} 치트시트
             </h3>
             {CHEATSHEET.filter((s) => s.group === group).map((sec) => (
-              <div key={sec.id} className="mt-6">
+              <div key={sec.id} id={`summary-${sec.id}`} className="mt-6 scroll-mt-24">
                 <h4 className="text-lg font-extrabold tracking-tight print:break-after-avoid">
-                  {sec.title}
+                  <a
+                    href={`#summary-${sec.id}`}
+                    className="hover:text-gold print:text-inherit"
+                    title="이 섹션 링크"
+                  >
+                    {sec.title}
+                  </a>
                 </h4>
                 {sec.tables?.map((t) => (
                   <div key={t.caption} className="mt-3 overflow-x-auto print:break-inside-avoid print:overflow-visible">

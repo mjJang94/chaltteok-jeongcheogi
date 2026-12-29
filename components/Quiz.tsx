@@ -26,6 +26,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
     () => new Array(questions.length).fill(false)
   );
   const [settings] = useQuizSettings();
+  const [optionsShown, setOptionsShown] = useState(false);
   const item = questions[cur];
   const subject = SUBJECTS.find((s) => s.id === item.subjectId);
   const done = picked.filter((p) => p !== -1).length;
@@ -53,6 +54,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
   }
 
   function move(d: number) {
+    setOptionsShown(false);
     if (d === 1 && cur === questions.length - 1) setCur(0);
     else setCur(Math.min(questions.length - 1, Math.max(0, cur + d)));
   }
@@ -88,6 +90,14 @@ export default function Quiz({ questions }: { questions: Question[] }) {
         </pre>
       )}
 
+      {settings.hideOptions && picked[cur] === -1 && !revealed[cur] && !optionsShown ? (
+        <button
+          onClick={() => setOptionsShown(true)}
+          className="mt-4 w-full cursor-pointer rounded-2xl border-[1.5px] border-dashed border-line bg-bg2 px-4 py-6 text-center text-sm font-bold text-muted transition hover:border-gold hover:text-ink"
+        >
+          보기가 가려져 있어요. 먼저 답을 떠올린 뒤 눌러서 공개하세요
+        </button>
+      ) : (
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {item.options.map((opt, i) => {
           let cls =
@@ -110,6 +120,7 @@ export default function Quiz({ questions }: { questions: Question[] }) {
           );
         })}
       </div>
+      )}
 
       {picked[cur] === -1 && !revealed[cur] && (
         <button

@@ -47,6 +47,11 @@ export default function QuizSettingsBar() {
         onChange={(on) => update({ hideDifficulty: on })}
       />
       <Toggle
+        label="보기 숨기기"
+        on={settings.hideOptions}
+        onChange={(on) => update({ hideOptions: on })}
+      />
+      <Toggle
         label="정답 보기 전 확인"
         on={settings.confirmReveal}
         onChange={(on) => update({ confirmReveal: on })}

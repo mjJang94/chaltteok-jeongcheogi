@@ -41,7 +41,7 @@ export default function SearchPage() {
     <section className="py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">문제 검색</h1>
       <p className="mb-6 mt-2 text-muted">
-        키워드로 문제와 개념 정리를 찾아요. 예: 정규화, 싱글톤, 포인터
+        키워드로 문제와 개념 정리를 찾아요. 예: 정규화, 싱글톤, 포인터. 키보드에서는 ⌘K 또는 Ctrl+K로 빠른 검색을 열 수 있어요.
       </p>
       <input
         value={keyword}

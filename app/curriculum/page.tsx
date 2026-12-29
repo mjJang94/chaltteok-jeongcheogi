@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import TierBadge from "@/components/TierBadge";
+import UnitRoadmap from "@/components/UnitRoadmap";
 import Link from "next/link";
 import { EXAM_ROUNDS, buildPlan, type PlanDay } from "@/lib/studyPlan";
 
@@ -103,6 +104,8 @@ export default function CurriculumPage() {
           );
         })}
       </div>
+
+      <UnitRoadmap />
 
       {selectedDay && (
         <div className="mb-8 rounded-3xl border border-gold/40 bg-goldsoft p-6">

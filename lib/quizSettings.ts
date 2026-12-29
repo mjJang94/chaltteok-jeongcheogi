@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 export type QuizSettings = {
   hideDifficulty: boolean; // 난이도 표시 숨기기
   confirmReveal: boolean; // 정답 먼저 보기 전에 한 번 확인하기
+  hideOptions: boolean; // 보기 숨기기: 먼저 답을 떠올린 뒤 보기를 공개
 };
 
 const KEY = "quiz-settings";
 const EVENT = "quiz-settings-changed";
-const DEFAULTS: QuizSettings = { hideDifficulty: false, confirmReveal: true };
+const DEFAULTS: QuizSettings = { hideDifficulty: false, confirmReveal: true, hideOptions: false };
 
 function load(): QuizSettings {
   try {

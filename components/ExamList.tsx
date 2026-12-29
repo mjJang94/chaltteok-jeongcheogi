@@ -48,6 +48,7 @@ export default function ExamList({
   const [remaining, setRemaining] = useState<number | null>(null);
   const [timeUp, setTimeUp] = useState(false);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  const [optionsShown, setOptionsShown] = useState<Record<string, boolean>>({});
   const restored = useRef(false);
   const scrolledTo = useRef("");
 
@@ -628,6 +629,16 @@ export default function ExamList({
                           이 문제는 객관식으로 풀어요
                         </p>
                       )}
+                      {settings.hideOptions && !isAnswered && !optionsShown[q.id] ? (
+                        <button
+                          onClick={() =>
+                            setOptionsShown((prev) => ({ ...prev, [q.id]: true }))
+                          }
+                          className="mt-4 w-full cursor-pointer rounded-2xl border-[1.5px] border-dashed border-line bg-bg2 px-4 py-5 text-center text-sm font-bold text-muted transition hover:border-gold hover:text-ink"
+                        >
+                          보기가 가려져 있어요. 먼저 답을 떠올린 뒤 눌러서 공개하세요
+                        </button>
+                      ) : (
                       <div className="mt-4 grid gap-2 sm:grid-cols-2">
                         {q.options.map((opt, idx) => {
                           let cls =
@@ -654,6 +665,7 @@ export default function ExamList({
                           );
                         })}
                       </div>
+                      )}
                     </>
                   )}
 

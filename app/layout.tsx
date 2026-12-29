@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import ReminderChecker from "@/components/ReminderChecker";
 import PendingSync from "@/components/PendingSync";
 import ExamDayPopup from "@/components/ExamDayPopup";
+import CommandPalette from "@/components/CommandPalette";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -50,6 +51,7 @@ export default function RootLayout({
           <ReminderChecker />
           <PendingSync />
           <ExamDayPopup />
+          <CommandPalette />
           <div className="md:pl-60">
             <main className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-5 md:pb-16">
               {children}
