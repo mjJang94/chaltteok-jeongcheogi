@@ -51,7 +51,9 @@ export default function RootLayout({
           <ReminderChecker />
           <PendingSync />
           <ExamDayPopup />
-          <CommandPalette />
+          <Suspense fallback={null}>
+            <CommandPalette />
+          </Suspense>
           <div className="md:pl-60">
             <main className="mx-auto w-full max-w-6xl px-4 pb-28 sm:px-5 md:pb-16">
               {children}
