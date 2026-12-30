@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { QUESTIONS, type Question } from "@/lib/questions";
 import { CONCEPTS } from "@/lib/concepts";
 
@@ -40,6 +40,13 @@ function questionHref(q: Question): string {
 
 export default function CommandPalette() {
   const router = useRouter();
+  const pathname = usePathname();
+  // 이 검색은 정처기 메뉴·개념·문제 전용이다. 산안기·허브 화면에서는
+  // 다른 종목 결과가 섞이지 않도록 열지 않는다.
+  const disabled =
+    pathname === "/hub" ||
+    pathname === "/sanangi" ||
+    (pathname ?? "").startsWith("/sanangi/");
   const [open, setOpen] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [active, setActive] = useState(0);
@@ -47,6 +54,7 @@ export default function CommandPalette() {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (disabled) return;
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -57,7 +65,7 @@ export default function CommandPalette() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [disabled]);
 
   useEffect(() => {
     if (open) {
@@ -113,7 +121,7 @@ export default function CommandPalette() {
       ?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
-  if (!open) return null;
+  if (disabled || !open) return null;
 
   function go(item: Item | undefined) {
     if (!item) return;
