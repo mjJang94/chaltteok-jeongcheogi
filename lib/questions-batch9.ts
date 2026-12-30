@@ -22,7 +22,7 @@ export const BATCH9: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 3 == 0) continue;\n        if (i > 8) break;\n        sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
     options: ["27", "37", "30", "45"],
     answer: 0,
-    explanation: "3의 배수인 3, 6은 continue로 건너뛰고, i가 9가 되면 break로 반복이 끝납니다. 더해지는 수는 1, 2, 4, 5, 7, 8이라 합은 27입니다.",
+    explanation: "continue는 이번 반복의 남은 문장을 건너뛰고 다음 반복으로 넘어가며, break는 반복문 자체를 즉시 끝냅니다. 두 조건이 함께 있으면 i가 커지는 순서대로 어느 조건에 먼저 걸리는지를 따라가야 합니다.\n\ni가 1, 2일 때는 그대로 더해져 합이 3이 되고, 3은 3의 배수라 건너뜁니다. 4와 5를 더하면 12, 6은 건너뛰고, 7과 8을 더하면 27이 됩니다. i가 9가 되면 3의 배수라 continue에 먼저 걸리고, i가 10이 되면 8보다 크다는 조건에 걸려 break로 끝나므로 9와 10은 더해지지 않습니다.\n\n함정은 조건 검사 순서로, 9는 break 조건보다 continue 조건에 먼저 걸리지만 결과적으로 더해지지 않는 것은 같습니다. 10까지 모두 더한 45나 3의 배수까지 더한 값은 오답입니다.",
   },
   {
     id: "q1003", subjectId: "practical", unit: "C언어", kind: "practical", round: "2025년 1회",

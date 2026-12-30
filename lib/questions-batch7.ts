@@ -442,7 +442,7 @@ export const BATCH7: Question[] = [
     question: "사용자가 본인인지 신원을 확인하는 과정과, 확인된 사용자에게 어떤 자원을 사용할 권한이 있는지 판단하는 과정을 바르게 짝지은 것은?",
     options: ["인가 - 인증", "인증 - 인가", "암호화 - 복호화", "식별 - 부인 방지"],
     answer: 1,
-    explanation: "인증(Authentication)은 신원 확인, 인가(Authorization)는 권한 부여입니다. 로그인으로 본인을 확인한 뒤에야 권한에 따라 접근 범위가 정해집니다.",
+    explanation: "인증은 사용자가 본인이 맞는지 신원을 확인하는 과정이고, 인가는 확인된 사용자에게 어떤 자원을 사용할 권한이 있는지 판단하는 과정입니다. 순서상 인증이 먼저이고 인가가 뒤에 옵니다.\n\n예를 들어 아이디와 비밀번호로 로그인하는 것이 인증이고, 로그인한 사용자가 관리자 페이지에 들어갈 수 있는지를 정하는 것이 인가입니다. 인가와 인증의 순서를 바꾼 선지는 틀리고, 암호화와 복호화는 데이터를 변환하는 기술이라 신원 확인과는 다릅니다.\n\n함정은 인증에 성공했다고 모든 권한이 생기는 것이 아니라는 점으로, 로그인은 됐지만 권한이 없어 접근이 거부되는 경우가 인가 단계의 판단입니다.",
   },
   {
     id: "q850", subjectId: "practical", unit: "보안/신기술", kind: "practical",
@@ -523,7 +523,7 @@ export const BATCH7: Question[] = [
     code: "print(type(3.0) == float, bool(0), bool(\"False\"))",
     options: ["True False True", "True False False", "False False True", "True True True"],
     answer: 0,
-    explanation: "3.0은 float 타입이라 비교 결과는 True입니다. bool(0)은 False이지만, 비어 있지 않은 문자열 \"False\"는 내용이 무엇이든 True로 취급됩니다.",
+    explanation: "type(3.0)은 float이므로 float와 비교한 결과는 True입니다. bool 변환에서는 0과 빈 값만 False가 되고, 비어 있지 않은 값은 내용이 무엇이든 True가 됩니다.\n\nbool(0)은 False이지만, 문자열 \"False\"는 글자가 들어 있는 비어 있지 않은 문자열이라 True로 취급됩니다. 그래서 출력은 True False True입니다. 문자열의 뜻을 읽어 False로 판단하면 마지막 값이 틀립니다.\n\n함정은 Python이 값의 의미가 아니라 비어 있는지를 기준으로 참과 거짓을 가른다는 점으로, 빈 문자열과 빈 리스트는 False, 그 밖의 값은 대체로 True입니다.",
   },
   {
     id: "q859", subjectId: "practical", unit: "SQL", kind: "practical",
@@ -532,7 +532,7 @@ export const BATCH7: Question[] = [
     code: "SELECT SUM(COALESCE(bonus, 0)) FROM emp;",
     options: ["150", "NULL", "100", "50"],
     answer: 0,
-    explanation: "COALESCE(bonus, 0)은 NULL인 보너스를 0으로 바꿔 합산하므로 100 + 0 + 50 = 150입니다. NULL을 그대로 두는 연산과 구분하는 것이 핵심입니다.",
+    explanation: "COALESCE(bonus, 0)은 bonus가 NULL이면 0을, 아니면 bonus 값을 돌려줍니다. 따라서 NULL인 행도 0으로 바뀌어 합산에 포함됩니다.\n\n보너스가 100, NULL, 50이면 100 더하기 0 더하기 50으로 합은 150입니다. NULL이 섞인 연산은 결과가 NULL이 되지만, SUM 같은 집계 함수는 NULL 행을 제외하고 계산하므로 COALESCE 없이도 합은 150이 됩니다. 다만 평균처럼 개수가 중요한 계산에서는 NULL을 0으로 바꾸는지가 결과를 바꿉니다.\n\n함정은 COALESCE가 첫 번째로 NULL이 아닌 값을 돌려준다는 점으로, 여러 열 중 값이 있는 것을 고를 때도 쓰입니다.",
   },
   {
     id: "q860", subjectId: "practical", unit: "SQL", kind: "practical",

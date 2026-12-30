@@ -76,7 +76,7 @@ export const BATCH11: Question[] = [
     code: "s = \"abcdef\"\nprint(s[::-2])\nprint(\"-\".join(s[::2]))",
     options: ["fdb / a-c-e", "fdb / ace", "bdf / a-c-e", "fed / a-c-e"],
     answer: 0,
-    explanation: "s[::-2]는 끝에서부터 두 칸씩 거꾸로 건너뛰어 f, d, b를 뽑습니다. s[::2]는 a, c, e를 뽑고 join이 그 사이에 하이픈을 넣어 a-c-e가 됩니다.",
+    explanation: "슬라이싱 s[start:stop:step]에서 step이 음수이면 뒤에서부터 거꾸로 이동합니다. s[::-2]는 마지막 글자 f에서 시작해 두 칸씩 건너뛰므로 f, d, b를 뽑아 fdb가 됩니다.\n\ns[::2]는 처음부터 두 칸씩 건너뛰어 a, c, e를 뽑고, join이 이 글자들 사이에 하이픈을 넣어 a-c-e를 만듭니다. step의 부호를 무시하면 순서가 거꾸로 되거나 뽑히는 글자가 달라집니다.\n\n함정은 step이 -2일 때 시작 위치가 자동으로 마지막 글자가 된다는 점으로, 범위를 생략하면 방향에 맞는 끝에서 시작합니다. 슬라이싱은 원본 문자열을 바꾸지 않고 새 문자열을 만듭니다.",
   },
   {
     id: "q1209", subjectId: "practical", unit: "SQL", kind: "practical", round: "2024년 2회",
@@ -85,7 +85,7 @@ export const BATCH11: Question[] = [
     code: "SELECT SUM(CASE WHEN salary >= 500 THEN 1 ELSE 0 END)\nFROM emp;",
     options: ["2", "3", "1200", "1"],
     answer: 0,
-    explanation: "CASE 식은 급여가 500 이상인 행에 1, 나머지에 0을 부여합니다. 500과 700 두 행이 1이 되므로 합은 2이며, 조건을 만족하는 행 수를 세는 대표 패턴입니다.",
+    explanation: "CASE 식은 행마다 조건을 검사해 급여가 500 이상이면 1, 아니면 0을 부여합니다. SUM은 이렇게 만들어진 1과 0을 모두 더하므로, 결과는 조건을 만족하는 행의 개수가 됩니다.\n\n급여가 300, 500, 700이면 500과 700 두 행이 1이 되어 합은 2입니다. 급여 자체를 더한 1200이나 전체 행 수인 3은 조건을 반영하지 않은 값입니다. 이 패턴은 조건부 집계라고 부르며, 그룹별로 조건을 만족하는 행 수를 셀 때 자주 쓰입니다.\n\n함정은 CASE의 ELSE 0을 빠뜨리면 조건을 만족하지 않는 행이 NULL이 되어 SUM에서 제외된다는 점으로, 결과는 같아 보여도 의도를 분명히 하려면 ELSE를 쓰는 편이 좋습니다.",
   },
   {
     id: "q1210", subjectId: "practical", unit: "SQL", kind: "practical", round: "2024년 2회",
@@ -112,7 +112,7 @@ export const BATCH11: Question[] = [
     question: "열에 들어갈 수 있는 값의 범위를 제한해, 예를 들어 급여가 0 이상일 때만 입력되도록 강제하는 제약조건은?",
     options: ["CHECK 제약조건", "UNIQUE 제약조건", "NOT NULL 제약조건", "DEFAULT 제약조건"],
     answer: 0,
-    explanation: "CHECK는 조건식을 만족하는 값만 허용합니다. UNIQUE는 중복 금지, NOT NULL은 빈 값 금지, DEFAULT는 값을 생략했을 때의 기본값 지정이라 역할이 다릅니다.",
+    explanation: "CHECK 제약조건은 열에 들어갈 수 있는 값을 조건식으로 제한합니다. 예를 들어 급여가 0 이상이라는 조건을 걸면, 음수 급여를 넣으려는 삽입이나 수정이 거부됩니다.\n\nNOT NULL은 빈 값을 금지하고, UNIQUE는 중복 값을 금지하며, DEFAULT는 값을 생략했을 때 채울 기본값을 정합니다. 값의 범위를 조건으로 검사한다는 점에서 CHECK가 정답입니다. 조건을 만족하지 못하는 행은 아예 저장되지 않으므로, 애플리케이션 검사를 우회한 입력도 막을 수 있습니다.\n\n함정은 CHECK 조건에서 NULL이 어떻게 처리되는지로, 값이 NULL이면 조건이 거짓이 아니라 알 수 없음이 되어 통과할 수 있으므로 NOT NULL과 함께 거는 경우가 많습니다.",
   },
   {
     id: "q1213", subjectId: "practical", unit: "네트워크/OS", kind: "practical", round: "2024년 2회",
@@ -160,7 +160,7 @@ export const BATCH11: Question[] = [
     question: "입출력 장치가 CPU를 거치지 않고 메모리와 직접 데이터를 주고받아, 대량 데이터 전송 중에도 CPU가 다른 작업을 할 수 있게 하는 방식은?",
     options: ["DMA(직접 메모리 접근)", "폴링", "스풀링", "캐싱"],
     answer: 0,
-    explanation: "DMA는 전송을 전용 컨트롤러에 맡겨 CPU 부담을 줄입니다. 폴링은 CPU가 완료 여부를 반복 확인하는 방식이고, 스풀링은 입출력을 버퍼에 모아 처리하는 기법이라 다릅니다.",
+    explanation: "DMA는 입출력 장치가 CPU를 거치지 않고 메모리와 직접 데이터를 주고받는 방식입니다. 전송은 전용 컨트롤러가 맡고, CPU는 전송이 끝났다는 신호를 받을 때만 개입하므로 그동안 다른 작업을 할 수 있습니다.\n\n폴링은 CPU가 완료 여부를 반복해서 확인하는 방식이라 CPU를 계속 점유합니다. 스풀링은 입출력 데이터를 버퍼에 모아 두었다가 처리하는 기법이고, 캐싱은 자주 쓰는 데이터를 가까운 곳에 두는 기법이라 전송 방식 자체와는 다릅니다.\n\n함정은 DMA가 대량 전송에서 특히 효과적이라는 점으로, 바이트마다 CPU가 개입하면 전송 속도와 CPU 활용률이 함께 떨어집니다.",
   },
   {
     id: "q1219", subjectId: "practical", unit: "보안/신기술", kind: "practical", round: "2024년 2회",
@@ -241,7 +241,7 @@ export const BATCH11: Question[] = [
     question: "여러 트랜잭션이 동시에 실행되더라도, 각 트랜잭션이 다른 트랜잭션의 간섭 없이 마치 혼자 실행된 것과 같은 결과를 보장하는 ACID 특성은?",
     options: ["고립성", "원자성", "일관성", "지속성"],
     answer: 0,
-    explanation: "고립성(Isolation)은 동시 실행의 간섭을 막는 성질입니다. 원자성은 전부 실행되거나 전부 취소되는 것, 지속성은 완료된 결과가 장애 후에도 남는 것을 뜻합니다.",
+    explanation: "고립성은 여러 트랜잭션이 동시에 실행되더라도 서로 간섭하지 않아, 마치 혼자 실행된 것과 같은 결과를 보장하는 성질입니다. 동시 실행의 효율을 얻으면서도 데이터가 뒤섞이지 않게 하는 것이 목적입니다.\n\n원자성은 트랜잭션의 작업이 전부 실행되거나 전부 취소되는 성질이고, 일관성은 트랜잭션 전후로 데이터베이스가 규칙을 만족하는 상태를 유지하는 성질입니다. 지속성은 확정된 결과가 장애가 나도 사라지지 않는 성질입니다. 동시 실행의 간섭을 막는다는 표현이 보이면 고립성입니다.\n\n함정은 고립성의 수준을 격리 수준으로 조절할 수 있다는 점으로, 수준이 낮으면 동시성은 좋아지지만 더티 리드 같은 이상 현상이 생길 수 있습니다.",
   },
   {
     id: "q1229", subjectId: "db", unit: "논리 설계", kind: "written",
@@ -289,7 +289,7 @@ export const BATCH11: Question[] = [
     question: "Java에서 메서드를 오버라이딩할 때 지켜야 할 규칙으로 옳은 것은?",
     options: ["접근 제어자의 범위를 부모 메서드보다 좁힐 수 없다", "반환 타입을 전혀 다른 타입으로 바꿀 수 있다", "static 메서드를 오버라이딩할 수 있다", "메서드 이름을 바꿔야 한다"],
     answer: 0,
-    explanation: "오버라이딩은 이름과 매개변수가 같아야 하고, 접근 범위를 좁히면 다형성이 깨지므로 허용되지 않습니다. static 메서드는 클래스에 속해 오버라이딩 대상이 아닙니다.",
+    explanation: "오버라이딩은 부모 클래스의 메서드를 자식 클래스에서 같은 이름과 같은 매개변수로 다시 정의하는 것입니다. 부모 타입 변수로 호출해도 실제 객체의 메서드가 실행되는 다형성이 성립하려면, 자식 메서드가 부모 메서드보다 접근하기 어려워져서는 안 됩니다.\n\n그래서 접근 제어자의 범위를 부모보다 좁힐 수 없습니다. 예를 들어 부모 메서드가 public이면 자식 메서드는 public으로만 재정의할 수 있습니다. static 메서드는 객체가 아니라 클래스에 속해 숨김의 대상일 뿐 오버라이딩되지 않고, 반환 타입은 같은 타입이거나 그 하위 타입으로만 바꿀 수 있습니다.\n\n함정은 오버로딩과의 구분으로, 매개변수가 다르면 오버라이딩이 아니라 오버로딩입니다. 이름이 바뀌면 아예 다른 메서드가 됩니다.",
   },
   {
     id: "q1235", subjectId: "programming", unit: "C언어", kind: "written",
@@ -491,7 +491,7 @@ export const BATCH11: Question[] = [
     code: "try:\n    x = 10 // 0\n    print(\"ok\")\nexcept ZeroDivisionError:\n    print(\"err\")\nfinally:\n    print(\"done\")",
     options: ["err / done", "ok / done", "err", "done / err"],
     answer: 0,
-    explanation: "0으로 나누면 예외가 발생해 ok는 출력되지 않고 except 블록의 err가 출력됩니다. finally는 예외 여부와 상관없이 마지막에 실행되어 done이 이어집니다.",
+    explanation: "try 블록에서 10을 0으로 나누면 ZeroDivisionError 예외가 발생해, 그 뒤의 print(\"ok\")는 실행되지 않고 except 블록으로 넘어갑니다. 그래서 err가 먼저 출력됩니다.\n\nfinally 블록은 예외가 발생했는지와 상관없이 마지막에 반드시 실행되므로 done이 이어서 출력됩니다. 결과는 err 다음 done입니다. finally가 except보다 먼저 실행된다고 보거나, 예외 뒤에도 ok가 출력된다고 보면 틀립니다.\n\n함정은 finally가 파일 닫기처럼 반드시 해야 하는 마무리 작업에 쓰인다는 점으로, return이 있어도 finally는 실행된 뒤에 함수가 종료됩니다.",
   },
   {
     id: "q1259", subjectId: "practical", unit: "SQL", kind: "practical",
