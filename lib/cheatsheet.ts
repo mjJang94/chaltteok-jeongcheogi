@@ -13,7 +13,7 @@ export type SheetSection = {
 };
 
 // 요약본 최종 수정일. 치트시트를 고칠 때 함께 갱신한다.
-export const CHEATSHEET_UPDATED = "2026-12-30";
+export const CHEATSHEET_UPDATED = "2027-01-01";
 
 export const CHEATSHEET: SheetSection[] = [
   {
@@ -237,6 +237,16 @@ export const CHEATSHEET: SheetSection[] = [
           ["2NF", "기본키에 완전 함수 종속", "부분 함수 종속"],
           ["3NF", "이행 함수 종속 없음", "이행 종속"],
           ["BCNF", "모든 결정자가 후보키", "결정자 이상"],
+        ],
+      },
+      {
+        caption: "관계대수 연산자",
+        head: ["연산", "기호", "의미"],
+        rows: [
+          ["셀렉트", "σ", "조건을 만족하는 행 선택 (수평)"],
+          ["프로젝트", "π", "지정한 열만 추출, 중복 제거 (수직)"],
+          ["조인", "⋈", "공통 속성으로 두 릴레이션 결합"],
+          ["디비전", "÷", "다른 릴레이션의 모든 값과 짝을 이루는 행"],
         ],
       },
       {

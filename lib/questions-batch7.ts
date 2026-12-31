@@ -222,7 +222,7 @@ export const BATCH7: Question[] = [
     question: "애자일 선언에서 더 가치 있게 여기는 것으로 옳은 것은?",
     options: ["공정과 도구보다 개인과 상호작용", "작동하는 소프트웨어보다 포괄적인 문서", "고객과의 협력보다 계약 협상", "변화에 대응하기보다 계획을 따르기"],
     answer: 0,
-    explanation: "애자일 선언은 개인과 상호작용, 작동하는 소프트웨어, 고객과의 협력, 변화 대응을 각각 반대쪽보다 더 가치 있게 여깁니다.",
+    explanation: "애자일 선언은 네 가지 가치 비교로 이루어져 있습니다. 개인과 상호작용을 공정과 도구보다, 작동하는 소프트웨어를 포괄적인 문서보다, 고객과의 협력을 계약 협상보다, 변화에 대응하기를 계획을 따르기보다 더 가치 있게 여깁니다.\n\n예를 들어 요구사항이 바뀌면 계약 조항을 따지기보다 고객과 대화해 방향을 조정하고, 긴 문서보다 실제로 동작하는 결과물을 먼저 보여 주는 쪽이 선언의 취지에 맞습니다.\n\n나머지 오답은 네 비교 중 하나를 뒤집어 놓은 것입니다. 문서, 계약 협상, 계획 따르기를 더 앞세우는 선택지는 전통적인 계획 중심 방식에 가깝습니다.\n\n함정은 오른쪽 항목을 가치가 없다고 읽는 것입니다. 선언은 오른쪽도 가치가 있지만 왼쪽을 더 가치 있게 여긴다고 말합니다. 방향이 뒤집힌 선지를 골라내는 것이 이 문제의 핵심입니다.",
   },
   {
     id: "q826", subjectId: "db", unit: "SQL", kind: "written",
@@ -351,7 +351,7 @@ export const BATCH7: Question[] = [
     question: "현실 세계의 사물이나 시스템을 가상 공간에 동일하게 복제해, 상태 모니터링과 시뮬레이션에 활용하는 기술은?",
     options: ["디지털 트윈", "메타버스", "증강현실", "엣지 컴퓨팅"],
     answer: 0,
-    explanation: "디지털 트윈은 현실 객체의 디지털 복제본입니다. 증강현실은 현실 위에 가상 정보를 겹쳐 보여 주는 기술이라 구분해야 합니다.",
+    explanation: "디지털 트윈은 공장 설비나 건물 같은 현실 대상을 센서 데이터로 연결해 가상 공간에 똑같이 복제해 둔 모델입니다. 현실의 상태 변화가 가상 모델에 실시간으로 반영됩니다.\n\n예를 들어 풍력 발전기의 회전 속도, 온도, 진동을 센서로 수집해 가상 모델에 표시하면, 고장 징후를 미리 감지하거나 설정을 바꿨을 때의 결과를 실제 장비를 멈추지 않고 시뮬레이션할 수 있습니다.\n\n오답인 메타버스는 사람들이 활동하는 가상 세계 자체를 가리키고, 증강현실은 현실 화면 위에 가상 정보를 겹쳐 보여 주는 표시 기술입니다. 엣지 컴퓨팅은 데이터를 발생 지점 가까이에서 처리하는 방식이라 복제 모델과는 다릅니다.\n\n함정은 가상 공간이 등장하면 모두 메타버스로 고르는 것입니다. 현실 대상의 복제와 상태 동기화가 단서이면 디지털 트윈입니다.",
   },
   {
     id: "q840", subjectId: "system-mgmt", unit: "네트워크", kind: "written",
@@ -460,7 +460,7 @@ export const BATCH7: Question[] = [
     code: "#include <stdio.h>\nint queue[10];\nint front = 0, rear = 0;\nvoid enqueue(int v) { queue[rear++] = v; }\nint dequeue() { return queue[front++]; }\nint main() {\n    enqueue(10);\n    enqueue(20);\n    enqueue(30);\n    int v = dequeue();\n    printf(\"%d %d\", v, queue[front]);\n    return 0;\n}",
     options: ["10 20", "20 30", "10 30", "30 10"],
     answer: 0,
-    explanation: "큐는 선입선출이라 먼저 넣은 10이 먼저 나오고, 다음 차례인 20이 front 위치에 남습니다. 스택의 후입선출과 반대입니다.",
+    explanation: "큐는 먼저 넣은 데이터가 먼저 나오는 선입선출 구조입니다. 이 코드는 배열과 front, rear 인덱스로 큐를 직접 구현했습니다.\n\nenqueue(10), enqueue(20), enqueue(30)을 거치면 배열 앞부분에 10, 20, 30이 차례로 쌓이고 rear는 3이 됩니다. dequeue()는 queue[front]인 10을 반환하면서 front를 1로 올리므로, v는 10이고 queue[front]는 다음 차례인 20입니다. 출력은 '10 20'입니다.\n\n오답 '30 10'은 마지막에 넣은 값이 먼저 나오는 스택 방식으로 읽은 경우입니다. '20 30'과 '10 30'은 front가 가리키는 위치를 잘못 추적한 값입니다.\n\n함정은 dequeue가 값을 지우는 것이 아니라 front 인덱스를 옮겨 다음 원소를 가리키게 한다는 점입니다. 인덱스 변화를 따라가면 정확히 풀립니다.",
   },
   {
     id: "q852", subjectId: "practical", unit: "C언어", kind: "practical",
@@ -487,7 +487,7 @@ export const BATCH7: Question[] = [
     code: "import java.util.Arrays;\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {5, 2, 8, 1};\n        Arrays.sort(a);\n        System.out.println(a[0] + \" \" + a[a.length - 1]);\n    }\n}",
     options: ["5 2", "1 8", "8 1", "2 5"],
     answer: 1,
-    explanation: "Arrays.sort는 배열을 오름차순으로 정렬해 [1, 2, 5, 8]이 됩니다. 첫 원소는 1, 마지막 원소는 8입니다.",
+    explanation: "Arrays.sort(a)는 배열 a 자체를 오름차순으로 재배열합니다. 처음 {5, 2, 8, 1}이던 배열은 정렬 후 {1, 2, 5, 8}이 됩니다.\n\n출력식은 a[0]과 a[a.length - 1]을 공백으로 이어 붙입니다. a[0]은 첫 원소 1이고, a.length는 4이므로 마지막 인덱스는 3, 그 값은 8입니다. 그래서 '1 8'이 출력됩니다.\n\n오답 '5 2'는 정렬 전 첫 두 원소를 그대로 읽은 값이고, '8 1'은 내림차순으로 정렬했다고 본 값입니다. '2 5'는 정렬 후 가운데 원소들을 고른 경우입니다.\n\n함정은 자바 배열 인덱스가 0부터 시작한다는 점입니다. 마지막 원소는 a[a.length]가 아니라 a[a.length - 1]로 접근해야 합니다.",
   },
   {
     id: "q855", subjectId: "practical", unit: "Java", kind: "practical",

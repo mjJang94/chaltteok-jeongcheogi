@@ -31,7 +31,7 @@ export const BATCH10: Question[] = [
     code: "#include <stdio.h>\nint main() {\n    int n = 17;\n    printf(\"%d %d %d\", n / 5, n % 5, n % 2 == 0 ? 100 : 200);\n    return 0;\n}",
     options: ["3 2 200", "3 2 100", "3.4 2 200", "2 3 200"],
     answer: 0,
-    explanation: "정수 나눗셈 17/5는 몫만 남아 3, 나머지 17%5는 2입니다. 17은 홀수라 삼항 연산자의 거짓 쪽인 200이 선택됩니다.",
+    explanation: "n은 int형 17이므로 모든 연산이 정수 연산으로 수행됩니다. n / 5는 정수 나눗셈이라 소수 부분이 버려져 몫 3이 되고, n % 5는 17을 5로 나눈 나머지 2가 됩니다.\n\n삼항 연산자는 n % 2 == 0을 검사합니다. 17 % 2는 1이라 조건이 거짓이므로, 콜론 뒤의 200이 선택됩니다. 세 값을 순서대로 출력하면 '3 2 200'입니다.\n\n오답 '3 2 100'은 17을 짝수로 잘못 판단한 경우이고, '3.4 2 200'은 실수 나눗셈으로 계산한 경우입니다. '2 3 200'은 몫과 나머지의 순서를 바꾼 값입니다.\n\n함정은 C에서 정수끼리의 나눗셈 결과가 정수라는 점입니다. 실수 결과를 얻으려면 한쪽을 실수형으로 바꿔야 합니다.",
   },
   {
     id: "q1104", subjectId: "practical", unit: "Java", kind: "practical", round: "2024년 3회",
@@ -85,7 +85,7 @@ export const BATCH10: Question[] = [
     code: "SELECT COUNT(*) FROM member\nWHERE LENGTH(name) >= 4;",
     options: ["2", "4", "1", "3"],
     answer: 0,
-    explanation: "이름 길이가 4 이상인 것은 park와 choi 두 개입니다. kim과 lee는 길이가 3이라 조건에서 제외됩니다.",
+    explanation: "LENGTH(name)은 각 행의 이름 문자열 길이를 구하고, WHERE 조건은 길이가 4 이상인 행만 남깁니다. COUNT(*)는 그렇게 남은 행의 개수를 셉니다.\n\n네 값을 하나씩 검사하면 kim은 3자, lee는 3자라 제외되고, park는 4자, choi는 4자라 포함됩니다. 따라서 조건을 만족하는 행은 2개입니다.\n\n오답 4는 조건을 무시하고 전체 행을 센 값이고, 오답 1과 3은 길이를 잘못 세었을 때 나오는 값입니다. 특히 park와 choi 둘 다 정확히 4자이므로 '> 4'가 아니라 '>= 4'인 조건에 포함된다는 점이 핵심입니다.\n\n함정은 COUNT(*)가 열 값이 아니라 행 개수를 센다는 점입니다. 조건 검사를 먼저 적용한 뒤 개수를 세는 순서로 읽으면 실수를 줄일 수 있습니다.",
   },
   {
     id: "q1110", subjectId: "practical", unit: "SQL", kind: "practical", round: "2024년 3회",
