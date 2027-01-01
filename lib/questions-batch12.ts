@@ -466,7 +466,7 @@ export const BATCH12: Question[] = [
     code: "public class Main {\n    static int add(int a, int b) { return a + b; }\n    static double add(double a, double b) { return a + b; }\n    public static void main(String[] args) {\n        System.out.println(add(2, 3) + \" \" + add(2.5, 1.5));\n    }\n}",
     options: ["5 4.0", "5 4", "5.0 4.0", "컴파일 오류"],
     answer: 0,
-    explanation: "매개변수 타입이 달라 오버로딩된 메서드 중 맞는 쪽이 호출됩니다. 정수 합은 5, 실수 합은 double이라 4.0으로 출력됩니다.",
+    explanation: "같은 이름의 메서드가 매개변수 타입만 다르게 여럿 있는 것이 오버로딩이며, 어느 쪽을 부를지는 컴파일 시점에 인자의 타입으로 결정됩니다. add(2, 3)은 인자가 둘 다 int이므로 int 버전이 선택되어 5를 돌려줍니다. add(2.5, 1.5)는 인자가 double이므로 double 버전이 선택되어 4.0을 돌려주고, double 값은 소수점까지 붙어 출력됩니다. 두 결과를 문자열과 이어 붙이면 '5 4.0'이 됩니다.\n\n오답 '5 4'는 실수 합이 정수처럼 출력된다고 본 것이고, '5.0 4.0'은 첫 호출까지 실수로 본 것입니다. '컴파일 오류'는 반환 타입만 다를 때 생기는 문제인데, 이 코드는 매개변수 타입이 다르므로 정상입니다.\n\n함정은 오버로딩 구분 기준이 반환 타입이 아니라 매개변수의 개수·타입·순서라는 점입니다. add(2, 3.0)처럼 섞이면 int가 double로 자동 변환되어 double 버전이 선택됩니다.",
   },
   {
     id: "q1316", subjectId: "practical", unit: "Java", kind: "practical",
@@ -475,7 +475,7 @@ export const BATCH12: Question[] = [
     code: "public class Main {\n    public static void main(String[] args) {\n        String a = \"abc\";\n        String b = new String(\"abc\");\n        System.out.println((a == b) + \" \" + a.equals(b));\n    }\n}",
     options: ["false true", "true true", "false false", "true false"],
     answer: 0,
-    explanation: "==는 참조가 같은지를 비교하는데, new로 만든 객체는 별도 객체라 false입니다. equals는 문자열 내용 비교라 true입니다.",
+    explanation: "자바에서 == 연산자는 객체의 내용이 아니라 참조, 즉 같은 객체를 가리키는지를 비교합니다. 반면 String의 equals 메서드는 문자열의 문자 내용이 같은지를 비교하도록 재정의되어 있습니다. 코드를 보면 a는 문자열 리터럴 'abc'로, 문자열 풀에 있는 객체를 가리킵니다. b는 new String으로 새로 만든 별개의 객체입니다. 내용은 같아도 서로 다른 객체이므로 a == b는 false이고, a.equals(b)는 내용이 같아 true입니다. 그래서 출력은 false true입니다.\n\n오답 'true true'는 ==도 내용 비교라고 본 경우이고, 'false false'는 equals까지 참조 비교라고 본 경우입니다. 'true false'는 두 연산자의 역할을 거꾸로 본 경우입니다. 참고로 둘 다 리터럴로 만들었다면 같은 풀 객체를 가리켜 ==도 true가 될 수 있습니다.\n\n함정은 기본형에서는 ==가 값을 비교하지만, 객체에서는 참조를 비교한다는 점입니다. 문자열 내용 비교에는 equals를 써야 합니다.",
   },
   {
     id: "q1317", subjectId: "practical", unit: "Python", kind: "practical",
@@ -493,7 +493,7 @@ export const BATCH12: Question[] = [
     code: "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a & b))\nprint(sorted(a | b))",
     options: ["[3] / [1, 2, 3, 4, 5]", "[1, 2] / [1, 2, 3, 4, 5]", "[3] / [1, 2, 4, 5]", "[3, 4] / [1, 2, 3, 4, 5]"],
     answer: 0,
-    explanation: "&는 교집합이라 공통 원소 3만 남고, |는 합집합이라 1부터 5까지 모두 담깁니다. 집합은 순서가 없어 sorted로 정렬해 출력합니다.",
+    explanation: "파이썬 집합에서 & 연산자는 교집합, | 연산자는 합집합을 구합니다. a가 {1, 2, 3}이고 b가 {3, 4, 5}이므로, 양쪽에 모두 있는 원소는 3뿐이라 교집합은 {3}입니다. 합집합은 양쪽 원소를 모두 모으되 중복된 3은 한 번만 담으므로 {1, 2, 3, 4, 5}가 됩니다. 집합은 순서를 보장하지 않으므로 sorted로 정렬한 리스트로 바꿔 출력하면 [3]과 [1, 2, 3, 4, 5]가 됩니다.\n\n오답 '[1, 2]'는 a에만 있는 원소를 구하는 차집합의 결과이고, '[1, 2, 4, 5]'는 한쪽에만 있는 원소를 모으는 대칭 차집합의 결과입니다. '[3, 4]'는 4가 a에 없다는 점을 놓친 경우입니다.\n\n함정은 &와 |를 논리 연산의 and, or와 혼동하지 않는 것입니다. 집합에서는 각각 교집합과 합집합이며, 중복 원소는 자동으로 제거됩니다.",
   },
   {
     id: "q1319", subjectId: "practical", unit: "SQL", kind: "practical",

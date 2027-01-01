@@ -13,7 +13,7 @@ export type SheetSection = {
 };
 
 // 요약본 최종 수정일. 치트시트를 고칠 때 함께 갱신한다.
-export const CHEATSHEET_UPDATED = "2027-01-01";
+export const CHEATSHEET_UPDATED = "2027-01-02";
 
 export const CHEATSHEET: SheetSection[] = [
   {
@@ -1068,6 +1068,7 @@ export const CHEATSHEET: SheetSection[] = [
       "MX 레코드는 우선순위 값이 작을수록 먼저 시도되는 메일 서버이다",
       "CNAME은 다른 레코드와 같은 이름으로 함께 둘 수 없는 경우가 많아 루트 도메인에는 보통 쓰지 않는다",
       "IPv6는 브로드캐스트 없이 멀티캐스트·애니캐스트 사용",
+      "사설 IP 대역: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16은 내부망 전용이며 외부 통신은 NAT로 변환",
     ],
   },
   {
